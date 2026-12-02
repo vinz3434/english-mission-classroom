@@ -1024,12 +1024,12 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
       "conceptId": "masse-tableau-3",
       "category": "tableau",
       "categoryLabel": "Le tableau du cahier",
-      "prompt": "Que vaut la colonne sans symbole entre q et kg ?",
+      "prompt": "Quelle masse représente un 1 placé dans la colonne entre q et kg ?",
       "acceptedAnswers": [
         "10 kg"
       ],
       "exactCorrection": "Réponse : 10 kg.",
-      "explanation": "Chaque colonne vaut dix fois la colonne de droite. Un quintal vaut 100 kg.",
+      "explanation": "Dans cette colonne, 1 représente une dizaine de kilogrammes, soit 10 kg. Dans la colonne du quintal, 1 représente 100 kg.",
       "choices": [
         "10 kg",
         "1 kg",
@@ -22806,7 +22806,7 @@ function showWelcome(id){
   if(id==='masses'){
     const table=document.createElement('div');
     table.className='mass-reference';
-    table.innerHTML='<table><caption>Tableau de conversion des masses</caption><tbody><tr>'+['t','q','','kg','hg','dag','g','dg','cg','mg'].map(unit=>'<td>'+unit+'</td>').join('')+'</tr></tbody></table><p>La case vide entre q et kg vaut 10 kg.</p>';
+    table.innerHTML='<table><caption>Tableau de conversion des masses</caption><tbody><tr>'+['t','q','10 kg','kg','hg','dag','g','dg','cg','mg'].map(unit=>'<td>'+unit+'</td>').join('')+'</tr></tbody></table><p>La case « 10 kg » est celle des dizaines de kilogrammes. Pour écrire 24 kg, place 2 dans cette case et 4 dans la case « kg ».</p>';
     root.querySelector('.worked-example').before(table);
     const key=document.createElement('details');
     key.innerHTML='<summary>Corrigé pour le parent · 20 exercices</summary><ol>'+quiz.bank.map(q=>'<li><p>'+escapeHTML(q.prompt)+'</p><strong>'+escapeHTML(q.exactCorrection)+'</strong><p>'+escapeHTML(q.explanation)+'</p></li>').join('')+'</ol>';
@@ -23762,7 +23762,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.18';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.19';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
