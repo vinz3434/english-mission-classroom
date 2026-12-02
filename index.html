@@ -48,6 +48,7 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
 .quiz-option.menu-french{background:#edf5fc;border-color:#c5dcee;box-shadow:0 5px 0 #c5dcee}.menu-french .option-icon{background:#d7eaf9}
 .quiz-option.menu-archive{background:#f7f7fa;border-color:#dce0e8;box-shadow:0 5px 0 #dce0e8}.menu-archive .option-icon{background:#e8eaf0}
 .menu-archives{margin:20px 0 12px;border:1px solid #dce0e8;border-radius:15px;padding:0 12px}.menu-archives summary{min-height:48px;padding:12px 4px;cursor:pointer;font-weight:800}.menu-archives .quiz-menu{margin:0 0 14px}.dictation-progress{margin:20px 0 12px;font-weight:800}
+.mass-reference table{width:100%;border-collapse:collapse;text-align:center}.mass-reference caption{font-weight:bold;margin:8px}.mass-reference td{border:1px solid #87999c;padding:7px 0}.mass-reference p{font-size:.9rem}.dict-modes{display:grid;gap:10px;margin:18px 0}.dict-modes button{margin:0}
 </style>
 <style>
 #grammar-evaluation { color:#1d2433; line-height:1.55; }
@@ -529,6 +530,363 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
   ],
   "workedExample": "Dans « des lanternes rouges », « lanternes » est le nom. « Rouges » précise ce nom et s’accorde au féminin pluriel.",
   "reward": true
+},
+"masses":{
+  "id": "masses",
+  "subject": "Mathématiques · CM1",
+  "title": "Les mesures de masse",
+  "menuDescription": "Retrouve les unités du tableau, puis convertis, compare et pèse.",
+  "description": "Mémorise les colonnes du tableau avant de commencer. Pendant la mission, donne tes réponses de mémoire.",
+  "workedExample": "24 dag = 240 g. De dag à g, avance d’une colonne vers la droite et multiplie par 10.",
+  "scope": "Entraînement original d’après la leçon de classe et le chapitre 18 de 1,2,3… Parcours Mathématiques CM (MDI/SEJER, 2018), p. 221 et 222, exercices 1 à 5.",
+  "size": 10,
+  "duration": "6 à 10 min",
+  "storageKey": "mes-revisions.masses.previous.v1",
+  "reward": true,
+  "plan": [
+    [
+      "tableau",
+      2
+    ],
+    [
+      "unite",
+      2
+    ],
+    [
+      "conversion",
+      3
+    ],
+    [
+      "comparer",
+      2
+    ],
+    [
+      "calcul",
+      1
+    ]
+  ],
+  "bank": [
+    {
+      "id": "masse-tableau-1",
+      "conceptId": "masse-tableau-1",
+      "category": "tableau",
+      "categoryLabel": "Le tableau du cahier",
+      "prompt": "Quelle unité se place entre kg et dag ?",
+      "acceptedAnswers": [
+        "hg"
+      ],
+      "exactCorrection": "Réponse : hg.",
+      "explanation": "En allant vers les petites unités, on lit kg, hg, dag, g.",
+      "choices": [
+        "hg",
+        "dg",
+        "g"
+      ]
+    },
+    {
+      "id": "masse-tableau-2",
+      "conceptId": "masse-tableau-2",
+      "category": "tableau",
+      "categoryLabel": "Le tableau du cahier",
+      "prompt": "Quelle unité se place entre g et cg ?",
+      "acceptedAnswers": [
+        "dg"
+      ],
+      "exactCorrection": "Réponse : dg.",
+      "explanation": "À droite du gramme viennent dg, cg puis mg.",
+      "choices": [
+        "dg",
+        "dag",
+        "mg"
+      ]
+    },
+    {
+      "id": "masse-tableau-3",
+      "conceptId": "masse-tableau-3",
+      "category": "tableau",
+      "categoryLabel": "Le tableau du cahier",
+      "prompt": "Que vaut la colonne sans symbole entre q et kg ?",
+      "acceptedAnswers": [
+        "10 kg"
+      ],
+      "exactCorrection": "Réponse : 10 kg.",
+      "explanation": "Chaque colonne vaut dix fois la colonne de droite. Un quintal vaut 100 kg.",
+      "choices": [
+        "10 kg",
+        "1 kg",
+        "100 kg"
+      ]
+    },
+    {
+      "id": "masse-tableau-4",
+      "conceptId": "masse-tableau-4",
+      "category": "tableau",
+      "categoryLabel": "Le tableau du cahier",
+      "prompt": "Quelle unité vient juste après le centigramme vers la droite ?",
+      "acceptedAnswers": [
+        "mg"
+      ],
+      "exactCorrection": "Réponse : mg.",
+      "explanation": "Un centigramme vaut dix milligrammes.",
+      "choices": [
+        "mg",
+        "dg",
+        "g"
+      ]
+    },
+    {
+      "id": "masse-unite-1",
+      "conceptId": "masse-unite-1",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour la masse d’un cartable rempli ?",
+      "acceptedAnswers": [
+        "kilogramme"
+      ],
+      "exactCorrection": "Réponse : kilogramme.",
+      "explanation": "Un cartable rempli pèse en général quelques kilogrammes.",
+      "choices": [
+        "kilogramme",
+        "tonne",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-unite-2",
+      "conceptId": "masse-unite-2",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser une fraise ?",
+      "acceptedAnswers": [
+        "gramme"
+      ],
+      "exactCorrection": "Réponse : gramme.",
+      "explanation": "Une fraise pèse quelques grammes ou quelques dizaines de grammes.",
+      "choices": [
+        "gramme",
+        "tonne",
+        "kilogramme"
+      ]
+    },
+    {
+      "id": "masse-unite-3",
+      "conceptId": "masse-unite-3",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour la masse d’un autobus ?",
+      "acceptedAnswers": [
+        "tonne"
+      ],
+      "exactCorrection": "Réponse : tonne.",
+      "explanation": "Un autobus pèse plusieurs milliers de kilogrammes, soit plusieurs tonnes.",
+      "choices": [
+        "tonne",
+        "gramme",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-unite-4",
+      "conceptId": "masse-unite-4",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour un grain de sable très fin ?",
+      "acceptedAnswers": [
+        "milligramme"
+      ],
+      "exactCorrection": "Réponse : milligramme.",
+      "explanation": "Le milligramme sert à mesurer de très petites masses.",
+      "choices": [
+        "milligramme",
+        "quintal",
+        "kilogramme"
+      ]
+    },
+    {
+      "id": "masse-conversion-1",
+      "conceptId": "masse-conversion-1",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de grammes font 7 dag ?",
+      "acceptedAnswers": [
+        "70"
+      ],
+      "exactCorrection": "Réponse : 70.",
+      "explanation": "Chaque décagramme vaut 10 g. Donc 7 × 10 = 70 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-conversion-2",
+      "conceptId": "masse-conversion-2",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de kilogrammes font 4 q ?",
+      "acceptedAnswers": [
+        "400"
+      ],
+      "exactCorrection": "Réponse : 400.",
+      "explanation": "Un quintal vaut 100 kg. Donc 4 × 100 = 400 kg.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-conversion-3",
+      "conceptId": "masse-conversion-3",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de milligrammes font 6 g ?",
+      "acceptedAnswers": [
+        "6000"
+      ],
+      "exactCorrection": "Réponse : 6000.",
+      "explanation": "De g à mg, on avance de trois colonnes. On multiplie 6 par 1 000.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-conversion-4",
+      "conceptId": "masse-conversion-4",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de centigrammes font 3 dg et 4 cg ?",
+      "acceptedAnswers": [
+        "34"
+      ],
+      "exactCorrection": "Réponse : 34.",
+      "explanation": "3 dg valent 30 cg. Avec les 4 cg, cela fait 34 cg.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-conversion-5",
+      "conceptId": "masse-conversion-5",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de kilogrammes font 5 t ?",
+      "acceptedAnswers": [
+        "5000"
+      ],
+      "exactCorrection": "Réponse : 5000.",
+      "explanation": "Une tonne vaut 1 000 kg. Donc 5 t valent 5 000 kg.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-conversion-6",
+      "conceptId": "masse-conversion-6",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "Combien de grammes font 2 kg et 8 g ?",
+      "acceptedAnswers": [
+        "2008"
+      ],
+      "exactCorrection": "Réponse : 2008.",
+      "explanation": "2 kg valent 2 000 g. On ajoute 8 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-comparer-1",
+      "conceptId": "masse-comparer-1",
+      "category": "comparer",
+      "categoryLabel": "Comparer et peser",
+      "prompt": "Quelle masse est la plus lourde ?",
+      "acceptedAnswers": [
+        "3 hg"
+      ],
+      "exactCorrection": "Réponse : 3 hg.",
+      "explanation": "Convertis tout en grammes. 300 g est plus grand que 290 g et 280 g.",
+      "choices": [
+        "3 hg",
+        "280 g",
+        "29 dag"
+      ]
+    },
+    {
+      "id": "masse-comparer-2",
+      "conceptId": "masse-comparer-2",
+      "category": "comparer",
+      "categoryLabel": "Comparer et peser",
+      "prompt": "Quelle masse est la plus légère ?",
+      "acceptedAnswers": [
+        "95 cg"
+      ],
+      "exactCorrection": "Réponse : 95 cg.",
+      "explanation": "En centigrammes, on compare 95, 100 et 110.",
+      "choices": [
+        "95 cg",
+        "1 g",
+        "11 dg"
+      ]
+    },
+    {
+      "id": "masse-comparer-3",
+      "conceptId": "masse-comparer-3",
+      "category": "comparer",
+      "categoryLabel": "Comparer et peser",
+      "prompt": "Une pomme équilibre des poids de 100 g, 50 g et 20 g. Combien pèse-t-elle en grammes ?",
+      "acceptedAnswers": [
+        "170"
+      ],
+      "exactCorrection": "Réponse : 170.",
+      "explanation": "Les deux plateaux en équilibre portent la même masse. 100 + 50 + 20 = 170 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-comparer-4",
+      "conceptId": "masse-comparer-4",
+      "category": "comparer",
+      "categoryLabel": "Comparer et peser",
+      "prompt": "Un sachet de 260 g équilibre des poids de 200 g, 50 g et un dernier poids. Combien de grammes pèse ce dernier ?",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "exactCorrection": "Réponse : 10.",
+      "explanation": "Les premiers poids font 250 g. Il manque 260 − 250 = 10 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-calcul-1",
+      "conceptId": "masse-calcul-1",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Un bol vide pèse 180 g. Avec la farine, il pèse 530 g. Combien de grammes de farine contient-il ?",
+      "acceptedAnswers": [
+        "350"
+      ],
+      "exactCorrection": "Réponse : 350.",
+      "explanation": "Retire la masse du bol. 530 − 180 = 350 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-calcul-2",
+      "conceptId": "masse-calcul-2",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Deux paquets pèsent 1 kg et 350 g. Combien pèsent-ils ensemble en grammes ?",
+      "acceptedAnswers": [
+        "1350"
+      ],
+      "exactCorrection": "Réponse : 1350.",
+      "explanation": "1 kg vaut 1 000 g. On additionne 1 000 g et 350 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    }
+  ]
 },
 "geometryGeom3":{
   "id": "geometryGeom3",
@@ -21817,7 +22175,8 @@ function normalize(text, accentSensitive = false) {
 }
 function isCorrect(question, answer) {
   if (question.answerType === 'number') {
-    const value = parseNumericAnswer(answer);
+    const numericText=question.id.startsWith('masse-') && /^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(answer.trim()) ? answer.replace(/\s/g,'') : answer;
+    const value = parseNumericAnswer(numericText);
     return value !== null && question.acceptedAnswers.some(a => parseNumericAnswer(a) === value);
   }
   if(question.englishFlexible)return assessEnglish(question,answer).correct;
@@ -21973,7 +22332,7 @@ function progressionPanel(state){
  return `<div class="reward-panel"><h2>✨ Collection étoilée · niveau ${p.level}</h2><p>Chaque compagnon supplémentaire agrandit ta collection. Réunis un nouvel exemplaire de chacune des 12 espèces pour gagner un nouveau sceau Phénix.</p><p><strong>${p.found} / 12 espèces au niveau ${p.level}</strong> · ${p.completed} collection${p.completed>1?'s':''} complète${p.completed>1?'s':''}</p><p>${p.completed?'🐦‍🔥 Phénix des savoirs · '+p.completed+' sceau'+(p.completed>1?'x':'')+' de collection.':(state.masterReward?'🐦‍🔥 Ton Phénix déjà obtenu est conservé. Prochain objectif : compléter ce niveau.':'Prochain trésor : le Phénix des savoirs au premier niveau complet.')}</p><p>Les niveaux se poursuivent, sans recommencer à zéro. Les 12 espèces restent les mêmes : chaque niveau est une nouvelle collection étoilée, pas une nouvelle espèce. Aucun compagnon n’est dépensé.</p></div>`;
 }
 const eggArt=(small=false)=>`<div class="egg-art ${small?'small':''}" aria-hidden="true"><span>✦</span></div>`;
-const icons={englishHighlights:'🧭',geometryGeom3:'📐',nomAdjectif:'🔤',geometryGeom2:'📐',historyH1H4:'🦴',englishNew:'🥕',englishWrite:'🦃',svt:'🔬',determinants:'🔎',lengths:'📏',english:'🥚',conj3:'📚',conjPresent:'✍️',time:'⏳',geography:'🌍',penelopeMaths:'🧮'};
+const icons={masses:"⚖️",englishHighlights:'🧭',geometryGeom3:'📐',nomAdjectif:'🔤',geometryGeom2:'📐',historyH1H4:'🦴',englishNew:'🥕',englishWrite:'🦃',svt:'🔬',determinants:'🔎',lengths:'📏',english:'🥚',conj3:'📚',conjPresent:'✍️',time:'⏳',geography:'🌍',penelopeMaths:'🧮'};
 function rewardDisclaimer(){return '<p class="reward-disclaimer">Collection du quiz uniquement · aucun objet ajouté dans Roblox.</p>';}
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function focusHeading(){ root.querySelector('h1,h2')?.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'}); }
@@ -21987,7 +22346,7 @@ function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-ac
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
 const currentCards=[
-  ['sphinx','menu-dictee','🎧','Orthographe 10 · Dictée vocale','Le Sphinx de Gizeh','Écoute et écris les mots de la fiche.','10 mots par série'],
+  ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
 const extraCards=[
@@ -21998,17 +22357,18 @@ const extraCards=[
   ['conj2','menu-french','⏳','Conjugaison · CONJ.2','Le détective du temps','Repère quand se déroule l’action.','12 défis']
 ];
 const archivedCards=[
+  ['sphinx','menu-dictee','🎧','Orthographe 10 · Dictée vocale','Le Sphinx de Gizeh','Écoute et écris les mots de la fiche.','10 mots par série'],
   ['fes','menu-archive','📦','Orthographe · Archive','Le palais royal de Fès','Retrouve cette ancienne dictée de mots.','Ouvrir l’archive']
 ];
 function showMenu(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='menu';menuButton.hidden=true;
   const card=q=>menuCard(q.id,q.id,icons[q.id],q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
-  const currentQuizIds=['englishHighlights','geometryGeom3'];
+  const currentQuizIds=['masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
-  const actions={sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
+  const actions={dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
   root.querySelectorAll('[data-quiz]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.quiz)));focusHeading();
 }
@@ -22022,6 +22382,15 @@ function showWelcome(id){
   selectedQuiz=QUIZZES[id];questions=[];results=[];index=0;submitted=false;root.dataset.quizId=id;menuButton.hidden=false;
   const quiz=selectedQuiz;
   root.innerHTML=`<div class="eyebrow">${escapeHTML(quiz.subject)}</div><h1 tabindex="-1">${escapeHTML(quiz.title)}</h1><p class="intro">${escapeHTML(quiz.description)}</p><div class="chips"><span class="chip">${quiz.size} questions</span><span class="chip">${escapeHTML(quiz.duration)}</span><span class="chip">Nouvelles séries</span></div>${quiz.workedExample?`<div class="worked-example"><strong>Un exemple pour commencer</strong><p>${escapeHTML(quiz.workedExample)}</p></div>`:''}${quiz.id==='english'?`<div class="mission-map"><strong>Les 7 mondes de ton cahier</strong><p>👋 Présentation · 🎒 Classe · 👕 Vêtements<br>🏠 Maison et matin · ⚽ Goûts et famille<br>🎃 Halloween · 🗽 Vocabulaire culturel</p><p class="note">Chaque partie passe par les sept thèmes.</p></div>`:''}<p class="reward-rule">🥚 Objectif : 10/10 pour gagner un œuf à faire éclore.</p><div class="rule"><span aria-hidden="true">✓</span><div>À toi de jouer d’abord.<br>La correction arrive après ta réponse.</div></div><button class="primary" id="start">Commencer la mission →</button><p class="note">${escapeHTML(quiz.scope)}</p>${quiz.id==='english'?rewardDisclaimer()+`<details class="listening"><summary>Réécouter les supports de classe</summary><p>Ces liens ouvrent les supports d’origine avec Internet. Les questions du quiz ne remplacent pas l’écoute.</p>${quiz.listening.map(x=>`<p><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.title)} ↗</a></p>`).join('')}</details>`:''}`;
+  if(id==='masses'){
+    const table=document.createElement('div');
+    table.className='mass-reference';
+    table.innerHTML='<table><caption>Tableau de conversion des masses</caption><tbody><tr>'+['t','q','','kg','hg','dag','g','dg','cg','mg'].map(unit=>'<td>'+unit+'</td>').join('')+'</tr></tbody></table><p>La case vide entre q et kg vaut 10 kg.</p>';
+    root.querySelector('.worked-example').before(table);
+    const key=document.createElement('details');
+    key.innerHTML='<summary>Corrigé pour le parent · 20 exercices</summary><ol>'+quiz.bank.map(q=>'<li><p>'+escapeHTML(q.prompt)+'</p><strong>'+escapeHTML(q.exactCorrection)+'</strong><p>'+escapeHTML(q.explanation)+'</p></li>').join('')+'</ol>';
+    root.append(key);
+  }
   document.querySelector('#start').addEventListener('click',start);focusHeading();
 }
 function start(){
@@ -22265,7 +22634,11 @@ function dictationFeedback(actual,expected){
 }
 function showDicteeFes(){
  selectedQuiz=null;menuButton.hidden=false;root.dataset.quizId='dictee-fes';
- const shuffled=DICTEE_FES.slice();
+ return runWordDictation(DICTEE_FES,'dictee-fes','Le Sphinx de Gizeh',10,showDicteeFes);
+}
+function runWordDictation(bank,quizId,title,lesson,restart){
+ root.dataset.quizId=quizId;
+ const shuffled=bank.slice();
  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
  const series=shuffled.slice(0,10);
  let n=0,done=false,score=0,voice=null;
@@ -22280,25 +22653,105 @@ function showDicteeFes(){
  function speak(){
    if(!voice||!synth)return;
    synth.cancel();const u=new SpeechSynthesisUtterance(series[n][0]);u.lang='fr-FR';u.voice=voice;u.rate=.78;
-   u.onstart=()=>{if(root.dataset.quizId==='dictee-fes'){root.querySelector('#dict-voice-status').textContent='Lecture en cours…';}};
-   u.onend=()=>{if(root.dataset.quizId==='dictee-fes')root.querySelector('#dict-voice-status').textContent='Lecture terminée. Écris ce que tu as entendu.';};
-   u.onerror=()=>{if(root.dataset.quizId==='dictee-fes')root.querySelector('#dict-voice-status').textContent='La lecture vocale a échoué. Réessaie avec Écouter ; aucun mot n’est considéré dicté.';};
+   const status=root.querySelector('#dict-voice-status');
+   u.onstart=()=>{status.textContent='Lecture en cours…';};
+   u.onend=()=>{status.textContent='Lecture terminée. Écris ce que tu as entendu.';};
+   u.onerror=()=>{status.textContent='Lecture interrompue. Tu peux réécouter le mot.';};
    synth.speak(u);
  }
  function render(){
    done=false;
-   root.innerHTML='<div class="eyebrow">Orthographe 10 · Dictée vocale de mots</div><h1 tabindex="-1">Le Sphinx de Gizeh</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots différents par série, tirés des 40 entrées de la fiche Orthographe 10. Ce n’est pas le texte de la future dictée.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
+   root.innerHTML='<div class="eyebrow">Orthographe '+lesson+' · Dictée de mots</div><h1 tabindex="-1">'+escapeHTML(title)+'</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots différents par série, tirés des mots de la fiche Orthographe '+lesson+'. Ce n’est pas le texte de la future dictée.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
+   if(lesson===11){
+     const hint=document.createElement('details');
+     hint.innerHTML='<summary>Voir le mot pour le mémoriser</summary><strong>'+escapeHTML(series[n][0])+'</strong><p>Referme le modèle, puis écris le mot de mémoire.</p>';
+     root.querySelector('#dict-form').before(hint);
+   }
    voices();root.querySelector('#dict-listen').onclick=speak;
    root.querySelector('#dict-form').onsubmit=e=>{
      e.preventDefault();if(done)return;const field=root.querySelector('#dict-answer');if(!field.value.trim()){field.focus();return;}
      done=true;const answer=canonicalDictation(field.value);const expected=canonicalDictation(series[n][0]);const ok=answer===expected;if(ok)score++;
      field.disabled=true;root.querySelector('#dict-check').disabled=true;
      root.querySelector('#dict-feedback').innerHTML='<h2>'+(ok?'Bien écrit !':'À revoir')+'</h2><p>Orthographe attendue : <strong>'+escapeHTML(series[n][0])+'</strong></p>'+(ok?'':dictationFeedback(answer,expected))+'<p>'+score+' réponse(s) correcte(s) sur '+(n+1)+'.</p><button id="dict-next">'+(n+1<series.length?'Mot suivant':'Terminer')+'</button>';
-     root.querySelector('#dict-next').onclick=()=>{if(synth)synth.cancel();n++;if(n<series.length){render();speak();}else{if(score===series.length){collection=earnEgg(collection);saveCollection();}root.innerHTML='<h1>Série de 10 mots terminée</h1><p>'+score+' / '+series.length+' mots correctement écrits.</p>'+(score===series.length?'<p>Un œuf gagné ! Il couve cinq minutes dans Ma collection.</p>':'')+'<p>Entraînement uniquement. Ce résultat n’est pas enregistré.</p><button id="dict-restart">Nouvelle série de 10 mots</button>';root.querySelector('#dict-restart').onclick=showDicteeFes;}};
+     root.querySelector('#dict-next').onclick=()=>{if(synth)synth.cancel();n++;if(n<series.length){render();speak();}else{if(score===series.length){collection=earnEgg(collection);saveCollection();}root.innerHTML='<h1>Série de 10 mots terminée</h1><p>'+score+' / '+series.length+' mots correctement écrits.</p>'+(score===series.length?'<p>Un œuf gagné ! Il couve cinq minutes dans Ma collection.</p>':'')+'<p>Entraînement uniquement. Ce résultat n’est pas enregistré.</p><button id="dict-restart">Nouvelle série de 10 mots</button>';root.querySelector('#dict-restart').onclick=restart;}};
    };
  }
  render();
- if(synth){const changed=()=>{if(root.dataset.quizId==='dictee-fes')voices();else synth.removeEventListener('voiceschanged',changed);};synth.addEventListener('voiceschanged',changed);}
+ if(synth){const changed=()=>{if(root.dataset.quizId===quizId)voices();else synth.removeEventListener('voiceschanged',changed);};synth.addEventListener('voiceschanged',changed);}
+}
+
+const lesson11Words = {
+  nom: ['le Mexique', 'un mort', 'la mort', 'la fête', 'un voyage', 'la famille', 'le cimetière', 'le moment', 'la tombe', 'un ancêtre', 'un Mexicain', 'le défunt', 'le cadeau', 'le papier', 'le squelette', 'la photo', 'la fleur', 'le crâne', 'le plat', 'les gens', 'la bougie', 'le chemin', 'la maison'],
+  verbe: ['célébrer', 'voir', 'nettoyer', 'fabriquer', 'placer', 'offrir', 'préparer', 'allumer', 'aider', 'jeter'],
+  adjectif: ['joyeux', 'joyeuse', 'coloré', 'lumineux', 'découpé', 'préféré'],
+  'mot invariable': ['car', 'comme', 'dessus', 'aussi', 'chez', 'eux', 'entre', 'pour']
+};
+const lesson11Passages = [
+  ['Dictée flash 1', ['les familles', 'une fête joyeuse', 'une tombe colorée', 'leurs cadeaux', 'leur maison']],
+  ['Dictée flash 2', ['Au Mexique, les gens célèbrent leurs ancêtres en leur préparant une fête.']],
+  ['Dictée bilan', [
+    'Au Mexique, on célèbre les morts en leur préparant une fête.',
+    'Ce moment est joyeux car on voit la mort comme un voyage.',
+    'Les familles vont au cimetière, nettoyer et décorer les tombes de leurs ancêtres.',
+    'Chez eux, ils fabriquent des autels colorés et lumineux.',
+    'Dessus, les Mexicains placent des photos des défunts et leur offrent des cadeaux : des papiers découpés, des fleurs, des crânes et des squelettes.',
+    'On leur prépare aussi leurs plats préférés.',
+    'Entre leur maison et le cimetière, les gens allument des bougies et jettent des pétales de fleurs pour aider leurs ancêtres à trouver leur chemin.'
+  ]]
+];
+function showDictee11(){
+  selectedQuiz=null;
+  menuButton.hidden=false;
+  root.dataset.quizId='dictee11';
+  root.innerHTML=`<div class="eyebrow">Orthographe 11 · Mexique</div><h1 tabindex="-1">Dia de los muertos</h1>
+    <p>Devant un nom, regarde le nombre : <b>leur maison</b>, <b>leurs cadeaux</b>. Devant un verbe, quand <b>leur</b> signifie « à eux » ou « à elles », il reste invariable : on <b>leur</b> offre des fleurs.</p>
+    <div class="dict-modes"><button class="primary" id="dict-words">Dictée de mots · 10 mots</button>
+    ${lesson11Passages.map(([title],i)=>'<button class="secondary" data-passage="'+i+'">'+escapeHTML(title)+' · sur papier</button>').join('')}</div>
+    <details><summary>Revoir tous les mots de la fiche</summary>
+    ${Object.entries(lesson11Words).map(([type,words])=>'<p><strong>'+escapeHTML(type)+'</strong> · '+words.map(escapeHTML).join(', ')+'</p>').join('')}</details>
+    <p class="note">Fiche Orthographe 11 et dictée 11 · Dictées et Histoire des arts, Autour du monde, cycle 3 © Retz.</p>`;
+  function startWords(){
+    const entries=Object.entries(lesson11Words).flatMap(([type,words])=>words.map(word=>[word,type]));
+    runWordDictation(entries,'mots11','Dia de los muertos',11,startWords);
+  }
+  root.querySelector('#dict-words').onclick=startWords;
+  root.querySelectorAll('[data-passage]').forEach(button=>{
+    button.onclick=()=>showPassage11(Number(button.dataset.passage));
+  });
+  focusHeading();
+}
+function showPassage11(passageIndex){
+  const [title,segments]=lesson11Passages[passageIndex];
+  const synth=window.speechSynthesis;
+  let position=0;
+  root.dataset.quizId='passage11';
+  function render(){
+    const segment=segments[position];
+    const last=position===segments.length-1;
+    root.innerHTML=`<div class="eyebrow">Dia de los muertos · Sur papier</div><h1 tabindex="-1">${title}</h1>
+      <p>Écoute ou fais-toi dicter le passage. Écris-le sur ta feuille, puis ouvre le corrigé.</p>
+      <p><strong>Passage ${position+1} sur ${segments.length}</strong></p>
+      <button class="secondary" id="listen-passage">Écouter ce passage</button><p id="passage-status" role="status"></p>
+      <details><summary>Texte à dicter ou à corriger</summary><p>${escapeHTML(segment)}</p></details>
+      <button class="primary" id="next-passage">${last?'Terminer':'Passage suivant'}</button>`;
+    const status=root.querySelector('#passage-status');
+    root.querySelector('#listen-passage').onclick=()=>{
+      const voice=synth?.getVoices().find(v=>v.localService && /^fr(?:[-_]|$)/i.test(v.lang));
+      if(!voice){status.textContent='Voix française indisponible. Une personne peut te lire le texte à dicter.';return;}
+      synth.cancel();
+      const utterance=new SpeechSynthesisUtterance(segment);
+      utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=.78;
+      utterance.onerror=()=>{status.textContent='Lecture interrompue. Tu peux réécouter le passage.';};
+      synth.speak(utterance);
+    };
+    root.querySelector('#next-passage').onclick=()=>{
+      synth?.cancel();
+      if(last){showDictee11();return;}
+      position++;render();
+    };
+    focusHeading();
+  }
+  render();
 }
 
 function showExactConjugation(){
@@ -22660,7 +23113,7 @@ function summary(){
 start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
-const EXERCISE_SHORTCUTS={'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -22670,7 +23123,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-11-24.REVISIONS.7';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.11';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
