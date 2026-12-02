@@ -22977,7 +22977,7 @@ function showConj2(){
  }
  render();
 }
-// Exercises for the public practice set and the family copy opened from the homework Page.
+// Interactive practice for the seven activities on noun groups.
 const grammarPractice={
  "find":[["La jeune chatte grise|observe|cette fenêtre.","DANA","DN"],["Le petit jardinier|arrose|des roses blanches.","DAN","DNA"],["L’écureuil|cache|les grosses noisettes brunes.","DN","DANA"]],
  "reduce":[["La jolie mésange bleue attrape une petite graine.","La mésange|mésange","une graine|graine"],["Le randonneur suit un sentier étroit.","Le randonneur|randonneur","un sentier|sentier"],["Une jeune musicienne accorde son nouveau violon.","Une musicienne|musicienne","son violon|violon"],["Ces voiliers rouges longent les falaises blanches.","Ces voiliers|voiliers","les falaises|falaises"]],
@@ -22986,25 +22986,6 @@ const grammarPractice={
  "expand":[["Cette voyageuse dessine des cabanes.","voyageuse","cabanes","adjectif","Cette voyageuse dessine des cabanes pointues.","Pointues décrit les cabanes et s’accorde au féminin pluriel."],["Le garçon porte un panier.","garçon","panier","complément du nom","Le garçon porte un panier en osier.","En osier précise la matière du panier."],["La voisine prépare une tarte.","voisine","tarte","complément du nom","La voisine prépare une tarte aux pommes.","Aux pommes précise le nom tarte."]],
  "transform":[["une promenade nocturne","une promenade de nuit","complément du nom"],["une journée de pluie","une journée pluvieuse","adjectif"],["une sortie scolaire","une sortie de l’école","complément du nom"],["une ville de France","une ville française","adjectif"]]
 };
-const grammarFamilyDigest='3fbc94e4c9bf364a1125e6adeb8ea4e9471bf5a73635018e20023c27b413877b';
-const grammarStorage='mes-revisions.groupe-nominal.mdi-2026';
-async function loadGrammarSheet(){
-  const supplied=location.hash.startsWith('#fiche=')?location.hash.slice(7):'';
-  let packed=supplied;
-  if(!packed){try{packed=localStorage.getItem(grammarStorage);}catch{}}
-  if(!packed)return grammarPractice;
-  try{
-    if(packed.length>5000)throw Error('Fiche trop longue');
-    const bytes=Uint8Array.from(atob(packed.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-    if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==grammarFamilyDigest)throw Error('Fiche inconnue');
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const data=await new Response(stream).json();
-    if(supplied){try{localStorage.setItem(grammarStorage,packed);}catch{}}
-    return data;
-  }catch{return grammarPractice;}
-}
-
 function grammarActivities(data){
   const structures={DN:'Déterminant + nom',DNA:'Déterminant + nom + adjectif',DAN:'Déterminant + adjectif + nom',DANA:'Déterminant + adjectif + nom + adjectif'};
   const field=(label,answer,options)=>({label,answer,options});
@@ -23045,15 +23026,13 @@ function grammarActivities(data){
   };
 }
 
-async function showGrammarGroups(){
+function showGrammarGroups(){
   selectedQuiz=null; menuButton.hidden=false; root.dataset.quizId='groupe-nominal';
-  const data=await loadGrammarSheet();
-  if(root.dataset.quizId!=='groupe-nominal')return;
-  const sheets=grammarActivities(data);
+  const sheets=grammarActivities(grammarPractice);
   const esc=escapeHTML;
   function choose(){
     root.innerHTML=`<div class="eyebrow">Grammaire · CM1</div><h1 tabindex="-1">Le groupe nominal</h1>
-      <p>${data===grammarPractice?'Entraînement avec des phrases originales sur les compétences des pages 139 et 140.':'Fiches du manuel · 1,2,3… Parcours Français CM, MDI 2026. Retrouve ici les phrases des deux pages.'}</p>
+      <p>Entraînement avec des phrases originales sur les compétences des pages 139 et 140 de 1,2,3… Parcours Français CM (MDI, 2026).</p>
       <div class="dict-modes"><button class="primary" data-sheet="139">Page 139 · 4 exercices</button>
       <button class="secondary" data-sheet="140">Page 140 · 3 exercices complémentaires</button></div>`;
     root.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>overview(b.dataset.sheet));
@@ -23364,7 +23343,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.14';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.15';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
