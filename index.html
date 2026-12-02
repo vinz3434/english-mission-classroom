@@ -48,6 +48,7 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
 .quiz-option.menu-french{background:#edf5fc;border-color:#c5dcee;box-shadow:0 5px 0 #c5dcee}.menu-french .option-icon{background:#d7eaf9}
 .quiz-option.menu-archive{background:#f7f7fa;border-color:#dce0e8;box-shadow:0 5px 0 #dce0e8}.menu-archive .option-icon{background:#e8eaf0}
 .menu-archives{margin:20px 0 12px;border:1px solid #dce0e8;border-radius:15px;padding:0 12px}.menu-archives summary{min-height:48px;padding:12px 4px;cursor:pointer;font-weight:800}.menu-archives .quiz-menu{margin:0 0 14px}.dictation-progress{margin:20px 0 12px;font-weight:800}
+.leur-phrase{font-size:1.18rem;line-height:2.1}.leur-phrase select{font:inherit;padding:.15em .25em;border:1px solid currentColor;border-radius:6px}
 .mass-reference table{width:100%;border-collapse:collapse;text-align:center}.mass-reference caption{font-weight:bold;margin:8px}.mass-reference td{border:1px solid #87999c;padding:7px 0}.mass-reference p{font-size:.9rem}.dict-modes{display:grid;gap:10px;margin:18px 0}.dict-modes button{margin:0}
 </style>
 <style>
@@ -22706,6 +22707,7 @@ function showDictee11(){
   root.innerHTML=`<div class="eyebrow">Orthographe 11 · Mexique</div><h1 tabindex="-1">Dia de los muertos</h1>
     <p>Devant un nom, regarde le nombre : <b>leur maison</b>, <b>leurs cadeaux</b>. Devant un verbe, quand <b>leur</b> signifie « à eux » ou « à elles », il reste invariable : on <b>leur</b> offre des fleurs.</p>
     <div class="dict-modes"><button class="primary" id="dict-words">Dictée de mots · 10 mots</button>
+    <button class="secondary" id="leur-open">Leur ou leurs ? · 6 phrases à compléter</button>
     ${lesson11Passages.map(([title],i)=>'<button class="secondary" data-passage="'+i+'">'+escapeHTML(title)+' · sur papier</button>').join('')}</div>
     <details><summary>Revoir tous les mots de la fiche</summary>
     ${Object.entries(lesson11Words).map(([type,words])=>'<p><strong>'+escapeHTML(type)+'</strong> · '+words.map(escapeHTML).join(', ')+'</p>').join('')}</details>
@@ -22715,11 +22717,85 @@ function showDictee11(){
     runWordDictation(entries,'mots11','Dia de los muertos',11,startWords);
   }
   root.querySelector('#dict-words').onclick=startWords;
+  root.querySelector('#leur-open').onclick=showLeurPractice;
   root.querySelectorAll('[data-passage]').forEach(button=>{
     button.onclick=()=>showPassage11(Number(button.dataset.passage));
   });
   focusHeading();
 }
+function showLeurPractice(){
+  const rounds=[
+    {phrase:lesson11Passages[1][1][0], source:'Dictée flash 2', reasons:[
+      '« Ancêtres » est un nom au pluriel. On pourrait dire « les ancêtres ».',
+      'Les gens préparent une fête à leurs ancêtres. Le pronom « leur » signifie « à eux » et reste invariable.'
+    ]},
+    {phrase:lesson11Passages[2][1][0], source:'Dictée bilan', reasons:[
+      'On prépare une fête aux morts. Ici, « leur » veut dire « à eux ». Ce pronom reste invariable.'
+    ]},
+    {phrase:lesson11Passages[2][1][2], source:'Dictée bilan', reasons:[
+      'Regarde le nom qui suit le trou. « Ancêtres » est au pluriel, donc le déterminant « leurs » prend un s.'
+    ]},
+    {phrase:lesson11Passages[2][1][4], source:'Dictée bilan', reasons:[
+      'À qui les Mexicains offrent-ils des cadeaux ? Aux défunts. Le pronom « leur » remplace « aux défunts ».'
+    ]},
+    {phrase:lesson11Passages[2][1][5], source:'Dictée bilan', reasons:[
+      'On prépare des plats aux défunts. Devant « prépare », le pronom « leur » veut dire « à eux ».',
+      'On peut dire « les plats préférés ». « Plats » est au pluriel, donc le déterminant prend un s.'
+    ]},
+    {phrase:lesson11Passages[2][1][6], source:'Dictée bilan', reasons:[
+      'On peut dire « la maison ». « Maison » est au singulier, donc on écrit « leur maison ».',
+      'On pourrait dire « aider les ancêtres ». « Ancêtres » est au pluriel, donc on écrit « leurs ancêtres ».',
+      'On peut dire « trouver le chemin ». « Chemin » est au singulier, donc on écrit « leur chemin ».'
+    ]}
+  ];
+  selectedQuiz=null;
+  menuButton.hidden=false;
+  root.dataset.quizId='leur-leurs';
+  let roundIndex=0, score=0, answered=0;
+  const total=rounds.reduce((sum,round)=>sum+round.reasons.length,0);
+  function renderRound(){
+    const {source,phrase,reasons}=rounds[roundIndex];
+    const words=phrase.match(/\bleurs?\b/g);
+    let gap=0;
+    const prompt=escapeHTML(phrase).replace(/\bleurs?\b/g,()=>{
+      gap++;
+      return `<select aria-label="Trou ${gap}" required><option value="">…</option><option>leur</option><option>leurs</option></select>`;
+    });
+    root.innerHTML=`<div class="eyebrow">Dia de los muertos · ${source}</div>
+      <h1 tabindex="-1">Leur ou leurs ?</h1>
+      <p>Phrase ${roundIndex+1} sur ${rounds.length} · Choisis le mot qui convient dans chaque trou.</p>
+      <form id="leur-form"><p class="leur-phrase">${prompt}</p><button class="primary" type="submit">Vérifier ma phrase</button></form>
+      <div id="leur-result" aria-live="polite"></div>`;
+    const form=root.querySelector('#leur-form');
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const selects=[...form.querySelectorAll('select')];
+      if(selects[0].disabled || !form.reportValidity())return;
+      const corrections=selects.map((select,i)=>{
+        const right=select.value===words[i];
+        if(right)score++;
+        answered++;
+        select.disabled=true;
+        const mark=right?'✓ Bien choisi':'À revoir · tu as choisi « '+select.value+' »';
+        return `<li><strong>${mark} · ${words[i]}</strong><br>${escapeHTML(reasons[i])}</li>`;
+      });
+      form.querySelector('button').hidden=true;
+      const last=roundIndex===rounds.length-1;
+      const perfect=last && score===total;
+      if(perfect){collection=earnEgg(collection);saveCollection();}
+      root.querySelector('#leur-result').innerHTML=`<div class="feedback"><strong>Phrase corrigée</strong><p>${escapeHTML(phrase)}</p><ol>${corrections.join('')}</ol></div>
+        <p>${score} / ${answered} réponses justes${perfect?' · Un œuf gagné !':''}</p>
+        <button class="primary" id="leur-next">${last?'Recommencer':'Phrase suivante'}</button>
+        ${last?'<button class="secondary" id="leur-back">Retour à la dictée</button>':''}`;
+      root.querySelector('#leur-next').onclick=()=>{if(last){showLeurPractice();return;}roundIndex++;renderRound();};
+      if(last)root.querySelector('#leur-back').onclick=showDictee11;
+      root.querySelector('#leur-next').focus();
+    };
+    focusHeading();
+  }
+  renderRound();
+}
+
 function showPassage11(passageIndex){
   const [title,segments]=lesson11Passages[passageIndex];
   const synth=window.speechSynthesis;
@@ -23113,7 +23189,7 @@ function summary(){
 start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
-const EXERCISE_SHORTCUTS={masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -23123,7 +23199,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.11';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.12';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
