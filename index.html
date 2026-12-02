@@ -48,6 +48,7 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
 .quiz-option.menu-french{background:#edf5fc;border-color:#c5dcee;box-shadow:0 5px 0 #c5dcee}.menu-french .option-icon{background:#d7eaf9}
 .quiz-option.menu-archive{background:#f7f7fa;border-color:#dce0e8;box-shadow:0 5px 0 #dce0e8}.menu-archive .option-icon{background:#e8eaf0}
 .menu-archives{margin:20px 0 12px;border:1px solid #dce0e8;border-radius:15px;padding:0 12px}.menu-archives summary{min-height:48px;padding:12px 4px;cursor:pointer;font-weight:800}.menu-archives .quiz-menu{margin:0 0 14px}.dictation-progress{margin:20px 0 12px;font-weight:800}
+#gn-form{display:grid;gap:.5rem}#gn-form select{font:inherit;max-width:100%;padding:.55rem}#gn-form input{width:100%;min-width:0}
 .leur-phrase{font-size:1.18rem;line-height:2.1}.leur-phrase select{font:inherit;padding:.15em .25em;border:1px solid currentColor;border-radius:6px}
 .mass-reference table{width:100%;border-collapse:collapse;text-align:center}.mass-reference caption{font-weight:bold;margin:8px}.mass-reference td{border:1px solid #87999c;padding:7px 0}.mass-reference p{font-size:.9rem}.dict-modes{display:grid;gap:10px;margin:18px 0}.dict-modes button{margin:0}
 </style>
@@ -22347,6 +22348,7 @@ function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-ac
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
 const currentCards=[
+  ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Reconnais le nom noyau et enrichis le groupe.','2 fiches · 7 exercices'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
@@ -22369,7 +22371,7 @@ function showMenu(){
   const rest=Object.values(QUIZZES).filter(q=>!['englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
-  const actions={dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
+  const actions={'groupe-nominal':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
   root.querySelectorAll('[data-quiz]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.quiz)));focusHeading();
 }
@@ -22975,6 +22977,132 @@ function showConj2(){
  }
  render();
 }
+// Exercises for the public practice set and the family copy opened from the homework Page.
+const grammarPractice={
+ "find":[["La jeune chatte grise|observe|cette fenêtre.","DANA","DN"],["Le petit jardinier|arrose|des roses blanches.","DAN","DNA"],["L’écureuil|cache|les grosses noisettes brunes.","DN","DANA"]],
+ "reduce":[["La jolie mésange bleue attrape une petite graine.","La mésange|mésange","une graine|graine"],["Le randonneur suit un sentier étroit.","Le randonneur|randonneur","un sentier|sentier"],["Une jeune musicienne accorde son nouveau violon.","Une musicienne|musicienne","son violon|violon"],["Ces voiliers rouges longent les falaises blanches.","Ces voiliers|voiliers","les falaises|falaises"]],
+ "enrich":[["Le marin regarde une île.","marin","île","Le marin regarde une île déserte.","Déserte précise île, au féminin singulier."],["Les jardinières plantent des fleurs.","jardinières","fleurs","Les jardinières plantent des fleurs jaunes.","Jaunes précise fleurs, au féminin pluriel."],["Un renard traverse le chemin.","renard","chemin","Un renard roux traverse le chemin.","Roux précise renard, au masculin singulier."]],
+ "analyse":[["Lina|ouvre|la porte de son jardin.","propre","de"],["Elle ramasse|une feuille dorée.","adjectif"],["Elle observe|un vol d’oiseaux.","d’"],["Le grand chat blanc|longe|le mur de briques.","adjectif","de"],["Cette petite tortue|traverse|la cour ensoleillée.","adjectif","adjectif"]],
+ "expand":[["Cette voyageuse dessine des cabanes.","voyageuse","cabanes","adjectif","Cette voyageuse dessine des cabanes pointues.","Pointues décrit les cabanes et s’accorde au féminin pluriel."],["Le garçon porte un panier.","garçon","panier","complément du nom","Le garçon porte un panier en osier.","En osier précise la matière du panier."],["La voisine prépare une tarte.","voisine","tarte","complément du nom","La voisine prépare une tarte aux pommes.","Aux pommes précise le nom tarte."]],
+ "transform":[["une promenade nocturne","une promenade de nuit","complément du nom"],["une journée de pluie","une journée pluvieuse","adjectif"],["une sortie scolaire","une sortie de l’école","complément du nom"],["une ville de France","une ville française","adjectif"]]
+};
+const grammarFamilyDigest='3fbc94e4c9bf364a1125e6adeb8ea4e9471bf5a73635018e20023c27b413877b';
+const grammarStorage='mes-revisions.groupe-nominal.mdi-2026';
+async function loadGrammarSheet(){
+  const supplied=location.hash.startsWith('#fiche=')?location.hash.slice(7):'';
+  let packed=supplied;
+  if(!packed){try{packed=localStorage.getItem(grammarStorage);}catch{}}
+  if(!packed)return grammarPractice;
+  try{
+    if(packed.length>5000)throw Error('Fiche trop longue');
+    const bytes=Uint8Array.from(atob(packed.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==grammarFamilyDigest)throw Error('Fiche inconnue');
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const data=await new Response(stream).json();
+    if(supplied){try{localStorage.setItem(grammarStorage,packed);}catch{}}
+    return data;
+  }catch{return grammarPractice;}
+}
+
+function grammarActivities(data){
+  const structures={DN:'Déterminant + nom',DNA:'Déterminant + nom + adjectif',DAN:'Déterminant + adjectif + nom',DANA:'Déterminant + adjectif + nom + adjectif'};
+  const field=(label,answer,options)=>({label,answer,options});
+  const free=(label,answer,why)=>({label,answer,why,open:true});
+  function identify(row,analyse){
+    const [marked,...types]=row;
+    const pieces=marked.replace(/\.$/,'').split('|');
+    const groups=pieces.length===3?[pieces[0],pieces[2]]:[pieces[1]];
+    const fields=groups.map((group,i)=>field(groups.length===1?'Groupe nominal':'Groupe nominal '+(i+1),group));
+    if(analyse)groups.forEach((group,i)=>{
+      const type=types[i],name=groups.length===1?'ce groupe':'le groupe '+(i+1);
+      fields.push(field('Que contient '+name+' ?',type==='propre'?'Un nom propre seul':type==='adjectif'?'Un adjectif':'Un complément du nom',['Un adjectif','Un complément du nom','Un nom propre seul']));
+    });
+    if(analyse)fields.push(field('Préposition du complément du nom',types.find(t=>['de','d’'].includes(t))||'Aucune',['Aucune','de','d’','en']));
+    return {context:pieces.join(' ')+'.',fields};
+  }
+  const enrich=(row,kind)=>{
+    const [context,n1,n2]=row,[example,why]=row.slice(-2);
+    return {context,fields:[field('Premier nom noyau',n1),field('Deuxième nom noyau',n2),free('Réécris la phrase avec un '+kind+'.',example,why)]};
+  };
+  return {
+    139:[
+      {title:'Repérer les groupes nominaux',tip:'Recopie chaque groupe nominal en entier, dans l’ordre de la phrase.',items:data.find.map(row=>identify(row,false))},
+      {title:'Classer les groupes nominaux',tip:'Retrouve les mots qui composent chaque groupe, dans leur ordre.',items:data.find.flatMap(([marked,a,b])=>{
+        const [first,,last]=marked.replace(/\.$/,'').split('|');
+        return [[first,a],[last,b]].map(([context,code])=>({context,fields:[field('Composition du groupe',structures[code],Object.values(structures))]}));
+      })},
+      {title:'Réduire les groupes et retrouver les noyaux',tip:'Retire les adjectifs. Garde le déterminant et le nom de chaque groupe.',items:data.reduce.map(([context,...pairs])=>({context,fields:pairs.flatMap((pair,i)=>{
+        const [group,noun]=pair.split('|');return [field('Groupe '+(i+1)+' réduit',group),field('Nom noyau du groupe '+(i+1),noun)];
+      })}))},
+      {title:'Enrichir avec un adjectif',tip:'Repère les deux noms noyaux puis ajoute un adjectif avant ou après le nom de ton choix.',items:data.enrich.map(row=>enrich(row,'adjectif'))}
+    ],
+    140:[
+      {title:'Reconnaître les groupes et leurs expansions',tip:'Écris les groupes dans l’ordre, indique ce qui précise chaque nom et repère la préposition éventuelle. Un nom propre peut former un groupe à lui seul.',items:data.analyse.map(row=>identify(row,true))},
+      {title:'Ajouter une précision au nom',tip:'Repère les deux noms noyaux, puis enrichis un groupe avec la précision demandée.',items:data.expand.map(row=>enrich(row,row[3]))},
+      {title:'Passer de l’adjectif au complément du nom',tip:'Garde le même nom et le même sens. Change seulement la façon de le préciser.',items:data.transform.map(([context,example,kind])=>({context,fields:[free('Réécris le groupe avec un '+kind+'.',example,'Garde le nom « '+context.split(' ')[1]+' » et vérifie le sens de ta réponse.')] }))}
+    ]
+  };
+}
+
+async function showGrammarGroups(){
+  selectedQuiz=null; menuButton.hidden=false; root.dataset.quizId='groupe-nominal';
+  const data=await loadGrammarSheet();
+  if(root.dataset.quizId!=='groupe-nominal')return;
+  const sheets=grammarActivities(data);
+  const esc=escapeHTML;
+  function choose(){
+    root.innerHTML=`<div class="eyebrow">Grammaire · CM1</div><h1 tabindex="-1">Le groupe nominal</h1>
+      <p>${data===grammarPractice?'Entraînement avec des phrases originales sur les compétences des pages 139 et 140.':'Fiches du manuel · 1,2,3… Parcours Français CM, MDI 2026. Retrouve ici les phrases des deux pages.'}</p>
+      <div class="dict-modes"><button class="primary" data-sheet="139">Page 139 · 4 exercices</button>
+      <button class="secondary" data-sheet="140">Page 140 · 3 exercices complémentaires</button></div>`;
+    root.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>overview(b.dataset.sheet));
+    focusHeading();
+  }
+  function overview(page){
+    root.innerHTML=`<div class="eyebrow">Le groupe nominal · page ${page}</div><h1 tabindex="-1">Choisis un exercice</h1>
+      <div class="dict-modes">${sheets[page].map((task,i)=>`<button class="secondary" data-task="${i}">${i+1}. ${esc(task.title)}</button>`).join('')}</div>
+      <button class="small-button" id="gn-sheets">Choisir une fiche</button>`;
+    root.querySelector('#gn-sheets').onclick=choose;
+    root.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>exercise(page,Number(b.dataset.task),0));
+    focusHeading();
+  }
+  function normalizeGroup(s){return s.normalize('NFC').toLocaleLowerCase('fr').replace(/[’‘']/g,"'").replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');}
+  function exercise(page,taskId,n){
+    const task=sheets[page][taskId],item=task.items[n];
+    root.innerHTML=`<div class="eyebrow">Page ${page} · Exercice ${taskId+1} · ${n+1}/${task.items.length}</div><h1 tabindex="-1">${esc(task.title)}</h1>
+      <p>${esc(task.tip)}</p><p class="context">${esc(item.context)}</p>
+      <form id="gn-form">${item.fields.map((f,i)=>`<label for="gn-${i}">${esc(f.label)}</label>`+(f.options?`<select required id="gn-${i}"><option value="">Choisis…</option>${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="gn-${i}" required autocomplete="off" spellcheck="false" type="text">`)).join('')}
+      <button class="primary" type="submit">Voir la correction</button></form><div id="gn-feedback" aria-live="polite"></div>
+      <button class="small-button" id="gn-overview">Liste des exercices</button>`;
+    root.querySelector('#gn-overview').onclick=()=>overview(page);
+    const form=root.querySelector('form');
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const inputs=[...form.querySelectorAll('input, select')];
+      if(inputs[0].disabled)return;
+      const empty=inputs.find(input=>!input.value.trim());
+      if(empty){empty.focus();return;}
+      const feedback=item.fields.map((f,i)=>{
+        const match=normalizeGroup(inputs[i].value)===normalizeGroup(f.answer);
+        inputs[i].disabled=true;
+        if(f.open)return `<li><strong>${match?'Ta réponse correspond à l’exemple.':'Un exemple possible'}</strong><p>${esc(f.answer)}</p><p>${esc(f.why)} Une autre formulation peut convenir.</p></li>`;
+        return `<li><strong>${match?'✓':'À revoir'} · ${esc(f.label)}</strong><p>${esc(f.answer)}</p></li>`;
+      });
+      form.querySelector('button').hidden=true;
+      const last=n+1===task.items.length, end=last && taskId+1===sheets[page].length;
+      root.querySelector('#gn-feedback').innerHTML=`<div class="feedback"><strong>Corrigé</strong><ol>${feedback.join('')}</ol></div>
+        <button class="primary" id="gn-next">${end?'Terminer la fiche':last?'Exercice suivant':'Continuer'}</button>`;
+      root.querySelector('#gn-next').onclick=()=>{
+        if(end){choose();return;}
+        exercise(page,last?taskId+1:taskId,last?0:n+1);
+      };
+      root.querySelector('#gn-next').focus();
+    };focusHeading();
+  }
+  choose();
+}
+
 function showExactGrammar(){
  selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='exact-grammar';menuButton.hidden=false;
 const grammarKey=[{"noms":["griffes","Blanche-Neige","écaille","ogre","Croquette","baguette","pelage","sortilège","tempête","sorcier","fourrure"],"propres":["Blanche-Neige","Croquette"],"texte":[{"N":["magicien","chapeau"],"A":["vieux","énorme","pointu"]},{"N":["souris","fromage"],"A":["petite","grise","doré"]},{"N":["loup","lune"],"A":["solitaire","froide","brillante"]},{"N":["fée","baguette"],"A":["malicieuse","argentée"]}],"place":[{"options":[["gris","Le loup gris traversait une mystérieuse forêt."]]},{"options":[["magique","La vieille fée agitait une baguette magique dorée."],["magique","La vieille fée agitait une baguette dorée magique."]]},{"options":[["petit","Le petit renard volait un trésor étincelant."]]}]},{"noms":["bravoure","discernement","noblesse","présence","franchise","courage","fierté","prestige","caractère"],"majuscules":[["Victoria","Angleterre"],["Spencer","Hamilton","Buckingham"],["Cornouailles","Écosse"]],"texte":[{"N":["salle","femme","démarche","respect","personnes","robe","soie","couture","élégance","visage","volonté"],"A":["calme","distante","assurée","présentes","brodée","sobre","raffinée","sévère","inflexible"]}],"place":[{"options":[["fière","La reine fière traversait les immenses couloirs du palais royal."],["immenses","La fière reine traversait les couloirs immenses du palais royal."]],"unchanged":true,"note":"« La fière reine » et « les immenses couloirs » sont déjà possibles en français."},{"options":[["rouillée","Le vieux général portait une armure rouillée aux broderies dorées."]]},{"options":[["inquiet","Un messager inquiet aux mains tremblantes remit la mystérieuse lettre au roi."],["mystérieuse","Un inquiet messager aux mains tremblantes remit la lettre mystérieuse au roi."]],"unchanged":true,"note":"« Un inquiet messager » et « la mystérieuse lettre » sont aussi possibles en français."}]}];
@@ -23226,7 +23354,7 @@ function summary(){
 start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
-const EXERCISE_SHORTCUTS={'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={'groupe-nominal':showGrammarGroups,'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -23236,7 +23364,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.13';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.14';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
