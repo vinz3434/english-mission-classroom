@@ -22348,7 +22348,7 @@ function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-ac
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
 const currentCards=[
-  ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Reconnais le nom noyau et enrichis le groupe.','2 fiches · 7 exercices'],
+  ['groupe-nominal','menu-french','📚','Grammaire · Entraînement complémentaire','Le groupe nominal · Autres phrases','Pour les fiches de classe, ouvre Mes Révisions privé depuis les devoirs de jeudi.','7 exercices complémentaires'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
@@ -23031,15 +23031,15 @@ function showGrammarGroups(){
   const sheets=grammarActivities(grammarPractice);
   const esc=escapeHTML;
   function choose(){
-    root.innerHTML=`<div class="eyebrow">Grammaire · CM1</div><h1 tabindex="-1">Le groupe nominal</h1>
-      <p>Entraînement avec des phrases originales sur les compétences des pages 139 et 140 de 1,2,3… Parcours Français CM (MDI, 2026).</p>
-      <div class="dict-modes"><button class="primary" data-sheet="139">Page 139 · 4 exercices</button>
-      <button class="secondary" data-sheet="140">Page 140 · 3 exercices complémentaires</button></div>`;
+    root.innerHTML=`<div class="eyebrow">Grammaire · CM1</div><h1 tabindex="-1">Le groupe nominal · Autres phrases</h1>
+      <p>Pour les deux fiches de classe, ouvre le lien Mes Révisions privé sous le devoir de grammaire de jeudi. Les exercices ci-dessous permettent de continuer avec d’autres phrases.</p>
+      <div class="dict-modes"><button class="primary" data-sheet="139">Repérer les groupes nominaux</button>
+      <button class="secondary" data-sheet="140">Approfondir les expansions du nom</button></div>`;
     root.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>overview(b.dataset.sheet));
     focusHeading();
   }
   function overview(page){
-    root.innerHTML=`<div class="eyebrow">Le groupe nominal · page ${page}</div><h1 tabindex="-1">Choisis un exercice</h1>
+    root.innerHTML=`<div class="eyebrow">Entraînement complémentaire</div><h1 tabindex="-1">Choisis un exercice</h1>
       <div class="dict-modes">${sheets[page].map((task,i)=>`<button class="secondary" data-task="${i}">${i+1}. ${esc(task.title)}</button>`).join('')}</div>
       <button class="small-button" id="gn-sheets">Choisir une fiche</button>`;
     root.querySelector('#gn-sheets').onclick=choose;
@@ -23049,7 +23049,7 @@ function showGrammarGroups(){
   function normalizeGroup(s){return s.normalize('NFC').toLocaleLowerCase('fr').replace(/[’‘']/g,"'").replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');}
   function exercise(page,taskId,n){
     const task=sheets[page][taskId],item=task.items[n];
-    root.innerHTML=`<div class="eyebrow">Page ${page} · Exercice ${taskId+1} · ${n+1}/${task.items.length}</div><h1 tabindex="-1">${esc(task.title)}</h1>
+    root.innerHTML=`<div class="eyebrow">Entraînement · Exercice ${taskId+1} · ${n+1}/${task.items.length}</div><h1 tabindex="-1">${esc(task.title)}</h1>
       <p>${esc(task.tip)}</p><p class="context">${esc(item.context)}</p>
       <form id="gn-form">${item.fields.map((f,i)=>`<label for="gn-${i}">${esc(f.label)}</label>`+(f.options?`<select required id="gn-${i}"><option value="">Choisis…</option>${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="gn-${i}" required autocomplete="off" spellcheck="false" type="text">`)).join('')}
       <button class="primary" type="submit">Voir la correction</button></form><div id="gn-feedback" aria-live="polite"></div>
@@ -23343,7 +23343,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.15';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.16';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
