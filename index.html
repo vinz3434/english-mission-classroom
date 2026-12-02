@@ -51,6 +51,9 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
 #gn-form{display:grid;gap:.5rem}#gn-form select{font:inherit;max-width:100%;padding:.55rem}#gn-form input{width:100%;min-width:0}
 .leur-phrase{font-size:1.18rem;line-height:2.1}.leur-phrase select{font:inherit;padding:.15em .25em;border:1px solid currentColor;border-radius:6px}
 .mass-reference table{width:100%;border-collapse:collapse;text-align:center}.mass-reference caption{font-weight:bold;margin:8px}.mass-reference td{border:1px solid #87999c;padding:7px 0}.mass-reference p{font-size:.9rem}.dict-modes{display:grid;gap:10px;margin:18px 0}.dict-modes button{margin:0}
+
+#quiz[data-quiz-id="class-workbook"]:has(iframe){padding:0;overflow:hidden}
+#quiz[data-quiz-id="class-workbook"] iframe{display:block;width:100%;height:78vh;height:78dvh;min-height:22rem;border:0}
 </style>
 <style>
 #grammar-evaluation { color:#1d2433; line-height:1.55; }
@@ -22348,11 +22351,12 @@ function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-ac
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
 const currentCards=[
-  ['groupe-nominal','menu-french','📚','Grammaire · Entraînement complémentaire','Le groupe nominal · Autres phrases','Pour les fiches de classe, ouvre Mes Révisions privé depuis les devoirs de jeudi.','7 exercices complémentaires'],
+  ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal · Fiches de classe','Repère le nom noyau et travaille les expansions du nom.','2 fiches · 7 exercices'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
 const extraCards=[
+  ['groupe-nominal-entrainement','menu-french','📚','Grammaire','Le groupe nominal · Autres phrases','Poursuis avec des exercices complémentaires.','7 exercices'],
   ['multiplications','menu-maths','✖️','Mathématiques','Multiplications posées','Pose tes calculs étape par étape.','Entraînement'],
   ['nom-adjectif','menu-french','🔤','Grammaire','Le nom et l’adjectif','Repère les noms et les adjectifs.','8 exercices'],
   ['conjugaison-a','menu-french','📚','Conjugaison','Fiche de conjugaison','Repère et classe les verbes.','4 exercices'],
@@ -22371,7 +22375,7 @@ function showMenu(){
   const rest=Object.values(QUIZZES).filter(q=>!['englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
-  const actions={'groupe-nominal':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
+  const actions={'groupe-nominal':showClassWorkbook,'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
   root.querySelectorAll('[data-quiz]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.quiz)));focusHeading();
 }
@@ -23032,7 +23036,7 @@ function showGrammarGroups(){
   const esc=escapeHTML;
   function choose(){
     root.innerHTML=`<div class="eyebrow">Grammaire · CM1</div><h1 tabindex="-1">Le groupe nominal · Autres phrases</h1>
-      <p>Pour les deux fiches de classe, ouvre le lien Mes Révisions privé sous le devoir de grammaire de jeudi. Les exercices ci-dessous permettent de continuer avec d’autres phrases.</p>
+      <p>Pour retrouver les deux fiches de classe, choisis « Le groupe nominal · Fiches de classe » dans les révisions du moment.</p>
       <div class="dict-modes"><button class="primary" data-sheet="139">Repérer les groupes nominaux</button>
       <button class="secondary" data-sheet="140">Approfondir les expansions du nom</button></div>`;
     root.querySelectorAll('[data-sheet]').forEach(b=>b.onclick=()=>overview(b.dataset.sheet));
@@ -23333,7 +23337,53 @@ function summary(){
 start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
-const EXERCISE_SHORTCUTS={'groupe-nominal':showGrammarGroups,'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+
+function openClassFrame() {
+  selectedQuiz=null;
+  menuButton.hidden=false;
+  root.dataset.quizId='class-workbook';
+  const frame=document.createElement('iframe');
+  frame.title='Le groupe nominal · Fiches de classe';
+  frame.setAttribute('sandbox','allow-scripts');
+  root.replaceChildren(frame);
+  window.scrollTo(0,0);
+  return frame;
+}
+
+async function showClassWorkbook() {
+  selectedQuiz=null;
+  menuButton.hidden=false;
+  root.dataset.quizId='class-workbook';
+  const storageKey='mes-revisions.fiches-classe.v1';
+  const expected='f0cba280eaa77936776e94f18f8c851fbf11097286e8bc077db4553e9a4394a0';
+  async function matches(source) {
+    const data=new TextEncoder().encode(source);
+    const digest=await crypto.subtle.digest('SHA-256',data);
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')===expected;
+  }
+  root.innerHTML='<h1 tabindex="-1">Fiches de classe</h1><p>Choisis le fichier des deux fiches sur ton téléphone. Tu pourras ensuite les ouvrir ici, même hors connexion.</p><label for="class-file">Importer mes deux fiches</label><input type="file" id="class-file" accept=".html,text/html"><p role="status"></p>';
+  const input=root.querySelector('#class-file'),status=root.querySelector('[role=status]');
+  focusHeading();
+  let saved;
+  try { saved=localStorage.getItem(storageKey); } catch {}
+  if(saved && await matches(saved) && input.isConnected){openClassFrame().srcdoc=saved;return;}
+  input.onchange=async()=>{
+    const file=input.files[0];
+    if(!file)return;
+    try{
+      const source=file.size<=65536?await file.text():'';
+      if(!await matches(source)){status.textContent='Choisis le fichier Fiches-de-classe.html téléchargé depuis Mes Révisions privé.';input.value='';return;}
+      if(!input.isConnected)return;
+      let persisted=true;
+      try{localStorage.setItem(storageKey,source);}catch{persisted=false;}
+      const frame=openClassFrame();
+      frame.srcdoc=source;
+      if(!persisted){const note=document.createElement('p');note.textContent='Le stockage de cet appareil est plein ou indisponible. Les fiches sont ouvertes pour cette session.';root.prepend(note);}
+    }catch{status.textContent='La lecture a échoué. Sélectionne à nouveau le fichier.';input.value='';}
+  };
+}
+
+const EXERCISE_SHORTCUTS={'groupe-nominal':showClassWorkbook,'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -23343,7 +23393,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.16';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.17';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
