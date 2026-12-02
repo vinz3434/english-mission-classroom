@@ -22707,7 +22707,7 @@ function showDictee11(){
   root.innerHTML=`<div class="eyebrow">Orthographe 11 · Mexique</div><h1 tabindex="-1">Dia de los muertos</h1>
     <p>Devant un nom, regarde le nombre : <b>leur maison</b>, <b>leurs cadeaux</b>. Devant un verbe, quand <b>leur</b> signifie « à eux » ou « à elles », il reste invariable : on <b>leur</b> offre des fleurs.</p>
     <div class="dict-modes"><button class="primary" id="dict-words">Dictée de mots · 10 mots</button>
-    <button class="secondary" id="leur-open">Leur ou leurs ? · 6 phrases à compléter</button>
+    <button class="secondary" id="leur-open">Leur ou leurs ? · 4 séries de 6 phrases</button>
     ${lesson11Passages.map(([title],i)=>'<button class="secondary" data-passage="'+i+'">'+escapeHTML(title)+' · sur papier</button>').join('')}</div>
     <details><summary>Revoir tous les mots de la fiche</summary>
     ${Object.entries(lesson11Words).map(([type,words])=>'<p><strong>'+escapeHTML(type)+'</strong> · '+words.map(escapeHTML).join(', ')+'</p>').join('')}</details>
@@ -22717,14 +22717,13 @@ function showDictee11(){
     runWordDictation(entries,'mots11','Dia de los muertos',11,startWords);
   }
   root.querySelector('#dict-words').onclick=startWords;
-  root.querySelector('#leur-open').onclick=showLeurPractice;
+  root.querySelector('#leur-open').onclick=()=>showLeurPractice();
   root.querySelectorAll('[data-passage]').forEach(button=>{
     button.onclick=()=>showPassage11(Number(button.dataset.passage));
   });
   focusHeading();
 }
-function showLeurPractice(){
-  const rounds=[
+const originalLeurRounds=[
     {phrase:lesson11Passages[1][1][0], source:'Dictée flash 2', reasons:[
       '« Ancêtres » est un nom au pluriel. On pourrait dire « les ancêtres ».',
       'Les gens préparent une fête à leurs ancêtres. Le pronom « leur » signifie « à eux » et reste invariable.'
@@ -22748,6 +22747,41 @@ function showLeurPractice(){
       'On peut dire « trouver le chemin ». « Chemin » est au singulier, donc on écrit « leur chemin ».'
     ]}
   ];
+const extraLeurSeries=[
+  [
+    ['Les familles décorent leur maison avec des fleurs.', '« Maison » est au singulier. On peut dire « la maison ».'],
+    ['Les enfants allument leurs bougies près des tombes.', '« Bougies » est au pluriel. On peut dire « les bougies ».'],
+    ['Les grands-parents accueillent les enfants et leur montrent un autel.', 'À qui montrent-ils un autel ? Aux enfants. Le pronom « leur » signifie « à eux ».'],
+    ['Les familles sortent leurs photos et les posent sur leur autel.', 'Plusieurs photos sont sorties. Le déterminant s’accorde avec « photos ».', '« Autel » est au singulier. On pourrait dire « sur l’autel ».'],
+    ['Les enfants retrouvent leurs cousins et leur donnent des fleurs.', '« Cousins » est au pluriel. Le déterminant prend un s.', 'Les enfants donnent des fleurs à qui ? À leurs cousins. Le pronom « leur » reste invariable.'],
+    ['Les familles quittent leur maison avec leurs bougies pour éclairer leur chemin.', '« Maison » est au singulier, comme dans « la maison ».', '« Bougies » est au pluriel, comme dans « les bougies ».', '« Chemin » est au singulier. On peut dire « le chemin ».']
+  ],
+  [
+    ['Les enfants découpent du papier pour décorer leur table.', '« Table » est au singulier. Le déterminant s’écrit « leur ».'],
+    ['Les Mexicains se souviennent de leurs ancêtres pendant la fête.', 'On peut dire « des ancêtres ». Le nom est au pluriel, donc « leurs » prend un s.'],
+    ['Les familles pensent aux défunts et leur préparent un plat.', 'Le plat est préparé pour les défunts. Le pronom « leur » signifie ici « à eux ».'],
+    ['Les enfants découpent leurs fleurs en papier et les posent près de leur bougie.', '« Fleurs » est au pluriel. On peut dire « les fleurs ».', '« Bougie » est au singulier. On peut dire « la bougie ».'],
+    ['Les cousins arrivent avec leurs cadeaux et on leur ouvre la porte.', '« Cadeaux » est au pluriel, comme dans « les cadeaux ».', 'On ouvre la porte aux cousins. Devant « ouvre », « leur » est un pronom invariable.'],
+    ['Les enfants rejoignent leurs grands-parents et leur offrent leur plus beau dessin de squelette.', '« Grands-parents » désigne plusieurs personnes. Le déterminant prend un s.', 'À qui offrent-ils un dessin ? Aux grands-parents. Ce « leur » est un pronom.', 'Il y a un seul dessin. Malgré les mots « plus beau », le déterminant s’accorde avec « dessin ».']
+  ],
+  [
+    ['Au cimetière, les familles déposent leurs bouquets près des tombes.', '« Bouquets » est au pluriel. On peut dire « les bouquets ».'],
+    ['Les enfants suivent le chemin lumineux avec leur famille.', '« Famille » est au singulier. On écrit « leur famille ».'],
+    ['Les enfants regardent les bougies pendant que les adultes leur racontent la fête.', 'Les adultes racontent la fête aux enfants. Devant « racontent », le pronom « leur » reste invariable.'],
+    ['Les familles nettoient leur autel avant d’y déposer leurs cadeaux.', '« Autel » est au singulier, comme dans « l’autel ».', '« Cadeaux » est au pluriel, comme dans « les cadeaux ».'],
+    ['Les enfants cherchent leurs parents au cimetière et leur font signe.', '« Parents » est au pluriel. Le déterminant s’accorde avec ce nom.', 'Les enfants font signe à qui ? Aux parents. Ce « leur » signifie « à eux ».'],
+    ['Les familles placent les photos de leurs défunts sur leur autel pour leur rendre hommage.', 'Le nom « défunts » est au pluriel. On peut dire « les défunts ».', 'Le nom « autel » est au singulier. Le déterminant reste au singulier.', 'On rend hommage aux défunts. Le pronom « leur » signifie « à eux ».']
+  ]
+];
+const leurSeries=[
+  {title:'Les phrases de la dictée', rounds:originalLeurRounds},
+  ...extraLeurSeries.map((rows,index)=>({
+    title:['La maison et l’autel','Les préparatifs de la fête','Au cimetière'][index],
+    rounds:rows.map(([phrase,...reasons])=>({phrase,reasons,source:'Entraînement inspiré de la dictée'}))
+  }))
+];
+function showLeurPractice(seriesIndex=0){
+  const rounds=leurSeries[seriesIndex].rounds;
   selectedQuiz=null;
   menuButton.hidden=false;
   root.dataset.quizId='leur-leurs';
@@ -22763,9 +22797,12 @@ function showLeurPractice(){
     });
     root.innerHTML=`<div class="eyebrow">Dia de los muertos · ${source}</div>
       <h1 tabindex="-1">Leur ou leurs ?</h1>
+      <label for="leur-series">Choisir une série</label>
+      <select id="leur-series">${leurSeries.map(({title},i)=>`<option value="${i}" ${i===seriesIndex?'selected':''}>${i+1}. ${title}</option>`).join('')}</select>
       <p>Phrase ${roundIndex+1} sur ${rounds.length} · Choisis le mot qui convient dans chaque trou.</p>
       <form id="leur-form"><p class="leur-phrase">${prompt}</p><button class="primary" type="submit">Vérifier ma phrase</button></form>
       <div id="leur-result" aria-live="polite"></div>`;
+    root.querySelector('#leur-series').onchange=event=>showLeurPractice(Number(event.target.value));
     const form=root.querySelector('#leur-form');
     form.onsubmit=event=>{
       event.preventDefault();
@@ -22785,9 +22822,9 @@ function showLeurPractice(){
       if(perfect){collection=earnEgg(collection);saveCollection();}
       root.querySelector('#leur-result').innerHTML=`<div class="feedback"><strong>Phrase corrigée</strong><p>${escapeHTML(phrase)}</p><ol>${corrections.join('')}</ol></div>
         <p>${score} / ${answered} réponses justes${perfect?' · Un œuf gagné !':''}</p>
-        <button class="primary" id="leur-next">${last?'Recommencer':'Phrase suivante'}</button>
+        <button class="primary" id="leur-next">${last?(seriesIndex<leurSeries.length-1?'Série suivante':'Revenir aux phrases de la dictée'):'Phrase suivante'}</button>
         ${last?'<button class="secondary" id="leur-back">Retour à la dictée</button>':''}`;
-      root.querySelector('#leur-next').onclick=()=>{if(last){showLeurPractice();return;}roundIndex++;renderRound();};
+      root.querySelector('#leur-next').onclick=()=>{if(last){showLeurPractice((seriesIndex+1)%leurSeries.length);return;}roundIndex++;renderRound();};
       if(last)root.querySelector('#leur-back').onclick=showDictee11;
       root.querySelector('#leur-next').focus();
     };
@@ -23199,7 +23236,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.12';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.13';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
