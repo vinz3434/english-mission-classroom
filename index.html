@@ -26183,11 +26183,11 @@ function showMenu(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='menu';menuButton.hidden=true;
   const card=q=>menuCard(q.id,q.id,icons[q.id]||(q.id.startsWith("masses")?"⚖️":"📘"),q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
-  const currentQuizIds=['massesEval1','massesEval2','masses','englishHighlights','geometryGeom3'];
+  const currentQuizIds=['masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
-  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+card(QUIZZES.massesEval1)+card(QUIZZES.massesEval2)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.filter(id=>!['massesEval1','massesEval2'].includes(id)).map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
+  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+localMassCard(0)+localMassCard(1)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
-  const actions={'leur-leurs':()=>showLeurPractice(),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
+  const actions={'mass-local-0':()=>showLocalMassEvaluation(0),'mass-local-1':()=>showLocalMassEvaluation(1),'leur-leurs':()=>showLeurPractice(),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
   root.querySelectorAll('[data-quiz]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.quiz)));focusHeading();
 }
@@ -26199,8 +26199,9 @@ function showThanksgivingModes(){
 }
 function showMassEvaluations(){
  selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='masses';menuButton.hidden=false;
- root.innerHTML='<div class="eyebrow">Mathématiques · CM1</div><h1 tabindex="-1">Les mesures de masse</h1><p class="intro">Choisis l’une des deux évaluations ou l’entraînement libre.</p><div class="quiz-menu">'+['massesEval1','massesEval2','masses'].map(id=>{const q=QUIZZES[id];return menuCard(id,'masses','⚖️',q.subject,id==='masses'?'Entraînement libre':q.title,q.menuDescription,q.size+' questions','data-mass-mode');}).join('')+'</div>';
- root.querySelectorAll('[data-mass-mode]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.massMode)));focusHeading();
+ root.innerHTML='<div class="eyebrow">Mathématiques · CM1</div><h1 tabindex="-1">Les mesures de masse</h1><p class="intro">Choisis les évaluations du manuel ou l’entraînement libre.</p><div class="quiz-menu">'+localMassCard(0)+localMassCard(1)+menuCard('masses','masses','⚖️','Mathématiques · CM1','Entraînement libre',QUIZZES.masses.menuDescription,QUIZZES.masses.size+' questions','data-mass-mode')+'</div>';
+ root.querySelectorAll('[data-menu-action]').forEach(button=>button.onclick=()=>showLocalMassEvaluation(button.dataset.menuAction==='mass-local-0'?0:1));
+ root.querySelector('[data-mass-mode]').onclick=()=>showWelcome('masses');focusHeading();
 }
 function showWelcome(id){
   selectedQuiz=QUIZZES[id];questions=[];results=[];index=0;submitted=false;root.dataset.quizId=id;menuButton.hidden=false;
@@ -27156,7 +27157,158 @@ start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
 
-const EXERCISE_SHORTCUTS={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showWelcome('massesEval1'),'masses-evaluation-2':()=>showWelcome('massesEval2'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+
+/* Private evaluations: content stays on this device. No uploads, remote links, or executable imports. */
+const LOCAL_MASS_KEY='mes-revisions.local-evaluations.masses.v1';
+const LOCAL_MASS_SCHEMA='mes-revisions.local-evaluations.v1';
+const localMassTypes=new Set(['choice','text','pair','labels','weights','order','number','mass']);
+let localMassStorageWarning=false;
+function localMassValidate(p){
+ const str=(v,n=500)=>typeof v==='string'&&v.length>0&&v.length<=n;
+ const nums=v=>Array.isArray(v)&&v.every(Number.isFinite);
+ if(!p||p.schema!==LOCAL_MASS_SCHEMA||!str(p.title,150)||!str(p.source,1000)||!p.images||typeof p.images!=='object'||Array.isArray(p.images)||!Array.isArray(p.evaluations)||p.evaluations.length!==2)return false;
+ const images=Object.entries(p.images);
+ if(images.length>60||images.some(([k,v])=>!/^[a-zA-Z0-9_-]{1,60}$/.test(k)||typeof v!=='string'||v.length>1000000||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)))return false;
+ for(const [i,e] of p.evaluations.entries()){
+  if(!e||!str(e.title,150)||!Number.isInteger(e.folio)||!Array.isArray(e.questions)||e.questions.length!==[16,22][i])return false;
+  const ids=new Set();
+  for(const q of e.questions){
+   if(!q||!str(q.id,70)||ids.has(q.id)||!Number.isInteger(q.exercise)||q.exercise<1||q.exercise>10||!localMassTypes.has(q.type)||!str(q.prompt)||!str(q.why,1000)||!Object.hasOwn(p.images,q.image)||(q.detail&&!Object.hasOwn(p.images,q.detail)))return false;
+   ids.add(q.id);
+   if(['choice','text','order'].includes(q.type)&&(!Array.isArray(q.answer)||!q.answer.length||!q.answer.every(v=>str(v,100))))return false;
+   if(['choice','order','pair'].includes(q.type)&&(!Array.isArray(q.options)||q.options.length<2||q.options.length>12||!q.options.every(v=>str(v,100))||new Set(q.options).size!==q.options.length))return false;
+   if(q.type==='choice'&&!q.options.includes(q.answer[0]))return false;
+   if(q.type==='pair'&&(!Array.isArray(q.answer)||q.answer.length!==2||new Set(q.answer).size!==2||q.answer.some(v=>!Number.isInteger(v)||v<0||v>=q.options.length)))return false;
+   if(q.type==='order'&&(q.answer.length!==q.options.length||new Set(q.answer).size!==q.answer.length||q.answer.some(v=>!q.options.includes(v))))return false;
+   if(q.type==='labels'&&(!nums(q.answer)||q.answer.length<1||q.answer.length>12||!Array.isArray(q.positions)||q.positions.length!==q.answer.length||!q.positions.every(v=>str(v,100))))return false;
+   if(q.type==='weights'&&(!nums(q.options)||q.options.length<1||q.options.length>20||q.options.some(v=>v<=0)))return false;
+   if(['number','weights','mass'].includes(q.type)&&(!Number.isFinite(q.answer)||q.answer<0))return false;
+   if(q.type==='number'&&!['g','kg','dg','cg','mg','dag','hg','q','t'].includes(q.unit))return false;
+  }
+ }
+ return true;
+}
+function localMassNumber(v,unit=''){
+ let x=String(v).trim().toLowerCase().replace(/[\s\u00a0\u202f]/g,'').replace(',','.');
+ if(unit&&x.endsWith(unit))x=x.slice(0,-unit.length);
+ return /^\d+(?:\.\d+)?$/.test(x)?Number(x):NaN;
+}
+function localMassInGrams(v){
+ const x=String(v).trim().toLowerCase().replace(/[\s\u00a0\u202f]/g,'').replace(/,/g,'.');
+ let m=x.match(/^(\d+(?:\.\d+)?)kg(?:(\d+(?:\.\d+)?)g)?$/);
+ if(m)return Number(m[1])*1000+Number(m[2]||0);
+ m=x.match(/^(\d+(?:\.\d+)?)g$/);
+ return m?Number(m[1]):NaN;
+}
+function localMassText(v){return String(v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');}
+function localMassCorrect(q,v){
+ const near=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<1e-8;
+ if(q.type==='choice'||q.type==='text')return q.answer.some(a=>localMassText(a)===localMassText(v));
+ if(q.type==='pair')return Array.isArray(v)&&v.length===2&&q.answer.every(a=>v.includes(a));
+ if(q.type==='order')return Array.isArray(v)&&v.length===q.answer.length&&v.every((a,i)=>a===q.answer[i]);
+ if(q.type==='labels')return Array.isArray(v)&&v.length===q.answer.length&&v.every((a,i)=>near(localMassNumber(a,'g'),q.answer[i]));
+ if(q.type==='weights')return Array.isArray(v)&&v.length>0&&v.every(a=>q.options.includes(a))&&near(v.reduce((a,b)=>a+b,0),q.answer);
+ if(q.type==='number')return near(localMassNumber(v,q.unit),q.answer);
+ if(q.type==='mass')return near(localMassInGrams(v),q.answer);
+ return false;
+}
+function localMassRead(){
+ try{const t=localStorage.getItem(LOCAL_MASS_KEY);if(!t||t.length>4000000)return null;const p=JSON.parse(t);return localMassValidate(p)?p:null;}catch{return null;}
+}
+let localMassPack=localMassRead();
+function localMassCard(i){
+ return menuCard('mass-local-'+i,'masses','⚖️','Mathématiques · CM1','Mesures de masse · Évaluation '+(i+1)+' du manuel',localMassPack?'Questions et figures originales · correction après chaque réponse.':'Questions et figures originales · chargement privé une seule fois.',localMassPack?'Commencer · '+localMassPack.evaluations[i].questions.length+' questions':'Charger les évaluations','data-menu-action');
+}
+function localMassImportScreen(i){
+ selectedQuiz=null;questions=[];results=[];index=0;submitted=false;menuButton.hidden=false;root.dataset.quizId='mass-local-import';
+ root.innerHTML='<div class="eyebrow">Mesures de masse · Manuel</div><h1 tabindex="-1">Charger les deux évaluations</h1><p>Télécharge le fichier d’évaluations reçu de ton parent, puis sélectionne-le ici une seule fois. Les feuilles restent sur cet appareil : aucun envoi sur Internet.</p><label for="mass-local-file">Fichier des évaluations (.json)</label><input id="mass-local-file" type="file" accept=".json,application/json"><p id="mass-local-status" role="status" aria-live="polite"></p><button class="secondary" id="mass-local-back">Retour aux missions</button>';
+ const input=root.querySelector('#mass-local-file'),status=root.querySelector('#mass-local-status');
+ input.addEventListener('change',async()=>{
+  const f=input.files&&input.files[0];if(!f)return;
+  if(f.size>4000000){status.textContent='Ce fichier est trop volumineux.';return;}
+  try{
+   const t=await f.text(),p=JSON.parse(t);if(!localMassValidate(p))throw Error('format');
+   if(root.dataset.quizId!=='mass-local-import')return;
+   localMassPack=p;localMassStorageWarning=false;
+   try{localStorage.setItem(LOCAL_MASS_KEY,t);if(!localMassRead())throw Error('stockage');}catch{localMassStorageWarning=true;}
+   showLocalMassEvaluation(i);
+  }catch{status.textContent='Ce fichier ne correspond pas aux deux évaluations. Sélectionne le fichier JSON prévu.';}
+ });
+ root.querySelector('#mass-local-back').onclick=showMenu;focusHeading();
+}
+function showLocalMassEvaluation(i){
+ if(!localMassPack)return localMassImportScreen(i);
+ const e=localMassPack.evaluations[i];
+ selectedQuiz=null;questions=[];results=[];index=0;submitted=false;menuButton.hidden=false;root.dataset.quizId='mass-local-'+i;
+ root.innerHTML='<div class="eyebrow">Mathématiques · CM1 · Page '+e.folio+'</div><h1 tabindex="-1">'+escapeHTML(e.title)+'</h1><p class="intro">'+e.questions.length+' questions dans l’ordre du manuel. Les consignes et les dessins sont ceux des feuilles originales. Lis chaque consigne puis réponds.</p><p class="reward-rule">🥚 Une évaluation entièrement réussie donne un œuf.</p>'+(localMassStorageWarning?'<p role="alert">Le stockage local est indisponible : les feuilles resteront accessibles seulement pendant cette visite.</p>':'')+'<button class="primary" id="mass-local-start">Commencer</button><button class="secondary" id="mass-local-return">Retour aux missions</button><p class="note">'+escapeHTML(localMassPack.source)+'</p>';
+ root.querySelector('#mass-local-start').onclick=()=>runLocalMass(i);
+ root.querySelector('#mass-local-return').onclick=showMenu;focusHeading();
+}
+function runLocalMass(mode){
+ const pack=localMassPack,e=pack.evaluations[mode],qs=e.questions;let pos=0,history=[],rewarded=false;
+ root.dataset.quizId='mass-local-'+mode;
+ function show(){
+  const q=qs[pos];let chosen=[],one='',locked=false;
+  root.dataset.questionId=q.id;
+  const pic=(key,alt,detail=false)=>'<div class="mass-local-picture" style="overflow:auto;border:1px solid var(--border,#d6dfdb);border-radius:8px;margin:10px 0;background:#fff"><img alt="'+escapeHTML(alt)+'" src="'+escapeHTML(pack.images[key])+'" style="display:block;width:'+(detail?'min(100%,360px)':'100%')+';height:auto;margin:auto;max-width:none"></div>';
+  const labels=q.type==='labels';
+  let fields='';
+  if(['choice','pair','order','weights'].includes(q.type)){
+   fields='<div id="mass-local-options" class="answer-choices" role="group" aria-label="Choix">'+q.options.map((a,j)=>'<button type="button" class="choice" data-mass-option="'+j+'" aria-pressed="false">'+escapeHTML(a)+(q.type==='weights'?' g':'')+'</button>').join('')+'</div>';
+   if(q.type==='order'||q.type==='weights')fields+='<div class="order-workbench"><p id="mass-local-picked" aria-live="polite"></p><button class="small-button" id="mass-local-undo" type="button" disabled>Retirer le dernier</button></div>';
+  }else if(labels){
+   fields='<div id="mass-local-labels">'+q.positions.map((p,j)=>'<label for="mass-local-label-'+j+'">'+escapeHTML(p)+' (g)</label><input id="mass-local-label-'+j+'" class="mass-local-label" inputmode="numeric" autocomplete="off" placeholder="…">').join('')+'</div>';
+  }else{
+   fields='<label for="mass-local-answer">Ta réponse'+(q.unit?' ('+escapeHTML(q.unit)+')':'')+'</label><input id="mass-local-answer" inputmode="'+(q.type==='number'?'decimal':'text')+'" autocomplete="off" placeholder="Écris ta réponse…" maxlength="120">';
+  }
+  root.innerHTML='<div class="topline"><span>Question '+(pos+1)+' sur '+qs.length+'</span><span class="category">Exercice '+q.exercise+'</span></div><div class="progress"><div style="width:'+(100*pos/qs.length)+'%"></div></div><h2 tabindex="-1">Exercice '+q.exercise+'</h2>'+pic(q.image,'Consigne originale et figures du manuel')+'<button type="button" class="small-button" id="mass-local-zoom">Agrandir la feuille</button>'+(q.detail?pic(q.detail,'Balance originale à compléter',true):'')+'<h3>'+escapeHTML(q.prompt)+'</h3>'+(q.type==='pair'?'<p class="note">Choisis exactement deux réponses.</p>':'')+(q.type==='weights'?'<p class="note">Ajoute les poids nécessaires ; un même poids peut être utilisé plusieurs fois.</p>':'')+'<form id="mass-local-form" novalidate>'+fields+'<button class="primary" id="mass-local-check" type="submit" disabled>Valider ma réponse</button></form><div id="mass-local-feedback" aria-live="polite"></div>';
+  const check=root.querySelector('#mass-local-check'),opt=[...root.querySelectorAll('[data-mass-option]')],answerInput=root.querySelector('#mass-local-answer'),labelInputs=[...root.querySelectorAll('.mass-local-label')],undo=root.querySelector('#mass-local-undo'),picked=root.querySelector('#mass-local-picked');
+  function value(){return labels?labelInputs.map(x=>x.value):q.type==='choice'?one:q.type==='pair'||q.type==='order'||q.type==='weights'?chosen:answerInput.value;}
+  function ready(){const v=value();return labels?v.every(x=>x.trim()):q.type==='pair'?v.length===2:q.type==='order'?v.length===q.options.length:q.type==='weights'?v.length>0:String(v).trim().length>0;}
+  function update(){
+   opt.forEach((b,j)=>{
+    const active=q.type==='pair'?chosen.includes(j):q.type==='order'?chosen.includes(q.options[j]):q.type==='choice'?one===q.options[j]:false;
+    b.setAttribute('aria-pressed',String(active));b.classList.toggle('chosen',active);if(q.type==='order')b.disabled=active;
+   });
+   if(picked)picked.textContent=chosen.length?chosen.map(v=>String(v)+(q.type==='weights'?' g':'')).join(q.type==='weights'?' + ':' → '):'Aucun choix pour le moment.';
+   if(undo)undo.disabled=chosen.length===0;check.disabled=!ready();
+  }
+  root.querySelector('#mass-local-zoom').onclick=ev=>{const img=root.querySelector('.mass-local-picture img'),zoom=ev.currentTarget.dataset.zoom==='1';img.style.width=zoom?'100%':'850px';ev.currentTarget.dataset.zoom=zoom?'0':'1';ev.currentTarget.textContent=zoom?'Agrandir la feuille':'Réduire la feuille';};
+  opt.forEach((b,j)=>b.onclick=()=>{
+   if(locked)return;
+   if(q.type==='choice')one=q.options[j];
+   if(q.type==='pair'){if(chosen.includes(j))chosen=chosen.filter(x=>x!==j);else if(chosen.length<2)chosen.push(j);}
+   if(q.type==='order'&&!chosen.includes(q.options[j]))chosen.push(q.options[j]);
+   if(q.type==='weights'&&chosen.length<50)chosen.push(q.options[j]);
+   update();
+  });
+  if(undo)undo.onclick=()=>{if(!locked){chosen.pop();update();}};
+  if(answerInput)answerInput.oninput=update;labelInputs.forEach(el=>el.oninput=update);
+  update();
+  root.querySelector('#mass-local-form').onsubmit=event=>{
+   event.preventDefault();if(locked||!ready())return;locked=true;
+   const v=value(),ok=localMassCorrect(q,v);history.push({q,ok});
+   [...root.querySelectorAll('#mass-local-form button,#mass-local-form input')].forEach(el=>el.disabled=true);check.hidden=true;
+   if(labels)labelInputs.forEach((el,j)=>{const correct=localMassNumber(el.value,'g')===q.answer[j];el.style.background=correct?'#ecfdf3':'#fff0e6';el.style.borderColor=correct?'#176047':'#a0381e';el.style.opacity='1';el.setAttribute('aria-invalid',String(!correct));});
+   if(q.type==='choice'||q.type==='pair')opt.forEach((el,j)=>{const correct=q.type==='choice'?localMassCorrect(q,q.options[j]):q.answer.includes(j);el.style.background=correct?'#ecfdf3':(q.type==='choice'?one===q.options[j]:chosen.includes(j))?'#fff0e6':'';el.style.borderColor=correct?'#176047':(q.type==='choice'?one===q.options[j]:chosen.includes(j))?'#a0381e':'';el.style.opacity='1';});
+   if(answerInput){answerInput.style.background=ok?'#ecfdf3':'#fff0e6';answerInput.style.borderColor=ok?'#176047':'#a0381e';answerInput.style.opacity='1';answerInput.setAttribute('aria-invalid',String(!ok));}
+   root.querySelector('#mass-local-feedback').innerHTML='<div class="feedback '+(ok?'correct':'')+'"><strong>'+(ok?'✓ Bonne réponse !':'À revoir')+'</strong><p>'+escapeHTML(q.why)+'</p></div><button class="primary" id="mass-local-next">'+(pos===qs.length-1?'Voir mon résultat':'Question suivante')+'</button>';
+   root.querySelector('#mass-local-next').onclick=()=>{if(++pos===qs.length)finish();else show();};
+   root.querySelector('#mass-local-next').focus({preventScroll:true});
+  };focusHeading();
+ }
+ function finish(){
+  const score=history.filter(x=>x.ok).length;
+  if(score===qs.length&&!rewarded){rewarded=true;collection=earnEgg(collection);saveCollection();}
+  root.innerHTML='<div class="eyebrow">'+escapeHTML(e.title)+'</div><h1 tabindex="-1">Mon résultat</h1><div class="score">'+score+'<span> / '+qs.length+'</span></div>'+(rewarded?'<p class="reward-rule">🥚 Évaluation entièrement réussie : un œuf gagné.</p>':'')+'<ol class="review">'+history.map(({q,ok})=>'<li><strong class="'+(ok?'right':'wrong')+'">'+(ok?'✓ Réussi':'À revoir')+'</strong> · Exercice '+q.exercise+'<p>'+escapeHTML(q.prompt)+'</p><p>'+escapeHTML(q.why)+'</p></li>').join('')+'</ol><button class="primary" id="mass-local-again">Refaire cette évaluation</button><button class="secondary" id="mass-local-other">Choisir une autre mission</button><p class="note">'+escapeHTML(pack.source)+'</p>';
+  root.querySelector('#mass-local-again').onclick=()=>runLocalMass(mode);root.querySelector('#mass-local-other').onclick=showMenu;focusHeading();
+ }
+ show();
+}
+
+QUIZZES.massesEval1.title='Mesures de masse · Entraînement adapté 1';
+QUIZZES.massesEval2.title='Mesures de masse · Entraînement adapté 2';
+const EXERCISE_SHORTCUTS={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -27166,7 +27318,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.23';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.24';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
