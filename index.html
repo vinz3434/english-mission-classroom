@@ -50,6 +50,7 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
 .menu-archives{margin:20px 0 12px;border:1px solid #dce0e8;border-radius:15px;padding:0 12px}.menu-archives summary{min-height:48px;padding:12px 4px;cursor:pointer;font-weight:800}.menu-archives .quiz-menu{margin:0 0 14px}.dictation-progress{margin:20px 0 12px;font-weight:800}
 #gn-form{display:grid;gap:.5rem}#gn-form select{font:inherit;max-width:100%;padding:.55rem}#gn-form input{width:100%;min-width:0}
 .leur-phrase{font-size:1.18rem;line-height:2.1}.leur-phrase select{font:inherit;padding:.15em .25em;border:1px solid currentColor;border-radius:6px}
+.leur-phrase select.leur-right{color:var(--green);background:#ecf8e6;border-color:var(--green);opacity:1}.leur-phrase select.leur-wrong{color:var(--orange);background:#fff3e9;border-color:var(--orange);opacity:1}#leur-result .leur-right strong{color:var(--green)}#leur-result .leur-wrong strong{color:var(--orange)}
 .mass-reference table{width:100%;border-collapse:collapse;text-align:center}.mass-reference caption{font-weight:bold;margin:8px}.mass-reference td{border:1px solid #87999c;padding:7px 0}.mass-reference p{font-size:.9rem}.dict-modes{display:grid;gap:10px;margin:18px 0}.dict-modes button{margin:0}
 
 </style>
@@ -22765,6 +22766,7 @@ function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-ac
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
 const currentCards=[
+  ['leur-leurs','menu-french','✏️','Orthographe 11 · CM1','Leur ou leurs ?','Complète les phrases autour de la dictée et relis chaque correction.','4 séries de 6 phrases'],
   ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Repère le nom noyau et travaille les expansions du nom.','10 questions par série'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
@@ -22789,7 +22791,7 @@ function showMenu(){
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
-  const actions={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
+  const actions={'leur-leurs':showLeurPractice,'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
   root.querySelectorAll('[data-quiz]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.quiz)));focusHeading();
 }
@@ -23233,14 +23235,15 @@ function showLeurPractice(seriesIndex=0){
         if(right)score++;
         answered++;
         select.disabled=true;
+        select.classList.add(right?'leur-right':'leur-wrong');
         const mark=right?'✓ Bien choisi':'À revoir · tu as choisi « '+select.value+' »';
-        return `<li><strong>${mark} · ${words[i]}</strong><br>${escapeHTML(reasons[i])}</li>`;
+        return `<li class="${right?'leur-right':'leur-wrong'}"><strong>${mark} · ${words[i]}</strong><br>${escapeHTML(reasons[i])}</li>`;
       });
       form.querySelector('button').hidden=true;
       const last=roundIndex===rounds.length-1;
       const perfect=last && score===total;
       if(perfect){collection=earnEgg(collection);saveCollection();}
-      root.querySelector('#leur-result').innerHTML=`<div class="feedback"><strong>Phrase corrigée</strong><p>${escapeHTML(phrase)}</p><ol>${corrections.join('')}</ol></div>
+      root.querySelector('#leur-result').innerHTML=`<div class="feedback ${selects.every((select,i)=>select.value===words[i])?'correct':''}"><strong>Phrase corrigée</strong><p>${escapeHTML(phrase)}</p><ol>${corrections.join('')}</ol></div>
         <p>${score} / ${answered} réponses justes${perfect?' · Un œuf gagné !':''}</p>
         <button class="primary" id="leur-next">${last?(seriesIndex<leurSeries.length-1?'Série suivante':'Revenir aux phrases de la dictée'):'Phrase suivante'}</button>
         ${last?'<button class="secondary" id="leur-back">Retour à la dictée</button>':''}`;
@@ -23762,7 +23765,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-02.REVISIONS.19';refresh.onclick=()=>location.reload();status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.20';refresh.onclick=()=>location.reload();status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
