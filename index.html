@@ -3784,6 +3784,914 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
     }
   ]
 },
+"massesEval1":{
+  "id": "massesEval1",
+  "subject": "Mathématiques · CM1",
+  "title": "Mesures de masse · Évaluation 1",
+  "menuDescription": "Unités, balances, égalités, classement et problème.",
+  "description": "Suis les cinq exercices dans l’ordre. Une question à la fois, puis sa correction.",
+  "scope": "Entraînement original selon les cinq exercices de l'évaluation 1 du chapitre 18 MDI/SEJER 2018. Situations adaptées : ce n'est pas une copie de la feuille.",
+  "size": 16,
+  "duration": "10 à 15 min",
+  "storageKey": "mes-revisions.masses.eval1.v1",
+  "reward": true,
+  "fixedOrder": true,
+  "bank": [
+    {
+      "id": "masse-eval1-1",
+      "conceptId": "masse-eval1-1",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour peser un éléphant ?",
+      "acceptedAnswers": [
+        "tonne"
+      ],
+      "exactCorrection": "Réponse : tonne.",
+      "explanation": "Sa masse se compte en milliers de kilogrammes.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 1.",
+      "choices": [
+        "tonne",
+        "kilogramme",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-eval1-2",
+      "conceptId": "masse-eval1-2",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour la masse d’un cartable rempli ?",
+      "acceptedAnswers": [
+        "kilogramme"
+      ],
+      "exactCorrection": "Réponse : kilogramme.",
+      "explanation": "Un cartable rempli pèse en général quelques kilogrammes.",
+      "choices": [
+        "kilogramme",
+        "tonne",
+        "milligramme"
+      ],
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 1."
+    },
+    {
+      "id": "masse-eval1-3",
+      "conceptId": "masse-eval1-3",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour peser une gomme ?",
+      "acceptedAnswers": [
+        "gramme"
+      ],
+      "exactCorrection": "Réponse : gramme.",
+      "explanation": "Une gomme pèse quelques dizaines de grammes.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 1.",
+      "choices": [
+        "gramme",
+        "tonne",
+        "kilogramme"
+      ]
+    },
+    {
+      "id": "masse-eval1-4",
+      "conceptId": "masse-eval1-4",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour un grain de sable très fin ?",
+      "acceptedAnswers": [
+        "milligramme"
+      ],
+      "exactCorrection": "Réponse : milligramme.",
+      "explanation": "Le milligramme sert à mesurer de très petites masses.",
+      "choices": [
+        "milligramme",
+        "quintal",
+        "kilogramme"
+      ],
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 1."
+    },
+    {
+      "id": "masse-eval1-5",
+      "conceptId": "masse-eval1-5",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Pour équilibrer une poire de 255 g, on a placé 200 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "255 − (200 + 50) = 5 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "255 g"
+        ],
+        "right": [
+          "200 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval1-6",
+      "conceptId": "masse-eval1-6",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Pour équilibrer une trousse de 152 g, on a placé 100 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "exactCorrection": "Réponse : 2.",
+      "explanation": "152 − (100 + 50) = 2 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "152 g"
+        ],
+        "right": [
+          "100 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval1-7",
+      "conceptId": "masse-eval1-7",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Pour équilibrer un sachet de 525 g, on a placé 500 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "525 − (500 + 20) = 5 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "525 g"
+        ],
+        "right": [
+          "500 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval1-8",
+      "conceptId": "masse-eval1-8",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Pour équilibrer une petite pelote de 75 g, on a placé 50 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "75 − (50 + 20) = 5 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "75 g"
+        ],
+        "right": [
+          "50 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval1-9",
+      "conceptId": "masse-eval1-9",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 2 kg ?",
+      "acceptedAnswers": [
+        "2000 g"
+      ],
+      "exactCorrection": "Réponse : 2000 g.",
+      "explanation": "2 × 1000 = 2000 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "2000 g",
+        "20000 g",
+        "200 g"
+      ]
+    },
+    {
+      "id": "masse-eval1-10",
+      "conceptId": "masse-eval1-10",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 5 t ?",
+      "acceptedAnswers": [
+        "5000 kg"
+      ],
+      "exactCorrection": "Réponse : 5000 kg.",
+      "explanation": "5 × 1000 = 5000 kg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "5000 kg",
+        "50000 kg",
+        "500 kg"
+      ]
+    },
+    {
+      "id": "masse-eval1-11",
+      "conceptId": "masse-eval1-11",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 8 hg ?",
+      "acceptedAnswers": [
+        "800 g"
+      ],
+      "exactCorrection": "Réponse : 800 g.",
+      "explanation": "8 × 100 = 800 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "800 g",
+        "8000 g",
+        "80 g"
+      ]
+    },
+    {
+      "id": "masse-eval1-12",
+      "conceptId": "masse-eval1-12",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 9 dg ?",
+      "acceptedAnswers": [
+        "900 mg"
+      ],
+      "exactCorrection": "Réponse : 900 mg.",
+      "explanation": "9 × 100 = 900 mg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "900 mg",
+        "9000 mg",
+        "90 mg"
+      ]
+    },
+    {
+      "id": "masse-eval1-13",
+      "conceptId": "masse-eval1-13",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 4 cg ?",
+      "acceptedAnswers": [
+        "40 mg"
+      ],
+      "exactCorrection": "Réponse : 40 mg.",
+      "explanation": "4 × 10 = 40 mg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "40 mg",
+        "400 mg",
+        "4 mg"
+      ]
+    },
+    {
+      "id": "masse-eval1-14",
+      "conceptId": "masse-eval1-14",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "Quelle masse est égale à 7 q ?",
+      "acceptedAnswers": [
+        "700 kg"
+      ],
+      "exactCorrection": "Réponse : 700 kg.",
+      "explanation": "7 × 100 = 700 kg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 3.",
+      "choices": [
+        "700 kg",
+        "7000 kg",
+        "70 kg"
+      ]
+    },
+    {
+      "prompt": "Observe les balances. Range les quatre objets du plus léger au plus lourd.",
+      "kind": "order",
+      "parts": [
+        "La balle",
+        "La trousse",
+        "Le mug",
+        "Le livre"
+      ],
+      "acceptedAnswers": [
+        "La balle → La trousse → Le mug → Le livre"
+      ],
+      "exactCorrection": "Réponse : La balle → La trousse → Le mug → Le livre.",
+      "explanation": "Le plateau le plus bas porte l’objet le plus lourd. La balle est plus légère que la trousse, puis viennent le mug et le livre.",
+      "massCompare": [
+        [
+          "La balle",
+          "Le livre",
+          "right"
+        ],
+        [
+          "Le mug",
+          "La trousse",
+          "left"
+        ],
+        [
+          "La balle",
+          "La trousse",
+          "right"
+        ],
+        [
+          "Le mug",
+          "Le livre",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 4.",
+      "id": "masse-eval1-15",
+      "conceptId": "masse-eval1-15"
+    },
+    {
+      "id": "masse-eval1-16",
+      "conceptId": "masse-eval1-16",
+      "category": "ex5",
+      "categoryLabel": "5. Calculer et résoudre",
+      "prompt": "Pour préparer un goûter, on utilise 170 g de chocolat, 290 g de farine et 75 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "535"
+      ],
+      "exactCorrection": "Réponse : 535.",
+      "explanation": "170 + 290 + 75 = 535 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 1, exercice 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    }
+  ]
+},
+"massesEval2":{
+  "id": "massesEval2",
+  "subject": "Mathématiques · CM1",
+  "title": "Mesures de masse · Évaluation 2",
+  "menuDescription": "Unités, balances, conversions, comparaisons et problèmes.",
+  "description": "Suis les cinq exercices dans l’ordre. Une question à la fois, puis sa correction.",
+  "scope": "Entraînement original selon les cinq exercices de l'évaluation 2 du chapitre 18 MDI/SEJER 2018. Situations adaptées : ce n'est pas une copie de la feuille.",
+  "size": 22,
+  "duration": "15 à 20 min",
+  "storageKey": "mes-revisions.masses.eval2.v1",
+  "reward": true,
+  "fixedOrder": true,
+  "bank": [
+    {
+      "id": "masse-eval2-1",
+      "conceptId": "masse-eval2-1",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour peser une fraise ?",
+      "acceptedAnswers": [
+        "gramme",
+        "grammes",
+        "g"
+      ],
+      "exactCorrection": "Réponse : gramme.",
+      "explanation": "Une fraise pèse quelques grammes ou quelques dizaines de grammes.",
+      "answerHint": "Écris l’unité ou son abréviation.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 1."
+    },
+    {
+      "id": "masse-eval2-2",
+      "conceptId": "masse-eval2-2",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour peser un bateau de pêche ?",
+      "acceptedAnswers": [
+        "tonne",
+        "tonnes",
+        "t"
+      ],
+      "exactCorrection": "Réponse : tonne.",
+      "explanation": "Sa masse se compte en tonnes.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 1.",
+      "answerHint": "Écris l’unité ou son abréviation."
+    },
+    {
+      "id": "masse-eval2-3",
+      "conceptId": "masse-eval2-3",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour peser une valise pleine ?",
+      "acceptedAnswers": [
+        "kilogramme",
+        "kilogrammes",
+        "kg"
+      ],
+      "exactCorrection": "Réponse : kilogramme.",
+      "explanation": "Elle pèse plusieurs kilogrammes.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 1.",
+      "answerHint": "Écris l’unité ou son abréviation."
+    },
+    {
+      "id": "masse-eval2-4",
+      "conceptId": "masse-eval2-4",
+      "category": "ex1",
+      "categoryLabel": "1. Estimer les unités",
+      "prompt": "Quelle unité convient le mieux pour un grain de sable très fin ?",
+      "acceptedAnswers": [
+        "milligramme",
+        "milligrammes",
+        "mg"
+      ],
+      "exactCorrection": "Réponse : milligramme.",
+      "explanation": "Le milligramme sert à mesurer de très petites masses.",
+      "answerHint": "Écris l’unité ou son abréviation.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 1."
+    },
+    {
+      "id": "masse-eval2-5",
+      "conceptId": "masse-eval2-5",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 270 g ?",
+      "acceptedAnswers": [
+        "200 g + 50 g + 20 g"
+      ],
+      "exactCorrection": "Réponse : 200 g + 50 g + 20 g.",
+      "explanation": "200 + 50 + 20 = 270 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 2.",
+      "choices": [
+        "200 g + 50 g + 20 g",
+        "200 g + 50 g + 5 g",
+        "200 g + 20 g + 20 g"
+      ],
+      "massBalance": {
+        "left": [
+          "270 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval2-6",
+      "conceptId": "masse-eval2-6",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 160 g ?",
+      "acceptedAnswers": [
+        "100 g + 50 g + 10 g"
+      ],
+      "exactCorrection": "Réponse : 100 g + 50 g + 10 g.",
+      "explanation": "100 + 50 + 10 = 160 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 2.",
+      "choices": [
+        "100 g + 50 g + 10 g",
+        "100 g + 50 g + 5 g",
+        "100 g + 20 g + 10 g"
+      ],
+      "massBalance": {
+        "left": [
+          "160 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval2-7",
+      "conceptId": "masse-eval2-7",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 302 g ?",
+      "acceptedAnswers": [
+        "200 g + 100 g + 2 g"
+      ],
+      "exactCorrection": "Réponse : 200 g + 100 g + 2 g.",
+      "explanation": "200 + 100 + 2 = 302 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 2.",
+      "choices": [
+        "200 g + 100 g + 2 g",
+        "200 g + 100 g + 5 g",
+        "200 g + 50 g + 2 g"
+      ],
+      "massBalance": {
+        "left": [
+          "302 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval2-8",
+      "conceptId": "masse-eval2-8",
+      "category": "ex2",
+      "categoryLabel": "2. Peser et équilibrer",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 552 g ?",
+      "acceptedAnswers": [
+        "500 g + 50 g + 2 g"
+      ],
+      "exactCorrection": "Réponse : 500 g + 50 g + 2 g.",
+      "explanation": "500 + 50 + 2 = 552 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 2.",
+      "choices": [
+        "500 g + 50 g + 2 g",
+        "500 g + 50 g + 5 g",
+        "500 g + 20 g + 2 g"
+      ],
+      "massBalance": {
+        "left": [
+          "552 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-eval2-9",
+      "conceptId": "masse-eval2-9",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "2 kg 1 g = combien de g ?",
+      "acceptedAnswers": [
+        "2001"
+      ],
+      "exactCorrection": "Réponse : 2001.",
+      "explanation": "2 kg = 2000 g ; 1 g = 1 g ; total : 2001 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-10",
+      "conceptId": "masse-eval2-10",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "8 dag 3 g = combien de dg ?",
+      "acceptedAnswers": [
+        "830"
+      ],
+      "exactCorrection": "Réponse : 830.",
+      "explanation": "8 dag = 800 dg ; 3 g = 30 dg ; total : 830 dg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-11",
+      "conceptId": "masse-eval2-11",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "3 dg 4 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "340"
+      ],
+      "exactCorrection": "Réponse : 340.",
+      "explanation": "3 dg = 300 mg ; 4 cg = 40 mg ; total : 340 mg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-12",
+      "conceptId": "masse-eval2-12",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "9 hg 5 g = combien de g ?",
+      "acceptedAnswers": [
+        "905"
+      ],
+      "exactCorrection": "Réponse : 905.",
+      "explanation": "9 hg = 900 g ; 5 g = 5 g ; total : 905 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-13",
+      "conceptId": "masse-eval2-13",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "6 g 5 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "6050"
+      ],
+      "exactCorrection": "Réponse : 6050.",
+      "explanation": "6 g = 6000 mg ; 5 cg = 50 mg ; total : 6050 mg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-14",
+      "conceptId": "masse-eval2-14",
+      "category": "ex3",
+      "categoryLabel": "3. Convertir les masses",
+      "prompt": "4 kg 7 hg = combien de g ?",
+      "acceptedAnswers": [
+        "4700"
+      ],
+      "exactCorrection": "Réponse : 4700.",
+      "explanation": "4 kg = 4000 g ; 7 hg = 700 g ; total : 4700 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "prompt": "La pomme est plus … que la poire.",
+      "acceptedAnswers": [
+        "léger",
+        "légere"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : léger.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-15",
+      "conceptId": "masse-eval2-15"
+    },
+    {
+      "prompt": "La poire est plus … que la pomme.",
+      "acceptedAnswers": [
+        "lourd",
+        "lourde"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : lourd.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-16",
+      "conceptId": "masse-eval2-16"
+    },
+    {
+      "prompt": "La boîte est plus … que la pomme.",
+      "acceptedAnswers": [
+        "lourd",
+        "lourde"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : lourd.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-17",
+      "conceptId": "masse-eval2-17"
+    },
+    {
+      "prompt": "La gourde est plus … que la boîte.",
+      "acceptedAnswers": [
+        "lourd",
+        "lourde"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : lourd.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-18",
+      "conceptId": "masse-eval2-18"
+    },
+    {
+      "prompt": "La gourde est plus … que la poire.",
+      "acceptedAnswers": [
+        "lourd",
+        "lourde"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : lourd.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-19",
+      "conceptId": "masse-eval2-19"
+    },
+    {
+      "prompt": "La pomme est plus … que la gourde.",
+      "acceptedAnswers": [
+        "léger",
+        "légere"
+      ],
+      "choices": [
+        "lourd",
+        "léger"
+      ],
+      "exactCorrection": "Réponse : léger.",
+      "explanation": "Observe la position des plateaux : celui qui descend porte l’objet le plus lourd. Si nécessaire, utilise plusieurs balances.",
+      "massCompare": [
+        [
+          "La pomme",
+          "La poire",
+          "right"
+        ],
+        [
+          "La poire",
+          "La gourde",
+          "right"
+        ],
+        [
+          "La boîte",
+          "La pomme",
+          "left"
+        ],
+        [
+          "La boîte",
+          "La gourde",
+          "right"
+        ]
+      ],
+      "category": "ex4",
+      "categoryLabel": "4. Comparer les masses",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 4.",
+      "id": "masse-eval2-20",
+      "conceptId": "masse-eval2-20"
+    },
+    {
+      "id": "masse-eval2-21",
+      "conceptId": "masse-eval2-21",
+      "category": "ex5",
+      "categoryLabel": "5. Calculer et résoudre",
+      "prompt": "Une caisse et deux objets pèsent 3610 g. La caisse vide pèse 460 g et le premier objet 820 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2330"
+      ],
+      "exactCorrection": "Réponse : 2330.",
+      "explanation": "3610 − 460 − 820 = 2330 g.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-eval2-22",
+      "conceptId": "masse-eval2-22",
+      "category": "ex5",
+      "categoryLabel": "5. Calculer et résoudre",
+      "prompt": "Un sachet contient 5 galets identiques de 250 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.25"
+      ],
+      "exactCorrection": "Réponse : 1,25.",
+      "explanation": "250 × 5 = 1250 g, puis 1250 ÷ 1 000 = 1,25 kg.",
+      "sourceRef": "Exercice original, adapté au type de tâche de l'évaluation 2, exercice 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    }
+  ]
+},
 "geometryGeom3":{
   "id": "geometryGeom3",
   "subject": "Géométrie · GEOM.3",
@@ -25184,6 +26092,13 @@ function geometryFigure(q){
  return `<figure class="science-chart geometry-figure"><figcaption>Droites (d) et (f) · utilise ton équerre</figcaption><svg viewBox="0 0 360 220" style="display:block;width:100%;max-width:480px;height:auto;margin:auto;background:white;color:#182838" role="img" aria-label="${escapeHTML(f.description)}">${f.lines.map((l,i)=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="currentColor" stroke-width="2"/><text x="${l[2]+8}" y="${l[3]+(i?18:-8)}" font-size="17" fill="currentColor">(${i?'f':'d'})</text>`).join('')}</svg><p class="note">Le dessin ne montre qu’une partie de chaque droite. Elles se prolongent des deux côtés.</p></figure>`;
 }
 function questionVisual(q){
+ if(q.massCompare){
+  const cards=q.massCompare.map(([left,right,heavier])=>{
+   const l=heavier==='left'?90:50,r=heavier==='right'?90:50;
+   return '<figure class="mass-comparison" style="margin:0"><svg viewBox="0 0 180 140" role="img" aria-label="'+escapeHTML(left+' sur le plateau gauche, '+right+' sur le plateau droit. Plateau '+(heavier==='left'?'gauche':'droit')+' plus bas.')+'" style="display:block;width:100%;height:auto"><path d="M90 70 L76 116 H104 Z" fill="#d9e3ed" stroke="#526277" stroke-width="2"/><path d="M30 '+l+' L150 '+r+'" stroke="#526277" stroke-width="3"/><path d="M7 '+l+' H53 M127 '+r+' H173" stroke="#526277" stroke-width="3"/><text x="30" y="'+(l-9)+'" text-anchor="middle" font-size="12" fill="#182838">'+escapeHTML(left.replace(/^(La |Le |Les )/,''))+'</text><text x="150" y="'+(r-9)+'" text-anchor="middle" font-size="12" fill="#182838">'+escapeHTML(right.replace(/^(La |Le |Les )/,''))+'</text></svg></figure>';
+  }).join('');
+  return '<figure class="science-chart"><figcaption>Observe quel plateau descend</figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">'+cards+'</div></figure>';
+ }
  if(q.massBalance){
   const m=q.massBalance;
   const items=(arr,cx)=>arr.map((label,i)=>{const w=120/arr.length,x=cx-60+i*w;return '<rect x="'+(x+3)+'" y="49" width="'+(w-6)+'" height="45" rx="5" fill="#e8eef5" stroke="#526277"/><text x="'+(x+w/2)+'" y="76" font-size="'+(arr.length===1?'12':'11')+'" text-anchor="middle" fill="#182838">'+escapeHTML(label)+'</text>';}).join('');
@@ -25267,10 +26182,10 @@ const archivedCards=[
 function showMenu(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='menu';menuButton.hidden=true;
-  const card=q=>menuCard(q.id,q.id,icons[q.id],q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
-  const currentQuizIds=['masses','englishHighlights','geometryGeom3'];
+  const card=q=>menuCard(q.id,q.id,icons[q.id]||(q.id.startsWith("masses")?"⚖️":"📘"),q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
+  const currentQuizIds=['massesEval1','massesEval2','masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
-  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+card(QUIZZES.masses)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.filter(id=>id!=='masses').map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
+  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+card(QUIZZES.massesEval1)+card(QUIZZES.massesEval2)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.filter(id=>!['massesEval1','massesEval2'].includes(id)).map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
   const actions={'leur-leurs':()=>showLeurPractice(),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
@@ -25282,10 +26197,15 @@ function showThanksgivingModes(){
   root.querySelectorAll('[data-english-mode]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.englishMode)));
   focusHeading();
 }
+function showMassEvaluations(){
+ selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='masses';menuButton.hidden=false;
+ root.innerHTML='<div class="eyebrow">Mathématiques · CM1</div><h1 tabindex="-1">Les mesures de masse</h1><p class="intro">Choisis l’une des deux évaluations ou l’entraînement libre.</p><div class="quiz-menu">'+['massesEval1','massesEval2','masses'].map(id=>{const q=QUIZZES[id];return menuCard(id,'masses','⚖️',q.subject,id==='masses'?'Entraînement libre':q.title,q.menuDescription,q.size+' questions','data-mass-mode');}).join('')+'</div>';
+ root.querySelectorAll('[data-mass-mode]').forEach(button=>button.addEventListener('click',()=>showWelcome(button.dataset.massMode)));focusHeading();
+}
 function showWelcome(id){
   selectedQuiz=QUIZZES[id];questions=[];results=[];index=0;submitted=false;root.dataset.quizId=id;menuButton.hidden=false;
   const quiz=selectedQuiz;
-  root.innerHTML=`<div class="eyebrow">${escapeHTML(quiz.subject)}</div><h1 tabindex="-1">${escapeHTML(quiz.title)}</h1><p class="intro">${escapeHTML(quiz.description)}</p><div class="chips"><span class="chip">${quiz.size} questions</span><span class="chip">${escapeHTML(quiz.duration)}</span><span class="chip">Nouvelles séries</span></div>${quiz.workedExample?`<div class="worked-example"><strong>Un exemple pour commencer</strong><p>${escapeHTML(quiz.workedExample)}</p></div>`:''}${quiz.id==='english'?`<div class="mission-map"><strong>Les 7 mondes de ton cahier</strong><p>👋 Présentation · 🎒 Classe · 👕 Vêtements<br>🏠 Maison et matin · ⚽ Goûts et famille<br>🎃 Halloween · 🗽 Vocabulaire culturel</p><p class="note">Chaque partie passe par les sept thèmes.</p></div>`:''}<p class="reward-rule">🥚 Objectif : 10/10 pour gagner un œuf à faire éclore.</p><div class="rule"><span aria-hidden="true">✓</span><div>À toi de jouer d’abord.<br>La correction arrive après ta réponse.</div></div><button class="primary" id="start">Commencer la mission →</button><p class="note">${escapeHTML(quiz.scope)}</p>${quiz.id==='english'?rewardDisclaimer()+`<details class="listening"><summary>Réécouter les supports de classe</summary><p>Ces liens ouvrent les supports d’origine avec Internet. Les questions du quiz ne remplacent pas l’écoute.</p>${quiz.listening.map(x=>`<p><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.title)} ↗</a></p>`).join('')}</details>`:''}`;
+  root.innerHTML=`<div class="eyebrow">${escapeHTML(quiz.subject)}</div><h1 tabindex="-1">${escapeHTML(quiz.title)}</h1><p class="intro">${escapeHTML(quiz.description)}</p><div class="chips"><span class="chip">${quiz.size} questions</span><span class="chip">${escapeHTML(quiz.duration)}</span><span class="chip">${quiz.fixedOrder?"5 exercices dans l’ordre":"Nouvelles séries"}</span></div>${quiz.workedExample?`<div class="worked-example"><strong>Un exemple pour commencer</strong><p>${escapeHTML(quiz.workedExample)}</p></div>`:''}${quiz.id==='english'?`<div class="mission-map"><strong>Les 7 mondes de ton cahier</strong><p>👋 Présentation · 🎒 Classe · 👕 Vêtements<br>🏠 Maison et matin · ⚽ Goûts et famille<br>🎃 Halloween · 🗽 Vocabulaire culturel</p><p class="note">Chaque partie passe par les sept thèmes.</p></div>`:''}<p class="reward-rule">🥚 Objectif : ${quiz.size}/${quiz.size} pour gagner un œuf à faire éclore.</p><div class="rule"><span aria-hidden="true">✓</span><div>À toi de jouer d’abord.<br>La correction arrive après ta réponse.</div></div><button class="primary" id="start">Commencer la mission →</button><p class="note">${escapeHTML(quiz.scope)}</p>${quiz.id==='english'?rewardDisclaimer()+`<details class="listening"><summary>Réécouter les supports de classe</summary><p>Ces liens ouvrent les supports d’origine avec Internet. Les questions du quiz ne remplacent pas l’écoute.</p>${quiz.listening.map(x=>`<p><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.title)} ↗</a></p>`).join('')}</details>`:''}`;
   if(id==='masses'){
     const table=document.createElement('div');
     table.className='mass-reference';
@@ -25299,7 +26219,7 @@ function showWelcome(id){
 }
 function start(){
   sessionRewardClaimed=false;
-  questions=drawSession(selectedQuiz.bank,loadPrevious(selectedQuiz),Math.random,selectedQuiz.plan);
+  questions=selectedQuiz.fixedOrder?[...selectedQuiz.bank]:drawSession(selectedQuiz.bank,loadPrevious(selectedQuiz),Math.random,selectedQuiz.plan);
   const previous=questions.map(q=>q.conceptId);previousByQuiz.set(selectedQuiz.id,previous);
   try {localStorage.setItem(selectedQuiz.storageKey,JSON.stringify(previous));} catch {}
   results=[];index=0;showQuestion();
@@ -25332,7 +26252,7 @@ function summary(){
   const earned=selectedQuiz.reward&&score===total&&!sessionRewardClaimed;
   if(earned){collection=earnEgg(collection);saveCollection();sessionRewardClaimed=true;}
   const message=score===total?'Mission accomplie !':score/total>=.6?'Tu progresses, continue !':'Chaque essai t’aide à apprendre.';
-  root.innerHTML=`<div class="eyebrow">Mission terminée · ${escapeHTML(selectedQuiz.subject)}</div><h1 tabindex="-1">${message}</h1><div class="score">${score}<span> / ${total}</span></div>${earned?`<div class="reward-panel">${eggArt(true)}<h2>Un œuf magique pour toi !</h2><p>Les dix réponses sont justes. Ton œuf couve pendant cinq minutes, même si tu fermes l’application.</p><button class="primary" id="hatch">Voir mes œufs en incubation →</button>${rewardDisclaimer()}${!collectionSaved?'<p>Le stockage est indisponible : la collection restera pendant cette visite uniquement.</p>':''}</div>`:selectedQuiz.reward?'<p class="note">Tu peux retenter ta chance avec de nouvelles questions. L’œuf arrive à 10/10.</p>':''}<div id="hatch-result" aria-live="polite"></div><p class="intro">Voici les ${total} questions de ta partie.</p><ul class="review">${results.map(r=>`<li><strong class="${r.correct?'right':'wrong'}">${r.correct?'✓ Réussi':'↗ À revoir'}</strong>${escapeHTML(r.question.prompt)}${r.question.contextSnippet?`<p class="review-context">${escapeHTML(r.question.contextSnippet)}</p>`:''}${r.question.dataTable||r.question.chart||r.question.geometryFigure||r.question.massBalance?`<details><summary>Revoir le document</summary>${questionVisual(r.question)}</details>`:''}<div class="answer">Ta réponse : ${escapeHTML(r.answer)}</div><div>${escapeHTML(r.question.exactCorrection)}</div><details><summary>Comprendre la réponse</summary><p>${escapeHTML(r.question.explanation)}</p></details></li>`).join('')}</ul><button class="primary" id="again">Une nouvelle mission ↗</button><button class="secondary" id="other-quiz">Choisir un autre questionnaire</button><p class="note">La prochaine série évite les ${total} notions de celle-ci.</p>`;
+  root.innerHTML=`<div class="eyebrow">Mission terminée · ${escapeHTML(selectedQuiz.subject)}</div><h1 tabindex="-1">${message}</h1><div class="score">${score}<span> / ${total}</span></div>${earned?`<div class="reward-panel">${eggArt(true)}<h2>Un œuf magique pour toi !</h2><p>Toutes les réponses sont justes. Ton œuf couve pendant cinq minutes, même si tu fermes l’application.</p><button class="primary" id="hatch">Voir mes œufs en incubation →</button>${rewardDisclaimer()}${!collectionSaved?'<p>Le stockage est indisponible : la collection restera pendant cette visite uniquement.</p>':''}</div>`:selectedQuiz.reward?`<p class="note">${selectedQuiz.fixedOrder?'Refais cette évaluation pour revoir tes erreurs.':'Tu peux retenter ta chance avec de nouvelles questions.'} L’œuf arrive à ${total}/${total}.</p>`:''}<div id="hatch-result" aria-live="polite"></div><p class="intro">Voici les ${total} questions de ta partie.</p><ul class="review">${results.map(r=>`<li><strong class="${r.correct?'right':'wrong'}">${r.correct?'✓ Réussi':'↗ À revoir'}</strong>${escapeHTML(r.question.prompt)}${r.question.contextSnippet?`<p class="review-context">${escapeHTML(r.question.contextSnippet)}</p>`:''}${r.question.dataTable||r.question.chart||r.question.geometryFigure||r.question.massBalance||r.question.massCompare?`<details><summary>Revoir le document</summary>${questionVisual(r.question)}</details>`:''}<div class="answer">Ta réponse : ${escapeHTML(r.answer)}</div><div>${escapeHTML(r.question.exactCorrection)}</div><details><summary>Comprendre la réponse</summary><p>${escapeHTML(r.question.explanation)}</p></details></li>`).join('')}</ul><button class="primary" id="again">${selectedQuiz.fixedOrder?"Refaire cette évaluation ↗":"Une nouvelle mission ↗"}</button><button class="secondary" id="other-quiz">Choisir un autre questionnaire</button><p class="note">${selectedQuiz.fixedOrder?"Les exercices reviennent dans le même ordre.":`La prochaine série évite les ${total} notions de celle-ci.`}</p>`;
   if(earned)document.querySelector('#hatch').addEventListener('click',showCollection,{once:true});
   document.querySelector('#again').addEventListener('click',start);document.querySelector('#other-quiz').addEventListener('click',showMenu);focusHeading();
 }
@@ -26236,7 +27156,7 @@ start();
 }
 function showMultiplications(){selectedQuiz=null;menuButton.hidden=false;window.MultiplicationsPosees.start(root,focusHeading);}
 
-const EXERCISE_SHORTCUTS={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:()=>showWelcome('masses'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showWelcome('massesEval1'),'masses-evaluation-2':()=>showWelcome('massesEval2'),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -26246,7 +27166,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.22';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.23';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
