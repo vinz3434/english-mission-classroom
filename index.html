@@ -955,33 +955,53 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
   "id": "masses",
   "subject": "Mathématiques · CM1",
   "title": "Les mesures de masse",
-  "menuDescription": "Retrouve les unités du tableau, puis convertis, compare et pèse.",
-  "description": "Mémorise les colonnes du tableau avant de commencer. Pendant la mission, donne tes réponses de mémoire.",
+  "menuDescription": "Entraînement aux évaluations : unités, balances, conversions, classements et problèmes.",
+  "description": "Mémorise le tableau, puis entraîne-toi sur dix questions de formes et de valeurs variées.",
   "workedExample": "24 dag = 240 g. De dag à g, avance d’une colonne vers la droite et multiplie par 10.",
-  "scope": "Entraînement original d’après la leçon de classe et le chapitre 18 de 1,2,3… Parcours Mathématiques CM (MDI/SEJER, 2018), p. 221 et 222, exercices 1 à 5.",
+  "scope": "Entraînement original adapté aux cinq compétences des évaluations MDI/SEJER 2018, chapitre 18, p. 221–222, exercices 1 à 5. Situations et valeurs nouvelles ; ce n’est pas le sujet de la maîtresse.",
   "size": 10,
-  "duration": "6 à 10 min",
+  "duration": "8 à 12 min",
   "storageKey": "mes-revisions.masses.previous.v1",
   "reward": true,
   "plan": [
     [
       "tableau",
-      2
+      1
     ],
     [
       "unite",
-      2
+      1
+    ],
+    [
+      "mesure",
+      1
+    ],
+    [
+      "complement",
+      1
     ],
     [
       "conversion",
-      3
+      1
+    ],
+    [
+      "composee",
+      1
+    ],
+    [
+      "egalite",
+      1
     ],
     [
       "comparer",
-      2
+      1
     ],
     [
       "calcul",
+      1
+    ],
+    [
+      "probleme",
       1
     ]
   ],
@@ -1249,8 +1269,8 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
     {
       "id": "masse-comparer-3",
       "conceptId": "masse-comparer-3",
-      "category": "comparer",
-      "categoryLabel": "Comparer et peser",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
       "prompt": "Une pomme équilibre des poids de 100 g, 50 g et 20 g. Combien pèse-t-elle en grammes ?",
       "acceptedAnswers": [
         "170"
@@ -1264,8 +1284,8 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
     {
       "id": "masse-comparer-4",
       "conceptId": "masse-comparer-4",
-      "category": "comparer",
-      "categoryLabel": "Comparer et peser",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
       "prompt": "Un sachet de 260 g équilibre des poids de 200 g, 50 g et un dernier poids. Combien de grammes pèse ce dernier ?",
       "acceptedAnswers": [
         "10"
@@ -1302,6 +1322,2462 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
       ],
       "exactCorrection": "Réponse : 1350.",
       "explanation": "1 kg vaut 1 000 g. On additionne 1 000 g et 350 g.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-unite-1",
+      "conceptId": "masse-mdix-unite-1",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser un éléphant ?",
+      "acceptedAnswers": [
+        "tonne"
+      ],
+      "exactCorrection": "Réponse : tonne.",
+      "explanation": "Sa masse se compte en milliers de kilogrammes.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 1.",
+      "choices": [
+        "tonne",
+        "kilogramme",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-mdix-unite-2",
+      "conceptId": "masse-mdix-unite-2",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser une gomme ?",
+      "acceptedAnswers": [
+        "gramme"
+      ],
+      "exactCorrection": "Réponse : gramme.",
+      "explanation": "Une gomme pèse quelques dizaines de grammes.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 1.",
+      "choices": [
+        "gramme",
+        "tonne",
+        "kilogramme"
+      ]
+    },
+    {
+      "id": "masse-mdix-unite-3",
+      "conceptId": "masse-mdix-unite-3",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser une valise pleine ?",
+      "acceptedAnswers": [
+        "kilogramme"
+      ],
+      "exactCorrection": "Réponse : kilogramme.",
+      "explanation": "Elle pèse plusieurs kilogrammes.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 1.",
+      "choices": [
+        "kilogramme",
+        "tonne",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-mdix-unite-4",
+      "conceptId": "masse-mdix-unite-4",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser un bateau de pêche ?",
+      "acceptedAnswers": [
+        "tonne"
+      ],
+      "exactCorrection": "Réponse : tonne.",
+      "explanation": "Sa masse se compte en tonnes.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 1.",
+      "choices": [
+        "tonne",
+        "gramme",
+        "milligramme"
+      ]
+    },
+    {
+      "id": "masse-mdix-unite-5",
+      "conceptId": "masse-mdix-unite-5",
+      "category": "unite",
+      "categoryLabel": "Choisir une unité",
+      "prompt": "Quelle unité convient le mieux pour peser un yaourt ?",
+      "acceptedAnswers": [
+        "gramme"
+      ],
+      "exactCorrection": "Réponse : gramme.",
+      "explanation": "Un yaourt se mesure en grammes.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 1.",
+      "choices": [
+        "gramme",
+        "tonne",
+        "quintal"
+      ]
+    },
+    {
+      "id": "masse-mdix-mesure-1",
+      "conceptId": "masse-mdix-mesure-1",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une poire d’un côté et des poids de 200 g, 50 g, 5 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "255"
+      ],
+      "exactCorrection": "Réponse : 255.",
+      "explanation": "200 + 50 + 5 = 255 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une poire"
+        ],
+        "right": [
+          "200 g",
+          "50 g",
+          "5 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-1",
+      "conceptId": "masse-mdix-complement-1",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une poire de 255 g, on a placé 200 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "255 − (200 + 50) = 5 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "255 g"
+        ],
+        "right": [
+          "200 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-2",
+      "conceptId": "masse-mdix-mesure-2",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une trousse d’un côté et des poids de 100 g, 50 g, 2 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "152"
+      ],
+      "exactCorrection": "Réponse : 152.",
+      "explanation": "100 + 50 + 2 = 152 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une trousse"
+        ],
+        "right": [
+          "100 g",
+          "50 g",
+          "2 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-2",
+      "conceptId": "masse-mdix-complement-2",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une trousse de 152 g, on a placé 100 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "exactCorrection": "Réponse : 2.",
+      "explanation": "152 − (100 + 50) = 2 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "152 g"
+        ],
+        "right": [
+          "100 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-3",
+      "conceptId": "masse-mdix-mesure-3",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : un sachet d’un côté et des poids de 500 g, 20 g, 5 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "525"
+      ],
+      "exactCorrection": "Réponse : 525.",
+      "explanation": "500 + 20 + 5 = 525 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "un sachet"
+        ],
+        "right": [
+          "500 g",
+          "20 g",
+          "5 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-3",
+      "conceptId": "masse-mdix-complement-3",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer un sachet de 525 g, on a placé 500 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "525 − (500 + 20) = 5 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "525 g"
+        ],
+        "right": [
+          "500 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-4",
+      "conceptId": "masse-mdix-mesure-4",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une boîte d’un côté et des poids de 200 g, 100 g, 10 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "310"
+      ],
+      "exactCorrection": "Réponse : 310.",
+      "explanation": "200 + 100 + 10 = 310 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une boîte"
+        ],
+        "right": [
+          "200 g",
+          "100 g",
+          "10 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-4",
+      "conceptId": "masse-mdix-complement-4",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une boîte de 310 g, on a placé 200 g et 100 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "exactCorrection": "Réponse : 10.",
+      "explanation": "310 − (200 + 100) = 10 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "310 g"
+        ],
+        "right": [
+          "200 g",
+          "100 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-5",
+      "conceptId": "masse-mdix-mesure-5",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : un savon d’un côté et des poids de 100 g, 20 g, 2 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "122"
+      ],
+      "exactCorrection": "Réponse : 122.",
+      "explanation": "100 + 20 + 2 = 122 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "un savon"
+        ],
+        "right": [
+          "100 g",
+          "20 g",
+          "2 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-5",
+      "conceptId": "masse-mdix-complement-5",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer un savon de 122 g, on a placé 100 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "exactCorrection": "Réponse : 2.",
+      "explanation": "122 − (100 + 20) = 2 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "122 g"
+        ],
+        "right": [
+          "100 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-6",
+      "conceptId": "masse-mdix-mesure-6",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : un livre d’un côté et des poids de 500 g, 100 g, 20 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "620"
+      ],
+      "exactCorrection": "Réponse : 620.",
+      "explanation": "500 + 100 + 20 = 620 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "un livre"
+        ],
+        "right": [
+          "500 g",
+          "100 g",
+          "20 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-6",
+      "conceptId": "masse-mdix-complement-6",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer un livre de 620 g, on a placé 500 g et 100 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "exactCorrection": "Réponse : 20.",
+      "explanation": "620 − (500 + 100) = 20 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "620 g"
+        ],
+        "right": [
+          "500 g",
+          "100 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-7",
+      "conceptId": "masse-mdix-mesure-7",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une petite pelote d’un côté et des poids de 50 g, 20 g, 5 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "75"
+      ],
+      "exactCorrection": "Réponse : 75.",
+      "explanation": "50 + 20 + 5 = 75 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une petite pelote"
+        ],
+        "right": [
+          "50 g",
+          "20 g",
+          "5 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-7",
+      "conceptId": "masse-mdix-complement-7",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une petite pelote de 75 g, on a placé 50 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "75 − (50 + 20) = 5 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "75 g"
+        ],
+        "right": [
+          "50 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-8",
+      "conceptId": "masse-mdix-mesure-8",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : un paquet d’un côté et des poids de 200 g, 20 g, 1 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "221"
+      ],
+      "exactCorrection": "Réponse : 221.",
+      "explanation": "200 + 20 + 1 = 221 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "un paquet"
+        ],
+        "right": [
+          "200 g",
+          "20 g",
+          "1 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-8",
+      "conceptId": "masse-mdix-complement-8",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer un paquet de 221 g, on a placé 200 g et 20 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "exactCorrection": "Réponse : 1.",
+      "explanation": "221 − (200 + 20) = 1 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "221 g"
+        ],
+        "right": [
+          "200 g",
+          "20 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-9",
+      "conceptId": "masse-mdix-mesure-9",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une gourde vide d’un côté et des poids de 500 g, 50 g, 10 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "560"
+      ],
+      "exactCorrection": "Réponse : 560.",
+      "explanation": "500 + 50 + 10 = 560 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une gourde vide"
+        ],
+        "right": [
+          "500 g",
+          "50 g",
+          "10 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-9",
+      "conceptId": "masse-mdix-complement-9",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une gourde vide de 560 g, on a placé 500 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "exactCorrection": "Réponse : 10.",
+      "explanation": "560 − (500 + 50) = 10 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "560 g"
+        ],
+        "right": [
+          "500 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-10",
+      "conceptId": "masse-mdix-mesure-10",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une balle d’un côté et des poids de 100 g, 10 g, 5 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "115"
+      ],
+      "exactCorrection": "Réponse : 115.",
+      "explanation": "100 + 10 + 5 = 115 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une balle"
+        ],
+        "right": [
+          "100 g",
+          "10 g",
+          "5 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-10",
+      "conceptId": "masse-mdix-complement-10",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une balle de 115 g, on a placé 100 g et 10 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "exactCorrection": "Réponse : 5.",
+      "explanation": "115 − (100 + 10) = 5 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "115 g"
+        ],
+        "right": [
+          "100 g",
+          "10 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-11",
+      "conceptId": "masse-mdix-mesure-11",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : un mug d’un côté et des poids de 200 g, 50 g, 2 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "252"
+      ],
+      "exactCorrection": "Réponse : 252.",
+      "explanation": "200 + 50 + 2 = 252 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "un mug"
+        ],
+        "right": [
+          "200 g",
+          "50 g",
+          "2 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-11",
+      "conceptId": "masse-mdix-complement-11",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer un mug de 252 g, on a placé 200 g et 50 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "exactCorrection": "Réponse : 2.",
+      "explanation": "252 − (200 + 50) = 2 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "252 g"
+        ],
+        "right": [
+          "200 g",
+          "50 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-mesure-12",
+      "conceptId": "masse-mdix-mesure-12",
+      "category": "mesure",
+      "categoryLabel": "Lire une balance",
+      "prompt": "Une balance est équilibrée : une figurine d’un côté et des poids de 50 g, 10 g, 2 g de l’autre. Quelle est sa masse en grammes ?",
+      "acceptedAnswers": [
+        "62"
+      ],
+      "exactCorrection": "Réponse : 62.",
+      "explanation": "50 + 10 + 2 = 62 g. Les deux plateaux ont la même masse.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "une figurine"
+        ],
+        "right": [
+          "50 g",
+          "10 g",
+          "2 g"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-12",
+      "conceptId": "masse-mdix-complement-12",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Pour équilibrer une figurine de 62 g, on a placé 50 g et 10 g. Quelle masse manque-t-il en grammes ?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "exactCorrection": "Réponse : 2.",
+      "explanation": "62 − (50 + 10) = 2 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre.",
+      "massBalance": {
+        "left": [
+          "62 g"
+        ],
+        "right": [
+          "50 g",
+          "10 g",
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-13",
+      "conceptId": "masse-mdix-complement-13",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 270 g ?",
+      "acceptedAnswers": [
+        "200 g + 50 g + 20 g"
+      ],
+      "exactCorrection": "Réponse : 200 g + 50 g + 20 g.",
+      "explanation": "200 + 50 + 20 = 270 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "200 g + 50 g + 20 g",
+        "200 g + 50 g + 5 g",
+        "200 g + 20 g + 20 g"
+      ],
+      "massBalance": {
+        "left": [
+          "270 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-14",
+      "conceptId": "masse-mdix-complement-14",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 605 g ?",
+      "acceptedAnswers": [
+        "500 g + 100 g + 5 g"
+      ],
+      "exactCorrection": "Réponse : 500 g + 100 g + 5 g.",
+      "explanation": "500 + 100 + 5 = 605 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "500 g + 100 g + 5 g",
+        "500 g + 100 g + 10 g",
+        "500 g + 50 g + 5 g"
+      ],
+      "massBalance": {
+        "left": [
+          "605 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-15",
+      "conceptId": "masse-mdix-complement-15",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 160 g ?",
+      "acceptedAnswers": [
+        "100 g + 50 g + 10 g"
+      ],
+      "exactCorrection": "Réponse : 100 g + 50 g + 10 g.",
+      "explanation": "100 + 50 + 10 = 160 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "100 g + 50 g + 10 g",
+        "100 g + 50 g + 5 g",
+        "100 g + 20 g + 10 g"
+      ],
+      "massBalance": {
+        "left": [
+          "160 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-16",
+      "conceptId": "masse-mdix-complement-16",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 302 g ?",
+      "acceptedAnswers": [
+        "200 g + 100 g + 2 g"
+      ],
+      "exactCorrection": "Réponse : 200 g + 100 g + 2 g.",
+      "explanation": "200 + 100 + 2 = 302 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "200 g + 100 g + 2 g",
+        "200 g + 100 g + 5 g",
+        "200 g + 50 g + 2 g"
+      ],
+      "massBalance": {
+        "left": [
+          "302 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-17",
+      "conceptId": "masse-mdix-complement-17",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 71 g ?",
+      "acceptedAnswers": [
+        "50 g + 20 g + 1 g"
+      ],
+      "exactCorrection": "Réponse : 50 g + 20 g + 1 g.",
+      "explanation": "50 + 20 + 1 = 71 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "50 g + 20 g + 1 g",
+        "50 g + 20 g + 5 g",
+        "50 g + 50 g + 1 g"
+      ],
+      "massBalance": {
+        "left": [
+          "71 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-complement-18",
+      "conceptId": "masse-mdix-complement-18",
+      "category": "complement",
+      "categoryLabel": "Équilibrer une balance",
+      "prompt": "Quels poids faut-il placer pour équilibrer un objet de 552 g ?",
+      "acceptedAnswers": [
+        "500 g + 50 g + 2 g"
+      ],
+      "exactCorrection": "Réponse : 500 g + 50 g + 2 g.",
+      "explanation": "500 + 50 + 2 = 552 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 2.",
+      "choices": [
+        "500 g + 50 g + 2 g",
+        "500 g + 50 g + 5 g",
+        "500 g + 20 g + 2 g"
+      ],
+      "massBalance": {
+        "left": [
+          "552 g"
+        ],
+        "right": [
+          "?"
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-conversion-1",
+      "conceptId": "masse-mdix-conversion-1",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "3 kg = combien de g ?",
+      "acceptedAnswers": [
+        "3000"
+      ],
+      "exactCorrection": "Réponse : 3000.",
+      "explanation": "3 kg = 3000 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-2",
+      "conceptId": "masse-mdix-conversion-2",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "6 t = combien de kg ?",
+      "acceptedAnswers": [
+        "6000"
+      ],
+      "exactCorrection": "Réponse : 6000.",
+      "explanation": "6 t = 6000 kg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-3",
+      "conceptId": "masse-mdix-conversion-3",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "9 hg = combien de g ?",
+      "acceptedAnswers": [
+        "900"
+      ],
+      "exactCorrection": "Réponse : 900.",
+      "explanation": "9 hg = 900 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-4",
+      "conceptId": "masse-mdix-conversion-4",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "12 dag = combien de g ?",
+      "acceptedAnswers": [
+        "120"
+      ],
+      "exactCorrection": "Réponse : 120.",
+      "explanation": "12 dag = 120 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-5",
+      "conceptId": "masse-mdix-conversion-5",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "15 g = combien de mg ?",
+      "acceptedAnswers": [
+        "15000"
+      ],
+      "exactCorrection": "Réponse : 15000.",
+      "explanation": "15 g = 15000 mg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-6",
+      "conceptId": "masse-mdix-conversion-6",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "4 dg = combien de mg ?",
+      "acceptedAnswers": [
+        "400"
+      ],
+      "exactCorrection": "Réponse : 400.",
+      "explanation": "4 dg = 400 mg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-7",
+      "conceptId": "masse-mdix-conversion-7",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "7 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "70"
+      ],
+      "exactCorrection": "Réponse : 70.",
+      "explanation": "7 cg = 70 mg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-8",
+      "conceptId": "masse-mdix-conversion-8",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "10 q = combien de kg ?",
+      "acceptedAnswers": [
+        "1000"
+      ],
+      "exactCorrection": "Réponse : 1000.",
+      "explanation": "10 q = 1000 kg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-9",
+      "conceptId": "masse-mdix-conversion-9",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "3250 g = combien de kg ?",
+      "acceptedAnswers": [
+        "3.25"
+      ],
+      "exactCorrection": "Réponse : 3,25.",
+      "explanation": "3250 g = 3,25 kg.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-conversion-10",
+      "conceptId": "masse-mdix-conversion-10",
+      "category": "conversion",
+      "categoryLabel": "Convertir",
+      "prompt": "3500 mg = combien de g ?",
+      "acceptedAnswers": [
+        "3.5"
+      ],
+      "exactCorrection": "Réponse : 3,5.",
+      "explanation": "3500 mg = 3,5 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-1",
+      "conceptId": "masse-mdix-composee-1",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "2 kg 1 g = combien de g ?",
+      "acceptedAnswers": [
+        "2001"
+      ],
+      "exactCorrection": "Réponse : 2001.",
+      "explanation": "2 kg = 2000 g ; 1 g = 1 g ; total : 2001 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-2",
+      "conceptId": "masse-mdix-composee-2",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "6 kg 4 g = combien de g ?",
+      "acceptedAnswers": [
+        "6004"
+      ],
+      "exactCorrection": "Réponse : 6004.",
+      "explanation": "6 kg = 6000 g ; 4 g = 4 g ; total : 6004 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-3",
+      "conceptId": "masse-mdix-composee-3",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "5 hg 2 g = combien de g ?",
+      "acceptedAnswers": [
+        "502"
+      ],
+      "exactCorrection": "Réponse : 502.",
+      "explanation": "5 hg = 500 g ; 2 g = 2 g ; total : 502 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-4",
+      "conceptId": "masse-mdix-composee-4",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "9 hg 5 g = combien de g ?",
+      "acceptedAnswers": [
+        "905"
+      ],
+      "exactCorrection": "Réponse : 905.",
+      "explanation": "9 hg = 900 g ; 5 g = 5 g ; total : 905 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-5",
+      "conceptId": "masse-mdix-composee-5",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "8 dag 3 g = combien de dg ?",
+      "acceptedAnswers": [
+        "830"
+      ],
+      "exactCorrection": "Réponse : 830.",
+      "explanation": "8 dag = 800 dg ; 3 g = 30 dg ; total : 830 dg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-6",
+      "conceptId": "masse-mdix-composee-6",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "4 dag 6 g = combien de dg ?",
+      "acceptedAnswers": [
+        "460"
+      ],
+      "exactCorrection": "Réponse : 460.",
+      "explanation": "4 dag = 400 dg ; 6 g = 60 dg ; total : 460 dg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-7",
+      "conceptId": "masse-mdix-composee-7",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "3 dg 4 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "340"
+      ],
+      "exactCorrection": "Réponse : 340.",
+      "explanation": "3 dg = 300 mg ; 4 cg = 40 mg ; total : 340 mg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-8",
+      "conceptId": "masse-mdix-composee-8",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "7 dg 7 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "770"
+      ],
+      "exactCorrection": "Réponse : 770.",
+      "explanation": "7 dg = 700 mg ; 7 cg = 70 mg ; total : 770 mg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-9",
+      "conceptId": "masse-mdix-composee-9",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "6 g 5 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "6050"
+      ],
+      "exactCorrection": "Réponse : 6050.",
+      "explanation": "6 g = 6000 mg ; 5 cg = 50 mg ; total : 6050 mg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-10",
+      "conceptId": "masse-mdix-composee-10",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "2 g 1 cg = combien de mg ?",
+      "acceptedAnswers": [
+        "2010"
+      ],
+      "exactCorrection": "Réponse : 2010.",
+      "explanation": "2 g = 2000 mg ; 1 cg = 10 mg ; total : 2010 mg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-11",
+      "conceptId": "masse-mdix-composee-11",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "9 hg 6 dag = combien de g ?",
+      "acceptedAnswers": [
+        "960"
+      ],
+      "exactCorrection": "Réponse : 960.",
+      "explanation": "9 hg = 900 g ; 6 dag = 60 g ; total : 960 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-12",
+      "conceptId": "masse-mdix-composee-12",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "5 hg 2 dag = combien de g ?",
+      "acceptedAnswers": [
+        "520"
+      ],
+      "exactCorrection": "Réponse : 520.",
+      "explanation": "5 hg = 500 g ; 2 dag = 20 g ; total : 520 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-13",
+      "conceptId": "masse-mdix-composee-13",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "4 kg 7 hg = combien de g ?",
+      "acceptedAnswers": [
+        "4700"
+      ],
+      "exactCorrection": "Réponse : 4700.",
+      "explanation": "4 kg = 4000 g ; 7 hg = 700 g ; total : 4700 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-14",
+      "conceptId": "masse-mdix-composee-14",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "8 kg 3 hg = combien de g ?",
+      "acceptedAnswers": [
+        "8300"
+      ],
+      "exactCorrection": "Réponse : 8300.",
+      "explanation": "8 kg = 8000 g ; 3 hg = 300 g ; total : 8300 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-15",
+      "conceptId": "masse-mdix-composee-15",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "7 dag 1 dg = combien de cg ?",
+      "acceptedAnswers": [
+        "7010"
+      ],
+      "exactCorrection": "Réponse : 7010.",
+      "explanation": "7 dag = 7000 cg ; 1 dg = 10 cg ; total : 7010 cg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-composee-16",
+      "conceptId": "masse-mdix-composee-16",
+      "category": "composee",
+      "categoryLabel": "Convertir des masses composées",
+      "prompt": "3 dag 4 dg = combien de cg ?",
+      "acceptedAnswers": [
+        "3040"
+      ],
+      "exactCorrection": "Réponse : 3040.",
+      "explanation": "3 dag = 3000 cg ; 4 dg = 40 cg ; total : 3040 cg.",
+      "sourceRef": "Exercice original, p. 222, ex. 3.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-egalite-1",
+      "conceptId": "masse-mdix-egalite-1",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 2 kg ?",
+      "acceptedAnswers": [
+        "2000 g"
+      ],
+      "exactCorrection": "Réponse : 2000 g.",
+      "explanation": "2 × 1000 = 2000 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "2000 g",
+        "20000 g",
+        "200 g"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-2",
+      "conceptId": "masse-mdix-egalite-2",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 5 t ?",
+      "acceptedAnswers": [
+        "5000 kg"
+      ],
+      "exactCorrection": "Réponse : 5000 kg.",
+      "explanation": "5 × 1000 = 5000 kg.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "5000 kg",
+        "50000 kg",
+        "500 kg"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-3",
+      "conceptId": "masse-mdix-egalite-3",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 8 hg ?",
+      "acceptedAnswers": [
+        "800 g"
+      ],
+      "exactCorrection": "Réponse : 800 g.",
+      "explanation": "8 × 100 = 800 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "800 g",
+        "8000 g",
+        "80 g"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-4",
+      "conceptId": "masse-mdix-egalite-4",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 3 dag ?",
+      "acceptedAnswers": [
+        "30 g"
+      ],
+      "exactCorrection": "Réponse : 30 g.",
+      "explanation": "3 × 10 = 30 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "30 g",
+        "300 g",
+        "3 g"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-5",
+      "conceptId": "masse-mdix-egalite-5",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 6 g ?",
+      "acceptedAnswers": [
+        "6000 mg"
+      ],
+      "exactCorrection": "Réponse : 6000 mg.",
+      "explanation": "6 × 1000 = 6000 mg.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "6000 mg",
+        "60000 mg",
+        "600 mg"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-6",
+      "conceptId": "masse-mdix-egalite-6",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 9 dg ?",
+      "acceptedAnswers": [
+        "900 mg"
+      ],
+      "exactCorrection": "Réponse : 900 mg.",
+      "explanation": "9 × 100 = 900 mg.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "900 mg",
+        "9000 mg",
+        "90 mg"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-7",
+      "conceptId": "masse-mdix-egalite-7",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 4 cg ?",
+      "acceptedAnswers": [
+        "40 mg"
+      ],
+      "exactCorrection": "Réponse : 40 mg.",
+      "explanation": "4 × 10 = 40 mg.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "40 mg",
+        "400 mg",
+        "4 mg"
+      ]
+    },
+    {
+      "id": "masse-mdix-egalite-8",
+      "conceptId": "masse-mdix-egalite-8",
+      "category": "egalite",
+      "categoryLabel": "Reconnaître des masses égales",
+      "prompt": "Quelle masse est égale à 7 q ?",
+      "acceptedAnswers": [
+        "700 kg"
+      ],
+      "exactCorrection": "Réponse : 700 kg.",
+      "explanation": "7 × 100 = 700 kg.",
+      "sourceRef": "Exercice original, p. 221, ex. 3.",
+      "choices": [
+        "700 kg",
+        "7000 kg",
+        "70 kg"
+      ]
+    },
+    {
+      "id": "masse-mdix-comparer-1",
+      "conceptId": "masse-mdix-comparer-1",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 3 hg, 225 g, 2 hg, 26 dag.",
+      "acceptedAnswers": [
+        "2 hg → 225 g → 26 dag → 3 hg"
+      ],
+      "exactCorrection": "Réponse : 2 hg → 225 g → 26 dag → 3 hg.",
+      "explanation": "En grammes : 200 g < 225 g < 260 g < 300 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "3 hg",
+        "225 g",
+        "2 hg",
+        "26 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "3 hg"
+          ],
+          [
+            "Objet 2",
+            "225 g"
+          ],
+          [
+            "Objet 3",
+            "2 hg"
+          ],
+          [
+            "Objet 4",
+            "26 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-2",
+      "conceptId": "masse-mdix-comparer-2",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 4 hg, 325 g, 3 hg, 36 dag.",
+      "acceptedAnswers": [
+        "3 hg → 325 g → 36 dag → 4 hg"
+      ],
+      "exactCorrection": "Réponse : 3 hg → 325 g → 36 dag → 4 hg.",
+      "explanation": "En grammes : 300 g < 325 g < 360 g < 400 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "4 hg",
+        "325 g",
+        "3 hg",
+        "36 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "4 hg"
+          ],
+          [
+            "Objet 2",
+            "325 g"
+          ],
+          [
+            "Objet 3",
+            "3 hg"
+          ],
+          [
+            "Objet 4",
+            "36 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-3",
+      "conceptId": "masse-mdix-comparer-3",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 5 hg, 425 g, 4 hg, 46 dag.",
+      "acceptedAnswers": [
+        "4 hg → 425 g → 46 dag → 5 hg"
+      ],
+      "exactCorrection": "Réponse : 4 hg → 425 g → 46 dag → 5 hg.",
+      "explanation": "En grammes : 400 g < 425 g < 460 g < 500 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "5 hg",
+        "425 g",
+        "4 hg",
+        "46 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "5 hg"
+          ],
+          [
+            "Objet 2",
+            "425 g"
+          ],
+          [
+            "Objet 3",
+            "4 hg"
+          ],
+          [
+            "Objet 4",
+            "46 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-4",
+      "conceptId": "masse-mdix-comparer-4",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 6 hg, 525 g, 5 hg, 56 dag.",
+      "acceptedAnswers": [
+        "5 hg → 525 g → 56 dag → 6 hg"
+      ],
+      "exactCorrection": "Réponse : 5 hg → 525 g → 56 dag → 6 hg.",
+      "explanation": "En grammes : 500 g < 525 g < 560 g < 600 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "6 hg",
+        "525 g",
+        "5 hg",
+        "56 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "6 hg"
+          ],
+          [
+            "Objet 2",
+            "525 g"
+          ],
+          [
+            "Objet 3",
+            "5 hg"
+          ],
+          [
+            "Objet 4",
+            "56 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-5",
+      "conceptId": "masse-mdix-comparer-5",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 7 hg, 625 g, 6 hg, 66 dag.",
+      "acceptedAnswers": [
+        "6 hg → 625 g → 66 dag → 7 hg"
+      ],
+      "exactCorrection": "Réponse : 6 hg → 625 g → 66 dag → 7 hg.",
+      "explanation": "En grammes : 600 g < 625 g < 660 g < 700 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "7 hg",
+        "625 g",
+        "6 hg",
+        "66 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "7 hg"
+          ],
+          [
+            "Objet 2",
+            "625 g"
+          ],
+          [
+            "Objet 3",
+            "6 hg"
+          ],
+          [
+            "Objet 4",
+            "66 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-6",
+      "conceptId": "masse-mdix-comparer-6",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 8 hg, 725 g, 7 hg, 76 dag.",
+      "acceptedAnswers": [
+        "7 hg → 725 g → 76 dag → 8 hg"
+      ],
+      "exactCorrection": "Réponse : 7 hg → 725 g → 76 dag → 8 hg.",
+      "explanation": "En grammes : 700 g < 725 g < 760 g < 800 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "8 hg",
+        "725 g",
+        "7 hg",
+        "76 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "8 hg"
+          ],
+          [
+            "Objet 2",
+            "725 g"
+          ],
+          [
+            "Objet 3",
+            "7 hg"
+          ],
+          [
+            "Objet 4",
+            "76 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-7",
+      "conceptId": "masse-mdix-comparer-7",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 9 hg, 825 g, 8 hg, 86 dag.",
+      "acceptedAnswers": [
+        "8 hg → 825 g → 86 dag → 9 hg"
+      ],
+      "exactCorrection": "Réponse : 8 hg → 825 g → 86 dag → 9 hg.",
+      "explanation": "En grammes : 800 g < 825 g < 860 g < 900 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "9 hg",
+        "825 g",
+        "8 hg",
+        "86 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "9 hg"
+          ],
+          [
+            "Objet 2",
+            "825 g"
+          ],
+          [
+            "Objet 3",
+            "8 hg"
+          ],
+          [
+            "Objet 4",
+            "86 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-8",
+      "conceptId": "masse-mdix-comparer-8",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 10 hg, 925 g, 9 hg, 96 dag.",
+      "acceptedAnswers": [
+        "9 hg → 925 g → 96 dag → 10 hg"
+      ],
+      "exactCorrection": "Réponse : 9 hg → 925 g → 96 dag → 10 hg.",
+      "explanation": "En grammes : 900 g < 925 g < 960 g < 1000 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "10 hg",
+        "925 g",
+        "9 hg",
+        "96 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "10 hg"
+          ],
+          [
+            "Objet 2",
+            "925 g"
+          ],
+          [
+            "Objet 3",
+            "9 hg"
+          ],
+          [
+            "Objet 4",
+            "96 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-9",
+      "conceptId": "masse-mdix-comparer-9",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 11 hg, 1025 g, 10 hg, 106 dag.",
+      "acceptedAnswers": [
+        "10 hg → 1025 g → 106 dag → 11 hg"
+      ],
+      "exactCorrection": "Réponse : 10 hg → 1025 g → 106 dag → 11 hg.",
+      "explanation": "En grammes : 1000 g < 1025 g < 1060 g < 1100 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "11 hg",
+        "1025 g",
+        "10 hg",
+        "106 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "11 hg"
+          ],
+          [
+            "Objet 2",
+            "1025 g"
+          ],
+          [
+            "Objet 3",
+            "10 hg"
+          ],
+          [
+            "Objet 4",
+            "106 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-comparer-10",
+      "conceptId": "masse-mdix-comparer-10",
+      "category": "comparer",
+      "categoryLabel": "Comparer et classer",
+      "prompt": "Range ces masses de la plus légère à la plus lourde : 12 hg, 1125 g, 11 hg, 116 dag.",
+      "acceptedAnswers": [
+        "11 hg → 1125 g → 116 dag → 12 hg"
+      ],
+      "exactCorrection": "Réponse : 11 hg → 1125 g → 116 dag → 12 hg.",
+      "explanation": "En grammes : 1100 g < 1125 g < 1160 g < 1200 g.",
+      "sourceRef": "Exercice original, p. 221–222, ex. 4.",
+      "kind": "order",
+      "parts": [
+        "12 hg",
+        "1125 g",
+        "11 hg",
+        "116 dag"
+      ],
+      "dataTable": {
+        "caption": "Les masses à classer",
+        "headers": [
+          "Objet",
+          "Masse"
+        ],
+        "rows": [
+          [
+            "Objet 1",
+            "12 hg"
+          ],
+          [
+            "Objet 2",
+            "1125 g"
+          ],
+          [
+            "Objet 3",
+            "11 hg"
+          ],
+          [
+            "Objet 4",
+            "116 dag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masse-mdix-calcul-1",
+      "conceptId": "masse-mdix-calcul-1",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 80 g de chocolat, 140 g de farine et 45 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "265"
+      ],
+      "exactCorrection": "Réponse : 265.",
+      "explanation": "80 + 140 + 45 = 265 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-1",
+      "conceptId": "masse-mdix-probleme-1",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 3 galets identiques de 130 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "0.39"
+      ],
+      "exactCorrection": "Réponse : 0,39.",
+      "explanation": "130 × 3 = 390 g, puis 390 ÷ 1 000 = 0,39 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-2",
+      "conceptId": "masse-mdix-probleme-2",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3100 g. La caisse vide pèse 400 g et le premier objet 700 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2000"
+      ],
+      "exactCorrection": "Réponse : 2000.",
+      "explanation": "3100 − 400 − 700 = 2000 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-2",
+      "conceptId": "masse-mdix-calcul-2",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 95 g de chocolat, 165 g de farine et 50 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "310"
+      ],
+      "exactCorrection": "Réponse : 310.",
+      "explanation": "95 + 165 + 50 = 310 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-3",
+      "conceptId": "masse-mdix-probleme-3",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 4 galets identiques de 145 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "0.58"
+      ],
+      "exactCorrection": "Réponse : 0,58.",
+      "explanation": "145 × 4 = 580 g, puis 580 ÷ 1 000 = 0,58 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-4",
+      "conceptId": "masse-mdix-probleme-4",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3270 g. La caisse vide pèse 420 g et le premier objet 740 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2110"
+      ],
+      "exactCorrection": "Réponse : 2110.",
+      "explanation": "3270 − 420 − 740 = 2110 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-3",
+      "conceptId": "masse-mdix-calcul-3",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 110 g de chocolat, 190 g de farine et 55 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "355"
+      ],
+      "exactCorrection": "Réponse : 355.",
+      "explanation": "110 + 190 + 55 = 355 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-5",
+      "conceptId": "masse-mdix-probleme-5",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 5 galets identiques de 160 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "0.8"
+      ],
+      "exactCorrection": "Réponse : 0,8.",
+      "explanation": "160 × 5 = 800 g, puis 800 ÷ 1 000 = 0,8 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-6",
+      "conceptId": "masse-mdix-probleme-6",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3440 g. La caisse vide pèse 440 g et le premier objet 780 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2220"
+      ],
+      "exactCorrection": "Réponse : 2220.",
+      "explanation": "3440 − 440 − 780 = 2220 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-4",
+      "conceptId": "masse-mdix-calcul-4",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 125 g de chocolat, 215 g de farine et 60 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "400"
+      ],
+      "exactCorrection": "Réponse : 400.",
+      "explanation": "125 + 215 + 60 = 400 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-7",
+      "conceptId": "masse-mdix-probleme-7",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 6 galets identiques de 175 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.05"
+      ],
+      "exactCorrection": "Réponse : 1,05.",
+      "explanation": "175 × 6 = 1050 g, puis 1050 ÷ 1 000 = 1,05 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-8",
+      "conceptId": "masse-mdix-probleme-8",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3610 g. La caisse vide pèse 460 g et le premier objet 820 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2330"
+      ],
+      "exactCorrection": "Réponse : 2330.",
+      "explanation": "3610 − 460 − 820 = 2330 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-5",
+      "conceptId": "masse-mdix-calcul-5",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 140 g de chocolat, 240 g de farine et 65 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "445"
+      ],
+      "exactCorrection": "Réponse : 445.",
+      "explanation": "140 + 240 + 65 = 445 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-9",
+      "conceptId": "masse-mdix-probleme-9",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 7 galets identiques de 190 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.33"
+      ],
+      "exactCorrection": "Réponse : 1,33.",
+      "explanation": "190 × 7 = 1330 g, puis 1330 ÷ 1 000 = 1,33 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-10",
+      "conceptId": "masse-mdix-probleme-10",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3780 g. La caisse vide pèse 480 g et le premier objet 860 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2440"
+      ],
+      "exactCorrection": "Réponse : 2440.",
+      "explanation": "3780 − 480 − 860 = 2440 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-6",
+      "conceptId": "masse-mdix-calcul-6",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 155 g de chocolat, 265 g de farine et 70 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "490"
+      ],
+      "exactCorrection": "Réponse : 490.",
+      "explanation": "155 + 265 + 70 = 490 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-11",
+      "conceptId": "masse-mdix-probleme-11",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 8 galets identiques de 205 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.64"
+      ],
+      "exactCorrection": "Réponse : 1,64.",
+      "explanation": "205 × 8 = 1640 g, puis 1640 ÷ 1 000 = 1,64 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-12",
+      "conceptId": "masse-mdix-probleme-12",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 3950 g. La caisse vide pèse 500 g et le premier objet 900 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2550"
+      ],
+      "exactCorrection": "Réponse : 2550.",
+      "explanation": "3950 − 500 − 900 = 2550 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-7",
+      "conceptId": "masse-mdix-calcul-7",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 170 g de chocolat, 290 g de farine et 75 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "535"
+      ],
+      "exactCorrection": "Réponse : 535.",
+      "explanation": "170 + 290 + 75 = 535 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-13",
+      "conceptId": "masse-mdix-probleme-13",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 3 galets identiques de 220 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "0.66"
+      ],
+      "exactCorrection": "Réponse : 0,66.",
+      "explanation": "220 × 3 = 660 g, puis 660 ÷ 1 000 = 0,66 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-14",
+      "conceptId": "masse-mdix-probleme-14",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4120 g. La caisse vide pèse 520 g et le premier objet 940 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2660"
+      ],
+      "exactCorrection": "Réponse : 2660.",
+      "explanation": "4120 − 520 − 940 = 2660 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-8",
+      "conceptId": "masse-mdix-calcul-8",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 185 g de chocolat, 315 g de farine et 80 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "580"
+      ],
+      "exactCorrection": "Réponse : 580.",
+      "explanation": "185 + 315 + 80 = 580 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-15",
+      "conceptId": "masse-mdix-probleme-15",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 4 galets identiques de 235 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "0.94"
+      ],
+      "exactCorrection": "Réponse : 0,94.",
+      "explanation": "235 × 4 = 940 g, puis 940 ÷ 1 000 = 0,94 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-16",
+      "conceptId": "masse-mdix-probleme-16",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4290 g. La caisse vide pèse 540 g et le premier objet 980 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2770"
+      ],
+      "exactCorrection": "Réponse : 2770.",
+      "explanation": "4290 − 540 − 980 = 2770 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-9",
+      "conceptId": "masse-mdix-calcul-9",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 200 g de chocolat, 340 g de farine et 85 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "625"
+      ],
+      "exactCorrection": "Réponse : 625.",
+      "explanation": "200 + 340 + 85 = 625 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-17",
+      "conceptId": "masse-mdix-probleme-17",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 5 galets identiques de 250 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.25"
+      ],
+      "exactCorrection": "Réponse : 1,25.",
+      "explanation": "250 × 5 = 1250 g, puis 1250 ÷ 1 000 = 1,25 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-18",
+      "conceptId": "masse-mdix-probleme-18",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4460 g. La caisse vide pèse 560 g et le premier objet 1020 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2880"
+      ],
+      "exactCorrection": "Réponse : 2880.",
+      "explanation": "4460 − 560 − 1020 = 2880 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-10",
+      "conceptId": "masse-mdix-calcul-10",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 215 g de chocolat, 365 g de farine et 90 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "670"
+      ],
+      "exactCorrection": "Réponse : 670.",
+      "explanation": "215 + 365 + 90 = 670 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-19",
+      "conceptId": "masse-mdix-probleme-19",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 6 galets identiques de 265 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.59"
+      ],
+      "exactCorrection": "Réponse : 1,59.",
+      "explanation": "265 × 6 = 1590 g, puis 1590 ÷ 1 000 = 1,59 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-20",
+      "conceptId": "masse-mdix-probleme-20",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4630 g. La caisse vide pèse 580 g et le premier objet 1060 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "2990"
+      ],
+      "exactCorrection": "Réponse : 2990.",
+      "explanation": "4630 − 580 − 1060 = 2990 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-11",
+      "conceptId": "masse-mdix-calcul-11",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 230 g de chocolat, 390 g de farine et 95 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "715"
+      ],
+      "exactCorrection": "Réponse : 715.",
+      "explanation": "230 + 390 + 95 = 715 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-21",
+      "conceptId": "masse-mdix-probleme-21",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 7 galets identiques de 280 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "1.96"
+      ],
+      "exactCorrection": "Réponse : 1,96.",
+      "explanation": "280 × 7 = 1960 g, puis 1960 ÷ 1 000 = 1,96 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-22",
+      "conceptId": "masse-mdix-probleme-22",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4800 g. La caisse vide pèse 600 g et le premier objet 1100 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "3100"
+      ],
+      "exactCorrection": "Réponse : 3100.",
+      "explanation": "4800 − 600 − 1100 = 3100 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-calcul-12",
+      "conceptId": "masse-mdix-calcul-12",
+      "category": "calcul",
+      "categoryLabel": "Calculer des masses",
+      "prompt": "Pour préparer un goûter, on utilise 245 g de chocolat, 415 g de farine et 100 g de sucre. Quelle masse obtient-on en grammes ?",
+      "acceptedAnswers": [
+        "760"
+      ],
+      "exactCorrection": "Réponse : 760.",
+      "explanation": "245 + 415 + 100 = 760 g.",
+      "sourceRef": "Exercice original, p. 221, ex. 5.",
+      "answerType": "number",
+      "inputMode": "numeric",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-23",
+      "conceptId": "masse-mdix-probleme-23",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Un sachet contient 8 galets identiques de 295 g chacun. Quelle est leur masse totale en kilogrammes ?",
+      "acceptedAnswers": [
+        "2.36"
+      ],
+      "exactCorrection": "Réponse : 2,36.",
+      "explanation": "295 × 8 = 2360 g, puis 2360 ÷ 1 000 = 2,36 kg.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
+      "answerType": "number",
+      "inputMode": "decimal",
+      "answerHint": "Écris seulement le nombre."
+    },
+    {
+      "id": "masse-mdix-probleme-24",
+      "conceptId": "masse-mdix-probleme-24",
+      "category": "probleme",
+      "categoryLabel": "Résoudre un problème",
+      "prompt": "Une caisse et deux objets pèsent 4970 g. La caisse vide pèse 620 g et le premier objet 1140 g. Quelle est la masse du second objet en grammes ?",
+      "acceptedAnswers": [
+        "3210"
+      ],
+      "exactCorrection": "Réponse : 3210.",
+      "explanation": "4970 − 620 − 1140 = 3210 g.",
+      "sourceRef": "Exercice original, p. 222, ex. 5.",
       "answerType": "number",
       "inputMode": "numeric",
       "answerHint": "Écris seulement le nombre."
@@ -22708,6 +25184,11 @@ function geometryFigure(q){
  return `<figure class="science-chart geometry-figure"><figcaption>Droites (d) et (f) · utilise ton équerre</figcaption><svg viewBox="0 0 360 220" style="display:block;width:100%;max-width:480px;height:auto;margin:auto;background:white;color:#182838" role="img" aria-label="${escapeHTML(f.description)}">${f.lines.map((l,i)=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="currentColor" stroke-width="2"/><text x="${l[2]+8}" y="${l[3]+(i?18:-8)}" font-size="17" fill="currentColor">(${i?'f':'d'})</text>`).join('')}</svg><p class="note">Le dessin ne montre qu’une partie de chaque droite. Elles se prolongent des deux côtés.</p></figure>`;
 }
 function questionVisual(q){
+ if(q.massBalance){
+  const m=q.massBalance;
+  const items=(arr,cx)=>arr.map((label,i)=>{const w=120/arr.length,x=cx-60+i*w;return '<rect x="'+(x+3)+'" y="49" width="'+(w-6)+'" height="45" rx="5" fill="#e8eef5" stroke="#526277"/><text x="'+(x+w/2)+'" y="76" font-size="'+(arr.length===1?'12':'11')+'" text-anchor="middle" fill="#182838">'+escapeHTML(label)+'</text>';}).join('');
+  return '<figure class="science-chart"><figcaption>Balance en équilibre</figcaption><svg viewBox="0 0 360 200" role="img" aria-label="'+escapeHTML('Plateau gauche : '+m.left.join(', ')+' ; plateau droit : '+m.right.join(', '))+'" style="display:block;width:100%;height:auto;color:#182838"><path d="M75 100 H285 M180 100 L156 165 H204 Z" fill="#dde6e5" stroke="#526277" stroke-width="2"/><path d="M15 95 H135 M225 95 H345" stroke="#526277" stroke-width="3"/>'+items(m.left,75)+items(m.right,285)+'</svg></figure>';
+ }
  if(q.originalPictogram)return '<div class="word-pictogram" aria-hidden="true">'+escapeHTML(q.originalPictogram)+'</div>';
  if(q.geometryFigure)return geometryFigure(q);
  if(q.dataTable){const t=q.dataTable;return `<div class="science-data"><table><caption>${escapeHTML(t.caption)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${escapeHTML(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((c,i)=>i?`<td>${escapeHTML(c)}</td>`:`<th scope="row">${escapeHTML(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
@@ -22789,7 +25270,7 @@ function showMenu(){
   const card=q=>menuCard(q.id,q.id,icons[q.id],q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
   const currentQuizIds=['masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
-  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
+  root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+card(QUIZZES.masses)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.filter(id=>id!=='masses').map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
   const actions={'leur-leurs':()=>showLeurPractice(),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,dictee11:showDictee11,sphinx:showDicteeFes,multiplications:showMultiplications,'nom-adjectif':showExactGrammar,thanksgiving:showThanksgivingModes,'conjugaison-a':showExactConjugation,'conjugaison-b':showExactConjugationB,conj2:showConj2,fes:showDicteePalaisFes};
   root.querySelectorAll('[data-menu-action]').forEach(button=>button.addEventListener('click',actions[button.dataset.menuAction]));
@@ -22811,7 +25292,7 @@ function showWelcome(id){
     table.innerHTML='<table><caption>Tableau de conversion des masses</caption><tbody><tr>'+['t','q','10 kg','kg','hg','dag','g','dg','cg','mg'].map(unit=>'<td>'+unit+'</td>').join('')+'</tr></tbody></table><p>La case « 10 kg » est celle des dizaines de kilogrammes. Pour écrire 24 kg, place 2 dans cette case et 4 dans la case « kg ».</p>';
     root.querySelector('.worked-example').before(table);
     const key=document.createElement('details');
-    key.innerHTML='<summary>Corrigé pour le parent · 20 exercices</summary><ol>'+quiz.bank.map(q=>'<li><p>'+escapeHTML(q.prompt)+'</p><strong>'+escapeHTML(q.exactCorrection)+'</strong><p>'+escapeHTML(q.explanation)+'</p></li>').join('')+'</ol>';
+    key.innerHTML='<summary>Corrigé pour le parent · 135 exercices</summary><ol>'+quiz.bank.map(q=>'<li><p>'+escapeHTML(q.prompt)+'</p><strong>'+escapeHTML(q.exactCorrection)+'</strong><p>'+escapeHTML(q.explanation)+'</p></li>').join('')+'</ol>';
     root.append(key);
   }
   document.querySelector('#start').addEventListener('click',start);focusHeading();
@@ -22851,7 +25332,7 @@ function summary(){
   const earned=selectedQuiz.reward&&score===total&&!sessionRewardClaimed;
   if(earned){collection=earnEgg(collection);saveCollection();sessionRewardClaimed=true;}
   const message=score===total?'Mission accomplie !':score/total>=.6?'Tu progresses, continue !':'Chaque essai t’aide à apprendre.';
-  root.innerHTML=`<div class="eyebrow">Mission terminée · ${escapeHTML(selectedQuiz.subject)}</div><h1 tabindex="-1">${message}</h1><div class="score">${score}<span> / ${total}</span></div>${earned?`<div class="reward-panel">${eggArt(true)}<h2>Un œuf magique pour toi !</h2><p>Les dix réponses sont justes. Ton œuf couve pendant cinq minutes, même si tu fermes l’application.</p><button class="primary" id="hatch">Voir mes œufs en incubation →</button>${rewardDisclaimer()}${!collectionSaved?'<p>Le stockage est indisponible : la collection restera pendant cette visite uniquement.</p>':''}</div>`:selectedQuiz.reward?'<p class="note">Tu peux retenter ta chance avec de nouvelles questions. L’œuf arrive à 10/10.</p>':''}<div id="hatch-result" aria-live="polite"></div><p class="intro">Voici les ${total} questions de ta partie.</p><ul class="review">${results.map(r=>`<li><strong class="${r.correct?'right':'wrong'}">${r.correct?'✓ Réussi':'↗ À revoir'}</strong>${escapeHTML(r.question.prompt)}${r.question.contextSnippet?`<p class="review-context">${escapeHTML(r.question.contextSnippet)}</p>`:''}${r.question.dataTable||r.question.chart||r.question.geometryFigure?`<details><summary>Revoir le document</summary>${questionVisual(r.question)}</details>`:''}<div class="answer">Ta réponse : ${escapeHTML(r.answer)}</div><div>${escapeHTML(r.question.exactCorrection)}</div><details><summary>Comprendre la réponse</summary><p>${escapeHTML(r.question.explanation)}</p></details></li>`).join('')}</ul><button class="primary" id="again">Une nouvelle mission ↗</button><button class="secondary" id="other-quiz">Choisir un autre questionnaire</button><p class="note">La prochaine série évite les ${total} notions de celle-ci.</p>`;
+  root.innerHTML=`<div class="eyebrow">Mission terminée · ${escapeHTML(selectedQuiz.subject)}</div><h1 tabindex="-1">${message}</h1><div class="score">${score}<span> / ${total}</span></div>${earned?`<div class="reward-panel">${eggArt(true)}<h2>Un œuf magique pour toi !</h2><p>Les dix réponses sont justes. Ton œuf couve pendant cinq minutes, même si tu fermes l’application.</p><button class="primary" id="hatch">Voir mes œufs en incubation →</button>${rewardDisclaimer()}${!collectionSaved?'<p>Le stockage est indisponible : la collection restera pendant cette visite uniquement.</p>':''}</div>`:selectedQuiz.reward?'<p class="note">Tu peux retenter ta chance avec de nouvelles questions. L’œuf arrive à 10/10.</p>':''}<div id="hatch-result" aria-live="polite"></div><p class="intro">Voici les ${total} questions de ta partie.</p><ul class="review">${results.map(r=>`<li><strong class="${r.correct?'right':'wrong'}">${r.correct?'✓ Réussi':'↗ À revoir'}</strong>${escapeHTML(r.question.prompt)}${r.question.contextSnippet?`<p class="review-context">${escapeHTML(r.question.contextSnippet)}</p>`:''}${r.question.dataTable||r.question.chart||r.question.geometryFigure||r.question.massBalance?`<details><summary>Revoir le document</summary>${questionVisual(r.question)}</details>`:''}<div class="answer">Ta réponse : ${escapeHTML(r.answer)}</div><div>${escapeHTML(r.question.exactCorrection)}</div><details><summary>Comprendre la réponse</summary><p>${escapeHTML(r.question.explanation)}</p></details></li>`).join('')}</ul><button class="primary" id="again">Une nouvelle mission ↗</button><button class="secondary" id="other-quiz">Choisir un autre questionnaire</button><p class="note">La prochaine série évite les ${total} notions de celle-ci.</p>`;
   if(earned)document.querySelector('#hatch').addEventListener('click',showCollection,{once:true});
   document.querySelector('#again').addEventListener('click',start);document.querySelector('#other-quiz').addEventListener('click',showMenu);focusHeading();
 }
@@ -23765,7 +26246,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.21';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.22';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
