@@ -26161,6 +26161,50 @@ function loadPrevious(quiz){
 function menuCard(id,tone,icon,subject,title,description,meta,attr='data-menu-action'){
   return '<button type="button" class="quiz-option '+tone+'" '+attr+'="'+id+'"><span class="option-icon" aria-hidden="true">'+icon+'</span><span class="option-subject">'+escapeHTML(subject)+'</span><strong>'+escapeHTML(title)+'</strong><span class="option-description">'+escapeHTML(description)+'</span><span class="option-meta">'+escapeHTML(meta)+' →</span></button>';
 }
+function buildConj4Quiz() {
+  const subjects = ['je', 'tu', 'elle', 'nous', 'vous', 'ils'];
+  const endings = ['is', 'is', 'it', 'issons', 'issez', 'issent'];
+  const verbs = {
+    finir: ['finis', 'finis', 'finit', 'finissons', 'finissez', 'finissent'],
+    remplir: ['remplis', 'remplis', 'remplit', 'remplissons', 'remplissez', 'remplissent'],
+    être: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
+    avoir: ['ai', 'as', 'a', 'avons', 'avez', 'ont']
+  };
+  const bank = subjects.map((subject, i) => ({
+    id: 'conj4-end-' + i, conceptId: 'conj4-end-' + i,
+    category: 'terminaisons', categoryLabel: 'Terminaisons',
+    prompt: 'Avec « ' + subject + ' », quelle terminaison ajoutes-tu au radical d’un verbe du 2ᵉ groupe au présent ?',
+    answerHint: 'Écris seulement la terminaison.',
+    acceptedAnswers: [endings[i]], exactCorrection: '–' + endings[i],
+    explanation: 'Dans « ' + subject + ' ' + verbs.finir[i] + ' », on ajoute –' + endings[i] + ' au radical fin-.',
+    accentSensitive: true
+  }));
+  for (const [verb, forms] of Object.entries(verbs)) {
+    forms.forEach((form, i) => {
+      const subject = subjects[i];
+      const full = verb === 'avoir' && i === 0 ? 'j’ai' : subject + ' ' + form;
+      const id = 'conj4-' + verb + '-' + i;
+      const regular = verb === 'finir' || verb === 'remplir';
+      bank.push({
+        id, conceptId: id, category: verb, categoryLabel: 'Présent de l’indicatif',
+        prompt: 'Conjugue « ' + verb + ' » au présent avec « ' + subject + ' ».',
+        acceptedAnswers: [form, full], exactCorrection: full, accentSensitive: true,
+        explanation: regular
+          ? 'Prends le radical ' + verb.slice(0, -2) + '- et ajoute la terminaison –' + endings[i] + '.'
+          : 'Le verbe ' + verb + ' est irrégulier. Avec « ' + subject + ' », retiens la forme « ' + form + ' ».'
+      });
+    });
+  }
+  return {
+    scope: 'Leçon CONJ.4 · Présent de l’indicatif.',
+    id: 'conjSecond', subject: 'Conjugaison · CONJ.4', title: 'Le présent du 2ᵉ groupe, être et avoir',
+    description: 'Retrouve les terminaisons du 2ᵉ groupe, puis entraîne-toi à conjuguer finir, remplir, être et avoir.',
+    menuDescription: 'Les six terminaisons du 2ᵉ groupe et quatre verbes à conjuguer.',
+    size: 10, duration: '5 minutes', reward: true, storageKey: 'mes-revisions.enzo.conj4.v1',
+    plan: [['terminaisons', 2], ['finir', 2], ['remplir', 2], ['être', 2], ['avoir', 2]], bank
+  };
+}
+QUIZZES.conjSecond = buildConj4Quiz();
 const currentCards=[
   ['leur-leurs','menu-french','✏️','Orthographe 11 · CM1','Leur ou leurs ?','Complète les phrases autour de la dictée et relis chaque correction.','4 séries de 6 phrases'],
   ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Repère le nom noyau et travaille les expansions du nom.','10 questions par série'],
@@ -26183,7 +26227,7 @@ function showMenu(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='menu';menuButton.hidden=true;
   const card=q=>menuCard(q.id,q.id,icons[q.id]||(q.id.startsWith("masses")?"⚖️":"📘"),q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
-  const currentQuizIds=['masses','englishHighlights','geometryGeom3'];
+  const currentQuizIds=['conjSecond','masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+localMassCard(0)+localMassCard(1)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
@@ -27308,7 +27352,7 @@ function runLocalMass(mode){
 
 QUIZZES.massesEval1.title='Mesures de masse · Entraînement adapté 1';
 QUIZZES.massesEval2.title='Mesures de masse · Entraînement adapté 2';
-const EXERCISE_SHORTCUTS={'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={conj4:()=>showWelcome('conjSecond'),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -27318,7 +27362,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-03.REVISIONS.24';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-05.REVISIONS.25';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
