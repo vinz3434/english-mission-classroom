@@ -4696,13 +4696,13 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
   "id": "geometryGeom3",
   "subject": "Géométrie · GEOM.3",
   "title": "Parallèles et perpendiculaires",
-  "menuDescription": "Reconnaître les droites, lire le codage et préparer les tracés.",
-  "description": "Observe les figures, vérifie les angles droits et choisis la bonne méthode de construction. Prépare une règle, une équerre et une feuille pour prolonger la mission sur papier.",
+  "menuDescription": "Deux tracés sur feuille blanche, puis un quiz sur les droites.",
+  "description": "Prépare une feuille blanche, un crayon, une règle et une équerre. Fais les deux tracés ci-dessous, puis passe au quiz.",
   "size": 10,
   "duration": "8 à 12 min",
   "storageKey": "mes-revisions.geom3.previous.v1",
   "reward": true,
-  "scope": "Exercices originaux pour réviser la leçon MDI/SEJER 2018, p. 308. Ce n’est pas un sujet annoncé de contrôle. Après le quiz : trace une perpendiculaire et une parallèle sur papier, puis cherche deux exemples de chaque dans la maison.",
+  "scope": "Exercices originaux pour réviser la leçon de géométrie, p. 308.",
   "workedExample": "Deux droites qui se coupent en formant un angle droit sont perpendiculaires. Si elles ne se coupent jamais, même prolongées, elles sont parallèles. Vérifie avec l’équerre : l’œil seul peut tromper.",
   "plan": [
     [
@@ -26247,10 +26247,40 @@ function showMassEvaluations(){
  root.querySelectorAll('[data-menu-action]').forEach(button=>button.onclick=()=>showLocalMassEvaluation(button.dataset.menuAction==='mass-local-0'?0:1));
  root.querySelector('[data-mass-mode]').onclick=()=>showWelcome('masses');focusHeading();
 }
+function perpendicularFigure(outside, solved) {
+  const label = outside ? 'B' : 'A';
+  const pointY = outside ? 30 : 75;
+  const description = solved
+    ? 'La perpendiculaire passe par ' + label + ' et coupe (d) à angle droit.'
+    : 'Droite oblique (d) avec le point ' + label + (outside ? ' en dehors de la droite.' : ' sur la droite.');
+  return `<svg viewBox="0 0 250 145" width="250" style="max-width:100%;height:auto;display:block" role="img" aria-label="${description}">
+    <g transform="rotate(-12 125 75)">
+      <path d="M18 75 H228" fill="none" stroke="#1d3743" stroke-width="2"/>
+      ${solved ? '<path d="M125 11 V135 M125 65 H135 V75" fill="none" stroke="#146d59" stroke-width="2.5"/>' : ''}
+      <circle cx="125" cy="${pointY}" r="3.5" fill="#182b32"/>
+      <g fill="#182b32" font-size="15"><text x="134" y="${pointY - 6}">${label}</text><text x="202" y="69">(d)</text></g>
+    </g></svg>`;
+}
+function perpendicularWorkshop() {
+  const cases = [
+    ['A est sur la droite', 'Trace une droite oblique (d). Place un point A sur cette droite. Trace la perpendiculaire à (d) qui passe par A.',
+      'Aligne un côté de l’angle droit de l’équerre sur (d). Place le sommet de l’angle droit sur A et trace le long de l’autre côté. Prolonge ton trait à la règle.'],
+    ['B est en dehors de la droite', 'Sur une autre partie de ta feuille, trace une droite oblique (d). Place B à quelques centimètres de la droite. Trace la perpendiculaire à (d) qui passe par B.',
+      'Garde un côté de l’angle droit de l’équerre aligné sur (d). Fais glisser l’équerre le long de (d) jusqu’à ce que l’autre côté passe par B. Trace le long de ce côté et prolonge le trait à la règle.']
+  ];
+  return '<section class="worked-example"><h2>À tracer sur feuille blanche</h2>' +
+    cases.map(([title, task, method], i) => `<h3>${i + 1}. ${title}</h3><p>${task}</p>
+      ${perpendicularFigure(i === 1, false)}
+      <details><summary>Vérifier mon tracé ${i + 1}</summary><p>${method}</p>${perpendicularFigure(i === 1, true)}
+      <p>Vérifie que ton trait passe par ${i === 0 ? 'A' : 'B'}. À l’intersection des deux droites, vérifie l’angle avec ton équerre et marque-le d’un petit carré.</p></details>`).join('') + '</section>';
+}
 function showWelcome(id){
   selectedQuiz=QUIZZES[id];questions=[];results=[];index=0;submitted=false;root.dataset.quizId=id;menuButton.hidden=false;
   const quiz=selectedQuiz;
   root.innerHTML=`<div class="eyebrow">${escapeHTML(quiz.subject)}</div><h1 tabindex="-1">${escapeHTML(quiz.title)}</h1><p class="intro">${escapeHTML(quiz.description)}</p><div class="chips"><span class="chip">${quiz.size} questions</span><span class="chip">${escapeHTML(quiz.duration)}</span><span class="chip">${quiz.fixedOrder?"5 exercices dans l’ordre":"Nouvelles séries"}</span></div>${quiz.workedExample?`<div class="worked-example"><strong>Un exemple pour commencer</strong><p>${escapeHTML(quiz.workedExample)}</p></div>`:''}${quiz.id==='english'?`<div class="mission-map"><strong>Les 7 mondes de ton cahier</strong><p>👋 Présentation · 🎒 Classe · 👕 Vêtements<br>🏠 Maison et matin · ⚽ Goûts et famille<br>🎃 Halloween · 🗽 Vocabulaire culturel</p><p class="note">Chaque partie passe par les sept thèmes.</p></div>`:''}<p class="reward-rule">🥚 Objectif : ${quiz.size}/${quiz.size} pour gagner un œuf à faire éclore.</p><div class="rule"><span aria-hidden="true">✓</span><div>À toi de jouer d’abord.<br>La correction arrive après ta réponse.</div></div><button class="primary" id="start">Commencer la mission →</button><p class="note">${escapeHTML(quiz.scope)}</p>${quiz.id==='english'?rewardDisclaimer()+`<details class="listening"><summary>Réécouter les supports de classe</summary><p>Ces liens ouvrent les supports d’origine avec Internet. Les questions du quiz ne remplacent pas l’écoute.</p>${quiz.listening.map(x=>`<p><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(x.title)} ↗</a></p>`).join('')}</details>`:''}`;
+  if (id === 'geometryGeom3') {
+    root.querySelector('.chips').insertAdjacentHTML('beforebegin', perpendicularWorkshop());
+  }
   if(id==='masses'){
     const table=document.createElement('div');
     table.className='mass-reference';
@@ -27362,7 +27392,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-05.REVISIONS.25';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-05.REVISIONS.26';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
