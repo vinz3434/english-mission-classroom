@@ -26205,6 +26205,40 @@ function buildConj4Quiz() {
   };
 }
 QUIZZES.conjSecond = buildConj4Quiz();
+function buildConjThirdQuiz(){
+  const forms={
+    dire:['dis','dis','dit','disons','dites','disent'],
+    faire:['fais','fais','fait','faisons','faites','font'],
+    croire:['crois','crois','croit','croyons','croyez','croient'],
+    voir:['vois','vois','voit','voyons','voyez','voient']
+  };
+  const subjects=['je','tu','il','nous','vous','ils'];
+  const bank=[];
+  Object.entries(forms).forEach(([verb,conjugation])=>{
+    subjects.forEach((subject,i)=>{
+      const form=conjugation[i];
+      const displayedSubject=subject==='je' && /^[aeiouyh]/i.test(form) ? "j’" : subject+' ';
+      const full=displayedSubject+form;
+      bank.push({
+        id:'conj-third-'+verb+'-'+(i+1), conceptId:'conj-third-'+verb+'-'+(i+1),
+        category:verb, categoryLabel:'Présent du 3e groupe',
+        prompt:'Conjugue « '+verb+' » au présent avec « '+subject+' ».',
+        acceptedAnswers:[form,full], exactCorrection:full, accentSensitive:true,
+        explanation:'Le verbe « '+verb+' » est irrégulier. Avec « '+subject+' », retiens la forme « '+form+' ».'
+      });
+    });
+  });
+  return {
+    scope:'Leçon de classe CONJ.4 · Tableau complet du présent. Entraînement original préparé à la maison.',
+    id:'conjThird', subject:'Conjugaison · CM1', title:'Dire, faire, croire et voir au présent',
+    description:'Conjugue les quatre verbes du 3e groupe demandés pour lundi 14 décembre.',
+    menuDescription:'Les six personnes de dire, faire, croire et voir au présent.',
+    workedExample:'Avec nous : nous disons, nous faisons, nous croyons, nous voyons. Ces verbes sont irréguliers : apprends leurs formes.',
+    size:10, duration:'5 à 8 minutes', reward:true, storageKey:'mes-revisions.enzo.conj-third.v1',
+    plan:[['dire',3],['faire',3],['croire',2],['voir',2]], bank
+  };
+}
+QUIZZES.conjThird = buildConjThirdQuiz();
 Object.assign(QUIZZES, {
   "et-est": {
     "id": "et-est",
@@ -27773,7 +27807,7 @@ function showMenu(){
   if(window.speechSynthesis)window.speechSynthesis.cancel();
   selectedQuiz=null;questions=[];results=[];index=0;submitted=false;root.dataset.quizId='menu';menuButton.hidden=true;
   const card=q=>menuCard(q.id,q.id,icons[q.id]||(q.id.startsWith("masses")?"⚖️":"📘"),q.subject,q.title,q.menuDescription,q.size+' questions · '+q.duration,'data-quiz');
-  const currentQuizIds=["et-est","et-est-justifier","infinitif-participe","accords-adjectif-participe",'conjSecond','masses','englishHighlights','geometryGeom3'];
+  const currentQuizIds=["et-est","et-est-justifier","infinitif-participe","accords-adjectif-participe",'conjThird','conjSecond','masses','englishHighlights','geometryGeom3'];
   const rest=Object.values(QUIZZES).filter(q=>!['groupe-nominal','englishNew','englishWrite',...currentQuizIds].includes(q.id));
   root.innerHTML='<div class="hero"><div class="hero-copy"><div class="eyebrow">Le monde des révisions</div><h1 tabindex="-1">Une mission.<br>Un nouvel œuf.</h1><p class="intro">Explore, apprends et agrandis ta collection.</p></div>'+eggArt()+'</div><div class="collection-bar"><span>🥚 '+collection.pending+' œuf'+(collection.pending===1?'':'s')+' à éclore · '+collection.pets.length+' compagnon'+(collection.pets.length===1?'':'s')+'</span><button id="collection-open" class="small-button">Ma collection →</button></div><h2 class="menu-heading">Révisions du moment</h2><div class="quiz-menu">'+currentCards.slice(0,1).map(c=>menuCard(...c)).join('')+localMassCard(0)+localMassCard(1)+currentCards.slice(1).map(c=>menuCard(...c)).join('')+currentQuizIds.map(id=>card(QUIZZES[id])).join('')+'</div><details class="menu-archives"><summary>Archives</summary><div class="quiz-menu">'+archivedCards.map(c=>menuCard(...c)).join('')+extraCards.map(c=>menuCard(...c)).join('')+rest.map(card).join('')+'</div></details><p class="note">Chaque mission à 10/10 donne un œuf à faire éclore après cinq minutes, quelle que soit la matière. La correction arrive après ta réponse.</p>'+rewardDisclaimer();
   document.querySelector('#collection-open').addEventListener('click',showCollection);
@@ -28928,7 +28962,7 @@ function runLocalMass(mode){
 
 QUIZZES.massesEval1.title='Mesures de masse · Entraînement adapté 1';
 QUIZZES.massesEval2.title='Mesures de masse · Entraînement adapté 2';
-const EXERCISE_SHORTCUTS={"et-est":()=>showWelcome("et-est"),"et-est-justifier":()=>showWelcome("et-est-justifier"),"infinitif-participe":()=>showWelcome("infinitif-participe"),"accords-adjectif-participe":()=>showWelcome("accords-adjectif-participe"),conj4:()=>showWelcome('conjSecond'),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={"et-est":()=>showWelcome("et-est"),"et-est-justifier":()=>showWelcome("et-est-justifier"),"infinitif-participe":()=>showWelcome("infinitif-participe"),"accords-adjectif-participe":()=>showWelcome("accords-adjectif-participe"),"conjugaison-3e-groupe":()=>showWelcome("conjThird"),conj4:()=>showWelcome('conjSecond'),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -28938,7 +28972,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-06.REVISIONS.27';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-08.REVISIONS.28';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
