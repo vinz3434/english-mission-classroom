@@ -27789,6 +27789,7 @@ const currentCards=[
   ['leur-leurs','menu-french','✏️','Orthographe 11 · CM1','Leur ou leurs ?','Complète les phrases autour de la dictée et relis chaque correction.','4 séries de 6 phrases'],
   ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Repère le nom noyau et travaille les expansions du nom.','10 questions par série'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
+  ['dictee12-maison','menu-dictee','🎧','Orthographe 12 · entraînement maison','É, è ou e ?','Écoute des mots originaux et écris-les.','10 mots · corrections après chaque réponse'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
 const extraCards=[
@@ -28140,7 +28141,7 @@ function runWordDictation(bank,quizId,title,lesson,restart){
  }
  function render(){
    done=false;
-   root.innerHTML='<div class="eyebrow">Orthographe '+lesson+' · Dictée de mots</div><h1 tabindex="-1">'+escapeHTML(title)+'</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots différents par série, tirés des mots de la fiche Orthographe '+lesson+'. Ce n’est pas le texte de la future dictée.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
+   root.innerHTML='<div class="eyebrow">Orthographe '+lesson+' · Dictée de mots</div><h1 tabindex="-1">'+escapeHTML(title)+'</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots originaux pour travailler é, è ou e. Ce n’est ni la liste donnée en classe ni le texte de la dictée Retz.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
    if(lesson===11){
      const hint=document.createElement('details');
      hint.innerHTML='<summary>Voir le mot pour le mémoriser</summary><strong>'+escapeHTML(series[n][0])+'</strong><p>Referme le modèle, puis écris le mot de mémoire.</p>';
@@ -28178,6 +28179,33 @@ const lesson11Passages = [
     'Entre leur maison et le cimetière, les gens allument des bougies et jettent des pétales de fleurs pour aider leurs ancêtres à trouver leur chemin.'
   ]]
 ];
+const dictee12PracticeWords=[
+ ['école','e sans accent / é accent aigu'],
+ ['fenêtre','è accent grave'],
+ ['vélo','é accent aigu'],
+ ['mercredi','e sans accent'],
+ ['règle','è accent grave'],
+ ['café','é accent aigu'],
+ ['secret','e sans accent'],
+ ['crème','è accent grave'],
+ ['métier','é accent aigu'],
+ ['chemin','e sans accent']
+];
+function showDictee12Practice(){
+ selectedQuiz=null;
+ menuButton.hidden=false;
+ root.dataset.quizId='dictee12-maison';
+ root.innerHTML=`<div class="eyebrow">Orthographe 12 · Entraînement maison</div><h1 tabindex="-1">É, è ou e ?</h1>
+   <p class="intro">Écoute un mot, puis écris-le. Tu peux le réécouter avant de répondre.</p>
+   <p class="note">Mots originaux créés pour travailler les accents de la lettre e. Ce n’est ni la liste donnée en classe ni le texte de la dictée Retz.</p>
+   <button class="primary" id="start-dictee12">Commencer la dictée vocale</button>
+   <p class="note">L’audio utilise uniquement une voix française locale de l’appareil si elle est disponible. Sinon, l’application l’indiquera et une personne pourra lire le mot.</p>`;
+ root.querySelector('#start-dictee12').onclick=()=>{
+   const entries=dictee12PracticeWords.map(([word,type])=>[word,type]);
+   runWordDictation(entries,'dictee12-maison','É, è ou e ?',12,showDictee12Practice);
+ };
+ focusHeading();
+}
 function showDictee11(){
   selectedQuiz=null;
   menuButton.hidden=false;
@@ -28962,7 +28990,7 @@ function runLocalMass(mode){
 
 QUIZZES.massesEval1.title='Mesures de masse · Entraînement adapté 1';
 QUIZZES.massesEval2.title='Mesures de masse · Entraînement adapté 2';
-const EXERCISE_SHORTCUTS={"et-est":()=>showWelcome("et-est"),"et-est-justifier":()=>showWelcome("et-est-justifier"),"infinitif-participe":()=>showWelcome("infinitif-participe"),"accords-adjectif-participe":()=>showWelcome("accords-adjectif-participe"),"conjugaison-3e-groupe":()=>showWelcome("conjThird"),conj4:()=>showWelcome('conjSecond'),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
+const EXERCISE_SHORTCUTS={"et-est":()=>showWelcome("et-est"),"et-est-justifier":()=>showWelcome("et-est-justifier"),"infinitif-participe":()=>showWelcome("infinitif-participe"),"accords-adjectif-participe":()=>showWelcome("accords-adjectif-participe"),"conjugaison-3e-groupe":()=>showWelcome("conjThird"),conj4:()=>showWelcome('conjSecond'),'groupe-nominal':()=>showWelcome('groupe-nominal'),'groupe-nominal-entrainement':showGrammarGroups,'leur-leurs':showLeurPractice,masses:showMassEvaluations,'masses-evaluation-1':()=>showLocalMassEvaluation(0),'masses-evaluation-2':()=>showLocalMassEvaluation(1),dictee11:showDictee11,'dictee12-maison':showDictee12Practice,'anglais-surlignages':()=>showWelcome('englishHighlights'),geom3:()=>showWelcome('geometryGeom3'),'multiplications-posees':showMultiplications,grammaire:showExactGrammar,'conjugaison-b':showExactConjugationB,conj2:showConj2,'dictee-fes':showDicteePalaisFes};
 function exerciseShortcut(){const key=new URLSearchParams(location.search).get('exercices');return Object.hasOwn(EXERCISE_SHORTCUTS,key)?EXERCISE_SHORTCUTS[key]:null;}
 function hasGrammarShortcut(){return new URLSearchParams(location.search).get('exercices')==='grammaire';}
 menuButton.addEventListener('click',()=>{
@@ -28972,7 +29000,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-08.REVISIONS.28';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-09.REVISIONS.29';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
