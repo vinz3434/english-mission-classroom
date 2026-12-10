@@ -27790,7 +27790,7 @@ const currentCards=[
   ['leur-leurs','menu-french','✏️','Orthographe 11 · CM1','Leur ou leurs ?','Complète les phrases autour de la dictée et relis chaque correction.','4 séries de 6 phrases'],
   ['groupe-nominal','menu-french','📚','Grammaire · CM1','Le groupe nominal','Repère le nom noyau et travaille les expansions du nom.','10 questions par série'],
   ['dictee11','menu-dictee','🎧','Orthographe 11','Dia de los muertos','Entraîne-toi avec les mots, les deux flashs et le bilan.','Ouvrir la dictée'],
-  ['dictee12-maison','menu-dictee','🎧','Orthographe 12 · entraînement maison','É, è ou e ?','Écoute des mots originaux et écris-les.','10 mots · corrections après chaque réponse'],
+  ['dictee12-maison','menu-dictee','🎧','Orthographe 12 · fiche de classe','Le Machu Picchu','Révise les mots donnés et entraîne-toi à les écrire avec l’audio local.','10 mots par série · correction immédiate'],
   ['thanksgiving','menu-english','🦃','Anglais · CM1','Thanksgiving et At the grocer’s','Questions à choix ou réponses à écrire.','10 questions par série']
 ];
 const extraCards=[
@@ -28142,7 +28142,7 @@ function runWordDictation(bank,quizId,title,lesson,restart){
  }
  function render(){
    done=false;
-   root.innerHTML='<div class="eyebrow">Orthographe '+lesson+' · Dictée de mots</div><h1 tabindex="-1">'+escapeHTML(title)+'</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots originaux pour travailler é, è ou e. Ce n’est ni la liste donnée en classe ni le texte de la dictée Retz.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
+   root.innerHTML='<div class="eyebrow">Orthographe '+lesson+' · Dictée de mots</div><h1 tabindex="-1">'+escapeHTML(title)+'</h1><p class="intro">Écoute, puis écris ce que tu entends. Si un déterminant est dicté, écris-le aussi.</p><p class="note">10 mots tirés de la fiche de classe Orthographe '+lesson+'. Les dictées flash et le bilan restent dans le support privé.</p><p class="dictation-progress"><strong>Mot '+(n+1)+' / '+series.length+'</strong> · '+series[n][1]+'</p><button id="dict-listen" type="button">Écouter / répéter le mot</button><p id="dict-voice-status" role="status"></p><form id="dict-form"><label for="dict-answer">Ta réponse</label><input id="dict-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dict-hint"><p id="dict-hint">Pense aux accents et aux majuscules.</p><button id="dict-check" type="submit">Vérifier ma réponse</button></form><div id="dict-feedback" aria-live="polite"></div>';
    if(lesson===11){
      const hint=document.createElement('details');
      hint.innerHTML='<summary>Voir le mot pour le mémoriser</summary><strong>'+escapeHTML(series[n][0])+'</strong><p>Referme le modèle, puis écris le mot de mémoire.</p>';
@@ -28180,30 +28180,25 @@ const lesson11Passages = [
     'Entre leur maison et le cimetière, les gens allument des bougies et jettent des pétales de fleurs pour aider leurs ancêtres à trouver leur chemin.'
   ]]
 ];
-const dictee12PracticeWords=[
- ['école','e sans accent / é accent aigu'],
- ['fenêtre','è accent grave'],
- ['vélo','é accent aigu'],
- ['mercredi','e sans accent'],
- ['règle','è accent grave'],
- ['café','é accent aigu'],
- ['secret','e sans accent'],
- ['crème','è accent grave'],
- ['métier','é accent aigu'],
- ['chemin','e sans accent']
-];
+const dictee12Words={
+ 'noms':['le Pérou','un mètre','une cité','l’harmonie','la forêt','un environnement','la terrasse','la montagne','le côté','l’Amérique','le continent','un territoire','le soleil','un architecte','la technique','un dieu','la construction','un observatoire','la chaumière','un édifice','la résidence','le temple','la fontaine','un quartier','le mystère','la pierre'],
+ 'verbes':['se dresser','vivre','découvrir','posséder','vénérer','utiliser'],
+ 'adjectifs':['célèbre','naturel','extraordinaire','astronomique','spectaculaire','plein'],
+ 'mots invariables':['avec','sur','avant','très','comme','parmi','dans']
+};
 function showDictee12Practice(){
  selectedQuiz=null;
  menuButton.hidden=false;
  root.dataset.quizId='dictee12-maison';
- root.innerHTML=`<div class="eyebrow">Orthographe 12 · Entraînement maison</div><h1 tabindex="-1">É, è ou e ?</h1>
-   <p class="intro">Écoute un mot, puis écris-le. Tu peux le réécouter avant de répondre.</p>
-   <p class="note">Mots originaux créés pour travailler les accents de la lettre e. Ce n’est ni la liste donnée en classe ni le texte de la dictée Retz.</p>
+ root.innerHTML=`<div class="eyebrow">Orthographe 12 · Fiche reçue en classe</div><h1 tabindex="-1">Le Machu Picchu</h1>
+   <p class="intro">Révise les mots donnés, puis entraîne-toi à en écrire dix choisis au hasard.</p>
+   <details><summary>Voir tous les mots à apprendre</summary>
+   ${Object.entries(dictee12Words).map(([type,words])=>'<p><strong>'+escapeHTML(type)+'</strong> · '+words.map(escapeHTML).join(', ')+'</p>').join('')}</details>
    <button class="primary" id="start-dictee12">Commencer la dictée vocale</button>
-   <p class="note">L’audio utilise uniquement une voix française locale de l’appareil si elle est disponible. Sinon, l’application l’indiquera et une personne pourra lire le mot.</p>`;
+   <p class="note">Source : fiche de classe Orthographe 12 « Le Machu Picchu », reçue le 10 décembre 2026. Les dictées flash et le bilan sont conservés dans la Page privée. L’audio utilise uniquement une voix française locale de l’appareil.</p>`;
  root.querySelector('#start-dictee12').onclick=()=>{
-   const entries=dictee12PracticeWords.map(([word,type])=>[word,type]);
-   runWordDictation(entries,'dictee12-maison','É, è ou e ?',12,showDictee12Practice);
+   const entries=Object.entries(dictee12Words).flatMap(([type,words])=>words.map(word=>[word,type]));
+   runWordDictation(entries,'dictee12-maison','Le Machu Picchu',12,showDictee12Practice);
  };
  focusHeading();
 }
@@ -29001,7 +28996,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-09.REVISIONS.30';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-10.REVISIONS.31';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
