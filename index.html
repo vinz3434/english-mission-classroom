@@ -26051,14 +26051,17 @@ function drawSession(bank, previous = [], random = Math.random, plan = [['vocabu
   const excluded = new Set(previous);
   const chosen = [];
   for (const [category, count] of plan) {
-    const candidates = shuffle(bank.filter(q => q.category === category && !excluded.has(q.conceptId)), random);
-    const used = new Set(),allUsed = new Set(chosen.map(q=>q.conceptId));
+    const allUsed = new Set(chosen.map(q=>q.conceptId));
+    const fresh = shuffle(bank.filter(q => q.category === category && !excluded.has(q.conceptId) && !allUsed.has(q.conceptId)), random);
+    const fallback = shuffle(bank.filter(q => q.category === category && excluded.has(q.conceptId) && !allUsed.has(q.conceptId)), random);
+    const candidates = [...fresh, ...fallback];
+    const used = new Set();
     for (const q of candidates) {
-      if (used.has(q.conceptId)||allUsed.has(q.conceptId)) continue;
+      if (used.has(q.conceptId) || allUsed.has(q.conceptId)) continue;
       chosen.push(q); used.add(q.conceptId);
       if (used.size === count) break;
     }
-    if (used.size !== count) throw new Error('Banque insuffisante pour renouveler la série.');
+    if (used.size !== count) throw new Error('Banque insuffisante pour composer la série.');
   }
   return shuffle(chosen, random);
 }
@@ -28999,7 +29002,7 @@ menuButton.addEventListener('click',()=>{
 (exerciseShortcut()||showMenu)();
 if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol)){
   const status=document.querySelector('#offline-status');
-  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-14.REVISIONS.33';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
+  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.textContent='Actualiser l’application · version 2026-12-15.REVISIONS.34';refresh.onclick=async()=>{try{const registration=await navigator.serviceWorker.getRegistration();if(registration)await registration.update();}catch{}location.reload();};status.after(refresh);
   navigator.serviceWorker.register('./sw.js').then(reg=>{
     const updateStatus=()=>{
       if(reg.waiting){status.textContent='Mise à jour prête : ferme puis rouvre le quiz.';status.classList.remove('ready');}
