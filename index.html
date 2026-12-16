@@ -4697,538 +4697,3822 @@ fieldset{border:1px solid #cbd6e5;border-radius:12px;padding:15px;margin:20px 0}
   "id": "geometryGeom3",
   "subject": "Géométrie · GEOM.3",
   "title": "Parallèles et perpendiculaires",
-  "menuDescription": "Deux tracés sur feuille blanche, puis un quiz sur les droites.",
-  "description": "Prépare une feuille blanche, un crayon, une règle et une équerre. Fais les deux tracés ci-dessous, puis passe au quiz.",
+  "menuDescription": "Deux ateliers sur papier, puis dix questions au format de l’évaluation.",
+  "description": "Entraîne-toi comme dans l’évaluation : repère les couples de droites, puis trace avec la règle et l’équerre. Prépare une feuille quadrillée ou blanche.",
   "size": 10,
-  "duration": "8 à 12 min",
+  "duration": "10 à 15 min",
   "storageKey": "mes-revisions.geom3.previous.v1",
   "reward": true,
-  "scope": "Exercices originaux pour réviser la leçon de géométrie, p. 308.",
-  "workedExample": "Deux droites qui se coupent en formant un angle droit sont perpendiculaires. Si elles ne se coupent jamais, même prolongées, elles sont parallèles. Vérifie avec l’équerre : l’œil seul peut tromper.",
+  "scope": "Entraînement original d’après les deux évaluations MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317 et 318. Ce n’est pas le sujet annoncé par la maîtresse.",
+  "workedExample": "Vérifie la figure avec l’équerre : un angle droit se code par un petit carré. Pour un tracé, vérifie aussi qu’il passe par le point demandé.",
   "plan": [
     [
-      "reconnaitre",
-      4
+      "evalPerp",
+      3
     ],
     [
-      "codage",
+      "evalParallel",
+      3
+    ],
+    [
+      "evalTracePerp",
       2
     ],
     [
-      "verifier",
-      2
-    ],
-    [
-      "tracer",
+      "evalTracePar",
       2
     ]
   ],
   "bank": [
     {
-      "id": "geom3-01",
-      "conceptId": "geom3-01",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Parallèles"
-      ],
+      "id": "geom3-eval-parallel-1",
+      "conceptId": "geom3-eval-parallel-1",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Parallèles",
-        "Perpendiculaires",
-        "Sécantes, sans angle droit"
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Parallèles",
-      "explanation": "Ces droites ont la même direction et ne se coupent jamais, même si on les prolonge. On le vérifie à la règle et à l’équerre.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
       "geometryFigure": {
         "lines": [
           [
-            35,
-            65,
-            325,
-            65
+            81.799,
+            155.098,
+            253.311,
+            30.487
           ],
           [
-            35,
-            145,
-            325,
-            145
-          ]
-        ],
-        "relation": "parallel",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
-    },
-    {
-      "id": "geom3-02",
-      "conceptId": "geom3-02",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Parallèles"
-      ],
-      "choices": [
-        "Parallèles",
-        "Perpendiculaires",
-        "Sécantes, sans angle droit"
-      ],
-      "exactCorrection": "Parallèles",
-      "explanation": "Ces droites ont la même direction et ne se coupent jamais, même si on les prolonge. On le vérifie à la règle et à l’équerre.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
-      "geometryFigure": {
-        "lines": [
-          [
-            100,
-            30,
-            100,
-            190
+            103.866,
+            183.769,
+            273.76,
+            60.334
           ],
           [
-            250,
-            30,
-            250,
-            190
+            87.717,
+            87.561,
+            261.69,
+            84.524
           ]
         ],
-        "relation": "parallel",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-03",
-      "conceptId": "geom3-03",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Parallèles"
-      ],
+      "id": "geom3-eval-parallel-2",
+      "conceptId": "geom3-eval-parallel-2",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Parallèles",
-        "Perpendiculaires",
-        "Sécantes, sans angle droit"
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Parallèles",
-      "explanation": "Ces droites ont la même direction et ne se coupent jamais, même si on les prolonge. On le vérifie à la règle et à l’équerre.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
       "geometryFigure": {
         "lines": [
           [
-            35,
-            100,
-            275,
-            40
+            76.012,
+            134.583,
+            269.684,
+            48.354
           ],
           [
-            75,
-            180,
-            315,
-            120
-          ]
-        ],
-        "relation": "parallel",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
-    },
-    {
-      "id": "geom3-04",
-      "conceptId": "geom3-04",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Perpendiculaires"
-      ],
-      "choices": [
-        "Perpendiculaires",
-        "Parallèles",
-        "Sécantes, sans angle droit"
-      ],
-      "exactCorrection": "Perpendiculaires",
-      "explanation": "Les deux droites se coupent en formant un angle droit. Tourner la figure ne change pas cet angle ; utilise l’équerre pour le vérifier.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
-      "geometryFigure": {
-        "lines": [
-          [
-            35,
-            110,
-            325,
-            110
+            95.842,
+            69.752,
+            266.645,
+            102.953
           ],
           [
-            180,
-            30,
-            180,
-            190
+            91.636,
+            167.216,
+            283.481,
+            81.801
           ]
         ],
-        "relation": "perpendicular",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-05",
-      "conceptId": "geom3-05",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Perpendiculaires"
-      ],
+      "id": "geom3-eval-parallel-3",
+      "conceptId": "geom3-eval-parallel-3",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Perpendiculaires",
-        "Parallèles",
-        "Sécantes, sans angle droit"
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Perpendiculaires",
-      "explanation": "Les deux droites se coupent en formant un angle droit. Tourner la figure ne change pas cet angle ; utilise l’équerre pour le vérifier.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
       "geometryFigure": {
         "lines": [
           [
-            90,
-            20,
-            270,
-            200
+            107.559,
+            53.398,
+            267.726,
+            121.385
           ],
           [
-            90,
-            200,
-            270,
-            20
-          ]
-        ],
-        "relation": "perpendicular",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
-    },
-    {
-      "id": "geom3-06",
-      "conceptId": "geom3-06",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Perpendiculaires"
-      ],
-      "choices": [
-        "Perpendiculaires",
-        "Parallèles",
-        "Sécantes, sans angle droit"
-      ],
-      "exactCorrection": "Perpendiculaires",
-      "explanation": "Les deux droites se coupent en formant un angle droit. Tourner la figure ne change pas cet angle ; utilise l’équerre pour le vérifier.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
-      "geometryFigure": {
-        "lines": [
-          [
-            60,
-            170,
-            300,
-            50
+            74.683,
+            112.689,
+            282.05,
+            68.611
           ],
           [
-            140,
-            30,
-            220,
-            190
+            83.18,
+            147.857,
+            288.591,
+            104.196
           ]
         ],
-        "relation": "perpendicular",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-07",
-      "conceptId": "geom3-07",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Sécantes, sans angle droit"
-      ],
+      "id": "geom3-eval-parallel-4",
+      "conceptId": "geom3-eval-parallel-4",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Sécantes, sans angle droit",
-        "Parallèles",
-        "Perpendiculaires"
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Sécantes, sans angle droit",
-      "explanation": "Ces droites se coupent, éventuellement en les prolongeant hors du dessin, mais elles ne forment pas d’angle droit. Elles ne sont donc ni parallèles ni perpendiculaires.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
       "geometryFigure": {
         "lines": [
           [
-            35,
-            110,
-            325,
-            110
+            78,
+            90.373,
+            290,
+            90.373
+          ],
+          [
+            79,
+            126.54,
+            289,
+            126.54
+          ],
+          [
+            122.485,
+            39.213,
+            265.017,
+            139.016
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-5",
+      "conceptId": "geom3-eval-parallel-5",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            85.95,
+            68.611,
+            293.317,
+            112.689
+          ],
+          [
+            140.099,
+            27.818,
+            258.767,
+            155.074
+          ],
+          [
+            79.409,
+            104.196,
+            284.82,
+            147.857
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-6",
+      "conceptId": "geom3-eval-parallel-6",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            144.764,
+            19.711,
+            234.38,
+            168.858
+          ],
+          [
+            83.316,
+            48.354,
+            276.988,
+            134.583
+          ],
+          [
+            69.519,
+            81.801,
+            261.364,
+            167.216
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-7",
+      "conceptId": "geom3-eval-parallel-7",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            99.689,
+            30.487,
+            271.201,
+            155.098
+          ],
+          [
+            79.24,
+            60.334,
+            249.134,
+            183.769
+          ],
+          [
+            165.749,
+            15.245,
+            222.398,
+            179.765
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-8",
+      "conceptId": "geom3-eval-parallel-8",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            85.448,
+            154.022,
+            256.959,
+            29.411
+          ],
+          [
+            93.926,
+            101.719,
+            267.899,
+            98.682
+          ],
+          [
+            111.63,
+            188.356,
+            281.523,
+            64.921
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-9",
+      "conceptId": "geom3-eval-parallel-9",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            99.552,
+            83.691,
+            270.356,
+            116.892
+          ],
+          [
+            80.385,
+            133.088,
+            274.057,
+            46.86
+          ],
+          [
+            98.856,
+            172.116,
+            290.701,
+            86.702
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-10",
+      "conceptId": "geom3-eval-parallel-10",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            79.851,
+            110.936,
+            287.218,
+            66.859
+          ],
+          [
+            89.804,
+            152.952,
+            295.215,
+            109.29
+          ],
+          [
+            108.87,
+            66.604,
+            269.038,
+            134.591
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-11",
+      "conceptId": "geom3-eval-parallel-11",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            69,
+            88.533,
+            281,
+            88.533
+          ],
+          [
+            106.602,
+            51.203,
+            249.134,
+            151.005
           ],
           [
             70,
-            180,
-            290,
-            40
+            131.7,
+            280,
+            131.7
           ]
         ],
-        "relation": "secant",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-08",
-      "conceptId": "geom3-08",
-      "category": "reconnaitre",
-      "categoryLabel": "Observer des droites",
-      "prompt": "Quelle relation unit les droites (d) et (f) ?",
-      "acceptedAnswers": [
-        "Sécantes, sans angle droit"
-      ],
+      "id": "geom3-eval-parallel-12",
+      "conceptId": "geom3-eval-parallel-12",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Sécantes, sans angle droit",
-        "Parallèles",
-        "Perpendiculaires"
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Sécantes, sans angle droit",
-      "explanation": "Ces droites se coupent, éventuellement en les prolongeant hors du dessin, mais elles ne forment pas d’angle droit. Elles ne sont donc ni parallèles ni perpendiculaires.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
       "geometryFigure": {
         "lines": [
           [
-            35,
-            65,
-            325,
-            85
+            122.323,
+            38.162,
+            240.991,
+            165.418
           ],
           [
-            35,
-            155,
-            325,
-            115
+            77.782,
+            66.859,
+            285.149,
+            110.936
+          ],
+          [
+            69.785,
+            109.29,
+            275.196,
+            152.952
           ]
         ],
-        "relation": "secant",
-        "description": "Deux droites nommées d et f, à comparer avec une équerre."
-      }
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-09",
-      "conceptId": "geom3-09",
-      "category": "codage",
-      "categoryLabel": "Lire le codage",
-      "prompt": "Que signifie ce codage ?",
-      "acceptedAnswers": [
-        "Les droites sont perpendiculaires."
-      ],
+      "id": "geom3-eval-parallel-13",
+      "conceptId": "geom3-eval-parallel-13",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Les droites sont perpendiculaires.",
-        "Les droites sont parallèles.",
-        "Les droites ont la même longueur."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Les droites sont perpendiculaires.",
-      "explanation": "Le symbole ⟂ indique que les deux droites se coupent en formant un angle droit.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
-      "contextSnippet": "(d) ⟂ (f)"
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            90.943,
+            46.86,
+            284.615,
+            133.088
+          ],
+          [
+            74.299,
+            86.702,
+            266.144,
+            172.116
+          ],
+          [
+            140.478,
+            28.051,
+            230.094,
+            177.198
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-10",
-      "conceptId": "geom3-10",
-      "category": "codage",
-      "categoryLabel": "Lire le codage",
-      "prompt": "Que signifie cette écriture ?",
-      "acceptedAnswers": [
-        "Les droites sont parallèles."
-      ],
+      "id": "geom3-eval-parallel-14",
+      "conceptId": "geom3-eval-parallel-14",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Les droites sont parallèles.",
-        "Les droites sont perpendiculaires.",
-        "Les droites se coupent en un point."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Les droites sont parallèles.",
-      "explanation": "Le codage // désigne deux droites parallèles : elles ne se coupent jamais, même prolongées.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel.",
-      "contextSnippet": "(m) // (n)"
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            108.041,
+            29.411,
+            279.552,
+            154.022
+          ],
+          [
+            160.403,
+            21.312,
+            217.052,
+            185.832
+          ],
+          [
+            83.477,
+            64.921,
+            253.37,
+            188.356
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-11",
-      "conceptId": "geom3-11",
-      "category": "codage",
-      "categoryLabel": "Lire le codage",
-      "prompt": "Quel codage marque un angle droit sur une figure ?",
-      "acceptedAnswers": [
-        "Un petit carré au sommet de l’angle."
-      ],
+      "id": "geom3-eval-parallel-15",
+      "conceptId": "geom3-eval-parallel-15",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Un petit carré au sommet de l’angle.",
-        "Un cercle autour du nom de la droite.",
-        "Une flèche au bout de chaque droite."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Un petit carré au sommet de l’angle.",
-      "explanation": "Le petit carré signale un angle droit. Pour le vérifier ou le construire, on utilise une équerre.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            100.101,
+            113.518,
+            274.074,
+            110.481
+          ],
+          [
+            89.488,
+            153.125,
+            261,
+            28.514
+          ],
+          [
+            119.099,
+            192.179,
+            288.993,
+            68.744
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-12",
-      "conceptId": "geom3-12",
-      "category": "codage",
-      "categoryLabel": "Lire le codage",
-      "prompt": "Deux droites se coupent. Peut-on écrire qu’elles sont perpendiculaires ?",
-      "acceptedAnswers": [
-        "Seulement si elles forment un angle droit."
-      ],
+      "id": "geom3-eval-parallel-16",
+      "conceptId": "geom3-eval-parallel-16",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Seulement si elles forment un angle droit.",
-        "Oui, dès qu’elles se coupent.",
-        "Non, des droites perpendiculaires ne se coupent pas."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Seulement si elles forment un angle droit.",
-      "explanation": "Se couper ne suffit pas. Il faut vérifier l’angle droit avec l’équerre avant d’utiliser le codage ⟂.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            70.029,
+            131.843,
+            263.701,
+            45.615
+          ],
+          [
+            90.873,
+            176.2,
+            282.718,
+            90.785
+          ],
+          [
+            88.644,
+            95.308,
+            259.448,
+            128.509
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-13",
-      "conceptId": "geom3-13",
-      "category": "verifier",
-      "categoryLabel": "Vérifier avec les instruments",
-      "prompt": "Quel instrument permet de vérifier un angle droit ?",
-      "acceptedAnswers": [
-        "Une équerre."
-      ],
+      "id": "geom3-eval-parallel-17",
+      "conceptId": "geom3-eval-parallel-17",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Une équerre.",
-        "Un compas.",
-        "Une règle seule."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Une équerre.",
-      "explanation": "On place le sommet et un côté de l’angle droit de l’équerre sur la figure, puis on vérifie l’autre côté.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            70.158,
+            109.476,
+            277.525,
+            65.398
+          ],
+          [
+            95.962,
+            77.609,
+            256.13,
+            145.596
+          ],
+          [
+            81.324,
+            157.197,
+            286.735,
+            113.536
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-14",
-      "conceptId": "geom3-14",
-      "category": "verifier",
-      "categoryLabel": "Vérifier avec les instruments",
-      "prompt": "Pour vérifier que deux droites sont parallèles, tu constates qu’elles sont…",
-      "acceptedAnswers": [
-        "Toutes deux perpendiculaires à une même droite."
-      ],
+      "id": "geom3-eval-parallel-18",
+      "conceptId": "geom3-eval-parallel-18",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Toutes deux perpendiculaires à une même droite.",
-        "Toutes deux sécantes à une même droite, avec n’importe quel angle.",
-        "De la même longueur sur le dessin."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Toutes deux perpendiculaires à une même droite.",
-      "explanation": "La leçon utilise une même droite de référence et l’équerre : les deux angles doivent être droits.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            106.866,
+            61.195,
+            249.398,
+            160.997
+          ],
+          [
+            75,
+            87,
+            287,
+            87
+          ],
+          [
+            76,
+            136,
+            286,
+            136
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-15",
-      "conceptId": "geom3-15",
-      "category": "verifier",
-      "categoryLabel": "Vérifier avec les instruments",
-      "prompt": "Deux droites ne se coupent pas dans le petit dessin. Que peux-tu conclure ?",
-      "acceptedAnswers": [
-        "Il faut vérifier : elles pourraient se couper en les prolongeant."
-      ],
+      "id": "geom3-eval-parallel-19",
+      "conceptId": "geom3-eval-parallel-19",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Il faut vérifier : elles pourraient se couper en les prolongeant.",
-        "Elles sont forcément parallèles.",
-        "Elles sont forcément perpendiculaires."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Il faut vérifier : elles pourraient se couper en les prolongeant.",
-      "explanation": "Une droite ne s’arrête pas au bord du dessin. L’absence d’intersection visible ne prouve pas le parallélisme.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            84.475,
+            65.398,
+            291.842,
+            109.476
+          ],
+          [
+            75.265,
+            113.536,
+            280.676,
+            157.197
+          ],
+          [
+            121.009,
+            46.782,
+            239.677,
+            174.038
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-16",
-      "conceptId": "geom3-16",
-      "category": "verifier",
-      "categoryLabel": "Vérifier avec les instruments",
-      "prompt": "Dans une maison, comment vérifier si les directions de deux bords sont perpendiculaires ?",
-      "acceptedAnswers": [
-        "Vérifier leur angle avec une équerre."
-      ],
+      "id": "geom3-eval-parallel-20",
+      "conceptId": "geom3-eval-parallel-20",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Vérifier leur angle avec une équerre.",
-        "Se fier seulement à leur couleur.",
-        "Comparer seulement leur longueur."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Vérifier leur angle avec une équerre.",
-      "explanation": "Les objets donnent des exemples, mais seul le contrôle d’un angle droit permet de conclure. Un bord arrondi n’est pas une droite.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            98.299,
+            45.615,
+            291.971,
+            131.843
+          ],
+          [
+            137.906,
+            35.002,
+            227.522,
+            184.149
+          ],
+          [
+            79.282,
+            90.785,
+            271.127,
+            176.2
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-17",
-      "conceptId": "geom3-17",
-      "category": "tracer",
-      "categoryLabel": "Préparer un tracé",
-      "prompt": "Quel matériel prépares-tu pour tracer une parallèle avec la méthode de la leçon ?",
-      "acceptedAnswers": [
-        "Une règle et une équerre."
-      ],
+      "id": "geom3-eval-parallel-21",
+      "conceptId": "geom3-eval-parallel-21",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Une règle et une équerre.",
-        "Un compas et une gomme seulement.",
-        "Une règle seule, en devinant l’écart."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Une règle et une équerre.",
-      "explanation": "Place l’équerre le long de la droite, la règle contre son autre côté, puis fais glisser l’équerre le long de la règle.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            141.948,
+            26.368,
+            198.597,
+            190.888
+          ],
+          [
+            101,
+            28.514,
+            272.512,
+            153.125
+          ],
+          [
+            73.007,
+            68.744,
+            242.901,
+            192.179
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-18",
-      "conceptId": "geom3-18",
-      "category": "tracer",
-      "categoryLabel": "Préparer un tracé",
-      "prompt": "Pour tracer la perpendiculaire à (d) passant par A, que faut-il contrôler ?",
-      "acceptedAnswers": [
-        "Le passage par A et l’angle droit avec (d)."
-      ],
+      "id": "geom3-eval-parallel-22",
+      "conceptId": "geom3-eval-parallel-22",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Le passage par A et l’angle droit avec (d).",
-        "Le passage par A seulement.",
-        "Une longueur identique à celle du dessin de (d)."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Le passage par A et l’angle droit avec (d).",
-      "explanation": "Les deux conditions comptent. Aligne un côté de l’équerre sur (d), fais-la glisser jusqu’à A, puis trace le long de l’autre côté.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            78.529,
+            152.228,
+            250.041,
+            27.618
+          ],
+          [
+            111.568,
+            196.001,
+            281.462,
+            72.567
+          ],
+          [
+            91.275,
+            125.316,
+            265.249,
+            122.279
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-19",
-      "conceptId": "geom3-19",
-      "category": "tracer",
-      "categoryLabel": "Préparer un tracé",
-      "prompt": "Pour tracer une parallèle à (d) passant par B, après avoir posé règle et équerre, que fais-tu ?",
-      "acceptedAnswers": [
-        "Je garde la règle immobile et fais glisser l’équerre jusqu’à B."
-      ],
+      "id": "geom3-eval-parallel-23",
+      "conceptId": "geom3-eval-parallel-23",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Je garde la règle immobile et fais glisser l’équerre jusqu’à B.",
-        "Je tourne la règle au hasard.",
-        "Je trace à main levée sans passer par B."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Je garde la règle immobile et fais glisser l’équerre jusqu’à B.",
-      "explanation": "La règle sert de guide. En faisant glisser l’équerre sans la tourner jusqu’au point B, tu conserves la direction.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            74.674,
+            130.598,
+            268.345,
+            44.37
+          ],
+          [
+            92.736,
+            106.924,
+            263.539,
+            140.125
+          ],
+          [
+            97.89,
+            180.284,
+            289.734,
+            94.869
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
     },
     {
-      "id": "geom3-20",
-      "conceptId": "geom3-20",
-      "category": "tracer",
-      "categoryLabel": "Préparer un tracé",
-      "prompt": "Tu dois tracer sur papier une parallèle à une droite verticale. Quelle direction aura ton tracé ?",
-      "acceptedAnswers": [
-        "Verticale aussi."
-      ],
+      "id": "geom3-eval-parallel-24",
+      "conceptId": "geom3-eval-parallel-24",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
       "choices": [
-        "Verticale aussi.",
-        "Horizontale.",
-        "N’importe quelle direction."
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
       ],
-      "exactCorrection": "Verticale aussi.",
-      "explanation": "Deux droites parallèles gardent la même direction. Utilise la règle et l’équerre, puis vérifie que les tracés ne se rejoignent pas.",
-      "sourceRef": "Entraînement original de révision. Notions vérifiées dans la leçon MDI/SEJER, 1,2,3 Parcours Mathématiques CM1-CM2, 2018, p. 308 ; chapitre p. 309–318. Ce questionnaire ne reproduit pas une évaluation du manuel."
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            98.055,
+            88.614,
+            258.223,
+            156.601
+          ],
+          [
+            75.465,
+            108.015,
+            282.832,
+            63.938
+          ],
+          [
+            87.844,
+            161.442,
+            293.255,
+            117.781
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-25",
+      "conceptId": "geom3-eval-parallel-25",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            81,
+            85.467,
+            293,
+            85.467
+          ],
+          [
+            82,
+            140.3,
+            292,
+            140.3
+          ],
+          [
+            107.13,
+            71.186,
+            249.663,
+            170.988
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-26",
+      "conceptId": "geom3-eval-parallel-26",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            76.168,
+            63.938,
+            283.535,
+            108.015
+          ],
+          [
+            104.696,
+            55.402,
+            223.364,
+            182.658
+          ],
+          [
+            65.745,
+            117.781,
+            271.156,
+            161.442
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-27",
+      "conceptId": "geom3-eval-parallel-27",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            120.334,
+            41.952,
+            209.951,
+            191.099
+          ],
+          [
+            90.655,
+            44.37,
+            284.326,
+            130.598
+          ],
+          [
+            69.266,
+            94.869,
+            261.11,
+            180.284
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-28",
+      "conceptId": "geom3-eval-parallel-28",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            108.959,
+            27.618,
+            280.471,
+            152.228
+          ],
+          [
+            77.538,
+            72.567,
+            247.432,
+            196.001
+          ],
+          [
+            138.493,
+            31.423,
+            195.142,
+            195.944
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-29",
+      "conceptId": "geom3-eval-parallel-29",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            82.178,
+            151.152,
+            253.69,
+            26.542
+          ],
+          [
+            97.484,
+            139.474,
+            271.458,
+            136.438
+          ],
+          [
+            119.332,
+            200.589,
+            289.225,
+            77.154
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-30",
+      "conceptId": "geom3-eval-parallel-30",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            96.447,
+            120.864,
+            267.25,
+            154.064
+          ],
+          [
+            79.047,
+            129.104,
+            272.718,
+            42.876
+          ],
+          [
+            105.11,
+            185.185,
+            296.955,
+            99.77
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-31",
+      "conceptId": "geom3-eval-parallel-31",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            65.633,
+            106.263,
+            273.001,
+            62.185
+          ],
+          [
+            79.467,
+            166.537,
+            284.878,
+            122.875
+          ],
+          [
+            84.366,
+            101.82,
+            244.534,
+            169.807
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-32",
+      "conceptId": "geom3-eval-parallel-32",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            72,
+            83.627,
+            284,
+            83.627
+          ],
+          [
+            91.247,
+            83.176,
+            233.78,
+            182.978
+          ],
+          [
+            73,
+            145.46,
+            283,
+            145.46
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-33",
+      "conceptId": "geom3-eval-parallel-33",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            101.92,
+            65.746,
+            220.587,
+            193.002
+          ],
+          [
+            82.999,
+            62.185,
+            290.367,
+            106.263
+          ],
+          [
+            71.122,
+            122.875,
+            276.533,
+            166.537
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-34",
+      "conceptId": "geom3-eval-parallel-34",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            98.282,
+            42.876,
+            291.953,
+            129.104
+          ],
+          [
+            74.045,
+            99.77,
+            265.89,
+            185.185
+          ],
+          [
+            116.048,
+            50.292,
+            205.665,
+            199.44
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-parallel-35",
+      "conceptId": "geom3-eval-parallel-35",
+      "category": "evalParallel",
+      "categoryLabel": "Repérer les parallèles",
+      "prompt": "Quelles droites sont parallèles ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) gardent la même direction. Vérifie en faisant glisser l’équerre le long de la règle.",
+      "geometryFigure": {
+        "lines": [
+          [
+            117.31,
+            26.542,
+            288.822,
+            151.152
+          ],
+          [
+            133.147,
+            37.49,
+            189.795,
+            202.01
+          ],
+          [
+            81.775,
+            77.154,
+            251.668,
+            200.589
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 2 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-1",
+      "conceptId": "geom3-eval-perpendicular-1",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            86.008,
+            167.696,
+            263.992,
+            38.384
+          ],
+          [
+            151.653,
+            33.478,
+            233.943,
+            146.74
+          ],
+          [
+            174.49,
+            191.181,
+            231.265,
+            35.192
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-2",
+      "conceptId": "geom3-eval-perpendicular-2",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            77.51,
+            147.781,
+            278.49,
+            58.299
+          ],
+          [
+            159.175,
+            189.149,
+            247.142,
+            48.373
+          ],
+          [
+            169.626,
+            30.144,
+            226.57,
+            158.04
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-3",
+      "conceptId": "geom3-eval-perpendicular-3",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            144.684,
+            183.353,
+            259.997,
+            63.943
+          ],
+          [
+            73.404,
+            125.91,
+            288.596,
+            80.17
+          ],
+          [
+            187.965,
+            29.996,
+            217.073,
+            166.936
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-4",
+      "conceptId": "geom3-eval-perpendicular-4",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            74,
+            103.04,
+            294,
+            103.04
+          ],
+          [
+            206,
+            33.04,
+            206,
+            173.04
+          ],
+          [
+            131.779,
+            174.048,
+            269.4,
+            81.222
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-5",
+      "conceptId": "geom3-eval-perpendicular-5",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            79.404,
+            80.17,
+            294.596,
+            125.91
+          ],
+          [
+            121.157,
+            161.639,
+            275.07,
+            99.454
+          ],
+          [
+            223.073,
+            39.144,
+            193.965,
+            176.084
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-6",
+      "conceptId": "geom3-eval-perpendicular-6",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            98.413,
+            146.669,
+            261.891,
+            117.843
+          ],
+          [
+            74.51,
+            58.299,
+            275.49,
+            147.781
+          ],
+          [
+            223.57,
+            48.04,
+            166.626,
+            175.936
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-7",
+      "conceptId": "geom3-eval-perpendicular-7",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            89.008,
+            38.384,
+            266.992,
+            167.696
+          ],
+          [
+            236.943,
+            59.34,
+            154.653,
+            172.602
+          ],
+          [
+            94.015,
+            129.792,
+            259.914,
+            135.585
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-8",
+      "conceptId": "geom3-eval-perpendicular-8",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            92.008,
+            169.856,
+            269.992,
+            40.544
+          ],
+          [
+            184.249,
+            194.709,
+            241.024,
+            38.72
+          ],
+          [
+            147.945,
+            42.691,
+            230.235,
+            155.953
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-9",
+      "conceptId": "geom3-eval-perpendicular-9",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            168.568,
+            193.429,
+            256.534,
+            52.653
+          ],
+          [
+            83.51,
+            149.941,
+            284.49,
+            60.459
+          ],
+          [
+            164.664,
+            37.184,
+            221.607,
+            165.081
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-10",
+      "conceptId": "geom3-eval-perpendicular-10",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            79.404,
+            128.07,
+            294.596,
+            82.33
+          ],
+          [
+            182.228,
+            34.651,
+            211.335,
+            171.591
+          ],
+          [
+            153.561,
+            188.292,
+            268.874,
+            68.882
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-11",
+      "conceptId": "geom3-eval-perpendicular-11",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            65,
+            105.2,
+            285,
+            105.2
+          ],
+          [
+            125.016,
+            179.524,
+            262.636,
+            86.698
+          ],
+          [
+            185,
+            35.2,
+            185,
+            175.2
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-12",
+      "conceptId": "geom3-eval-perpendicular-12",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            113.655,
+            167.508,
+            267.568,
+            105.323
+          ],
+          [
+            70.404,
+            82.33,
+            285.596,
+            128.07
+          ],
+          [
+            202.335,
+            38.809,
+            173.228,
+            175.749
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-13",
+      "conceptId": "geom3-eval-perpendicular-13",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            80.51,
+            60.459,
+            281.49,
+            149.941
+          ],
+          [
+            218.607,
+            45.319,
+            161.664,
+            173.216
+          ],
+          [
+            105.107,
+            152.768,
+            268.585,
+            123.942
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-14",
+      "conceptId": "geom3-eval-perpendicular-14",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            95.008,
+            40.544,
+            272.992,
+            169.856
+          ],
+          [
+            99.876,
+            135.949,
+            265.774,
+            141.743
+          ],
+          [
+            233.235,
+            54.447,
+            150.945,
+            167.709
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-15",
+      "conceptId": "geom3-eval-perpendicular-15",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            193.381,
+            197.649,
+            250.156,
+            41.66
+          ],
+          [
+            98.008,
+            171.656,
+            275.992,
+            42.344
+          ],
+          [
+            145.855,
+            50.369,
+            228.145,
+            163.631
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-16",
+      "conceptId": "geom3-eval-perpendicular-16",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            74.51,
+            151.741,
+            275.49,
+            62.259
+          ],
+          [
+            146.528,
+            43.052,
+            203.472,
+            170.948
+          ],
+          [
+            162.394,
+            196.995,
+            250.361,
+            56.219
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-17",
+      "conceptId": "geom3-eval-perpendicular-17",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            70.404,
+            129.87,
+            285.596,
+            84.13
+          ],
+          [
+            146.959,
+            192.408,
+            262.272,
+            72.997
+          ],
+          [
+            163.446,
+            38.53,
+            192.554,
+            175.47
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-18",
+      "conceptId": "geom3-eval-perpendicular-18",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            132.88,
+            184.087,
+            270.5,
+            91.261
+          ],
+          [
+            71,
+            107,
+            291,
+            107
+          ],
+          [
+            181,
+            37,
+            181,
+            177
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-19",
+      "conceptId": "geom3-eval-perpendicular-19",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            76.404,
+            84.13,
+            291.596,
+            129.87
+          ],
+          [
+            198.554,
+            38.53,
+            169.446,
+            175.47
+          ],
+          [
+            120.904,
+            172.398,
+            274.817,
+            110.213
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-20",
+      "conceptId": "geom3-eval-perpendicular-20",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            86.51,
+            62.259,
+            287.49,
+            151.741
+          ],
+          [
+            111.686,
+            157.851,
+            275.164,
+            129.025
+          ],
+          [
+            215.472,
+            43.052,
+            158.528,
+            170.948
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-21",
+      "conceptId": "geom3-eval-perpendicular-21",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            90.759,
+            141.081,
+            256.658,
+            146.874
+          ],
+          [
+            86.008,
+            42.344,
+            263.992,
+            171.656
+          ],
+          [
+            216.145,
+            50.369,
+            133.855,
+            163.631
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-22",
+      "conceptId": "geom3-eval-perpendicular-22",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            89.008,
+            173.456,
+            266.992,
+            44.144
+          ],
+          [
+            128.765,
+            58.047,
+            211.055,
+            171.309
+          ],
+          [
+            187.513,
+            200.589,
+            244.289,
+            44.6
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-23",
+      "conceptId": "geom3-eval-perpendicular-23",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            80.51,
+            153.541,
+            281.49,
+            64.059
+          ],
+          [
+            171.221,
+            200.561,
+            259.188,
+            59.785
+          ],
+          [
+            143.393,
+            48.919,
+            200.336,
+            176.816
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-24",
+      "conceptId": "geom3-eval-perpendicular-24",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            155.357,
+            196.523,
+            270.67,
+            77.113
+          ],
+          [
+            76.404,
+            131.67,
+            291.596,
+            85.93
+          ],
+          [
+            159.665,
+            42.409,
+            188.772,
+            179.349
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-25",
+      "conceptId": "geom3-eval-perpendicular-25",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            77,
+            108.8,
+            297,
+            108.8
+          ],
+          [
+            177,
+            38.8,
+            177,
+            178.8
+          ],
+          [
+            140.744,
+            188.651,
+            278.364,
+            95.825
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-26",
+      "conceptId": "geom3-eval-perpendicular-26",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            67.404,
+            85.93,
+            282.596,
+            131.67
+          ],
+          [
+            113.153,
+            177.289,
+            267.065,
+            115.104
+          ],
+          [
+            179.772,
+            38.251,
+            150.665,
+            175.191
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-27",
+      "conceptId": "geom3-eval-perpendicular-27",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            103.265,
+            162.933,
+            266.743,
+            134.108
+          ],
+          [
+            77.51,
+            64.059,
+            278.49,
+            153.541
+          ],
+          [
+            197.336,
+            40.784,
+            140.393,
+            168.681
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-28",
+      "conceptId": "geom3-eval-perpendicular-28",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            92.008,
+            44.144,
+            269.992,
+            173.456
+          ],
+          [
+            214.055,
+            46.291,
+            131.765,
+            159.553
+          ],
+          [
+            96.643,
+            146.212,
+            262.542,
+            152.005
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-29",
+      "conceptId": "geom3-eval-perpendicular-29",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            95.008,
+            175.616,
+            272.992,
+            46.304
+          ],
+          [
+            197.272,
+            204.117,
+            254.047,
+            48.128
+          ],
+          [
+            125.057,
+            67.26,
+            207.347,
+            180.522
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-30",
+      "conceptId": "geom3-eval-perpendicular-30",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            180.613,
+            204.841,
+            268.58,
+            64.065
+          ],
+          [
+            86.51,
+            155.701,
+            287.49,
+            66.219
+          ],
+          [
+            138.43,
+            55.96,
+            195.374,
+            183.856
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-31",
+      "conceptId": "geom3-eval-perpendicular-31",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            67.404,
+            133.83,
+            282.596,
+            88.09
+          ],
+          [
+            138.927,
+            47.064,
+            168.035,
+            184.004
+          ],
+          [
+            149.234,
+            201.462,
+            264.547,
+            82.051
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-32",
+      "conceptId": "geom3-eval-perpendicular-32",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            68,
+            110.96,
+            288,
+            110.96
+          ],
+          [
+            133.981,
+            194.127,
+            271.601,
+            101.301
+          ],
+          [
+            156,
+            40.96,
+            156,
+            180.96
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-33",
+      "conceptId": "geom3-eval-perpendicular-33",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(b) et (c)"
+      ],
+      "exactCorrection": "(b) et (c)",
+      "explanation": "Les droites (b) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            120.651,
+            183.157,
+            274.564,
+            120.973
+          ],
+          [
+            73.404,
+            88.09,
+            288.596,
+            133.83
+          ],
+          [
+            174.035,
+            37.916,
+            144.927,
+            174.856
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-34",
+      "conceptId": "geom3-eval-perpendicular-34",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (b)"
+      ],
+      "exactCorrection": "(a) et (b)",
+      "explanation": "Les droites (a) et (b) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            83.51,
+            66.219,
+            284.49,
+            155.701
+          ],
+          [
+            192.374,
+            38.064,
+            135.43,
+            165.96
+          ],
+          [
+            109.959,
+            169.033,
+            273.437,
+            140.207
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-perpendicular-35",
+      "conceptId": "geom3-eval-perpendicular-35",
+      "category": "evalPerp",
+      "categoryLabel": "Repérer les perpendiculaires",
+      "prompt": "Quelles droites forment un angle droit ?",
+      "choices": [
+        "(a) et (b)",
+        "(a) et (c)",
+        "(b) et (c)"
+      ],
+      "acceptedAnswers": [
+        "(a) et (c)"
+      ],
+      "exactCorrection": "(a) et (c)",
+      "explanation": "Les droites (a) et (c) se coupent à angle droit. Pose ton équerre au croisement et imagine le petit carré.",
+      "geometryFigure": {
+        "lines": [
+          [
+            98.008,
+            46.304,
+            275.992,
+            175.616
+          ],
+          [
+            102.503,
+            152.37,
+            268.402,
+            158.163
+          ],
+          [
+            210.347,
+            41.398,
+            128.057,
+            154.66
+          ]
+        ],
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "description": "Trois droites nommées (a), (b) et (c)."
+      },
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 1 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-1",
+      "conceptId": "geom3-eval-evalTracePerp-1",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Ton premier trait passe par A. Que dois-tu vérifier pour le deuxième, demandé en B ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par B et reste à angle droit avec (d).",
+        "Passe par B et reste parallèle à (d).",
+        "Passe par A et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par B et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par B et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (B) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-2",
+      "conceptId": "geom3-eval-evalTracePerp-2",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Ton premier trait passe par C. Que dois-tu vérifier pour le deuxième, demandé en D ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par D et reste à angle droit avec (d).",
+        "Passe par D et reste parallèle à (d).",
+        "Passe par C et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par D et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par D et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (D) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-3",
+      "conceptId": "geom3-eval-evalTracePerp-3",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Ton premier trait passe par E. Que dois-tu vérifier pour le deuxième, demandé en F ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par F et reste à angle droit avec (d).",
+        "Passe par F et reste parallèle à (d).",
+        "Passe par E et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par F et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par F et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (F) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-4",
+      "conceptId": "geom3-eval-evalTracePerp-4",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Ton premier trait passe par G. Que dois-tu vérifier pour le deuxième, demandé en H ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par H et reste à angle droit avec (d).",
+        "Passe par H et reste parallèle à (d).",
+        "Passe par G et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par H et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par H et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (H) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-5",
+      "conceptId": "geom3-eval-evalTracePerp-5",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Ton premier trait passe par J. Que dois-tu vérifier pour le deuxième, demandé en K ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par K et reste à angle droit avec (d).",
+        "Passe par K et reste parallèle à (d).",
+        "Passe par J et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par K et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par K et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (K) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-6",
+      "conceptId": "geom3-eval-evalTracePerp-6",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Le trait doit passer par A. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par A et reste à angle droit avec (d).",
+        "Passe par A et reste parallèle à (d).",
+        "Passe par B et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par A et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par A et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (A) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 4 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-7",
+      "conceptId": "geom3-eval-evalTracePerp-7",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Le trait doit passer par C. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par C et reste à angle droit avec (d).",
+        "Passe par C et reste parallèle à (d).",
+        "Passe par D et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par C et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par C et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (C) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 4 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-8",
+      "conceptId": "geom3-eval-evalTracePerp-8",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Le trait doit passer par E. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par E et reste à angle droit avec (d).",
+        "Passe par E et reste parallèle à (d).",
+        "Passe par F et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par E et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par E et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (E) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 4 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-9",
+      "conceptId": "geom3-eval-evalTracePerp-9",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Le trait doit passer par G. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par G et reste à angle droit avec (d).",
+        "Passe par G et reste parallèle à (d).",
+        "Passe par H et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par G et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par G et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (G) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 4 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-10",
+      "conceptId": "geom3-eval-evalTracePerp-10",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Le trait doit passer par J. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par J et reste à angle droit avec (d).",
+        "Passe par J et reste parallèle à (d).",
+        "Passe par K et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par J et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par J et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (J) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 4 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-11",
+      "conceptId": "geom3-eval-evalTracePerp-11",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Tu as tracé par B. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par B et reste à angle droit avec (d).",
+        "Passe par B et reste parallèle à (d).",
+        "Passe par A et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par B et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par B et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (B) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-12",
+      "conceptId": "geom3-eval-evalTracePerp-12",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Tu as tracé par D. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par D et reste à angle droit avec (d).",
+        "Passe par D et reste parallèle à (d).",
+        "Passe par C et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par D et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par D et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (D) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-13",
+      "conceptId": "geom3-eval-evalTracePerp-13",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Tu as tracé par F. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par F et reste à angle droit avec (d).",
+        "Passe par F et reste parallèle à (d).",
+        "Passe par E et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par F et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par F et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (F) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-14",
+      "conceptId": "geom3-eval-evalTracePerp-14",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Tu as tracé par H. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par H et reste à angle droit avec (d).",
+        "Passe par H et reste parallèle à (d).",
+        "Passe par G et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par H et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par H et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (H) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePerp-15",
+      "conceptId": "geom3-eval-evalTracePerp-15",
+      "category": "evalTracePerp",
+      "categoryLabel": "Tracer une perpendiculaire",
+      "prompt": "Tu as tracé par K. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites perpendiculaires à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par K et reste à angle droit avec (d).",
+        "Passe par K et reste parallèle à (d).",
+        "Passe par J et reste à angle droit avec (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par K et reste à angle droit avec (d)."
+      ],
+      "exactCorrection": "Passe par K et reste à angle droit avec (d).",
+      "explanation": "Vérifie le point de passage (K) puis la direction. Aligne d’abord un côté de l’angle droit de l’équerre sur (d). L’autre côté donne la direction du tracé.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 3 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-1",
+      "conceptId": "geom3-eval-evalTracePar-1",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Ton premier trait passe par A. Que dois-tu vérifier pour le deuxième, demandé en B ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par B et reste dans la même direction que (d).",
+        "Passe par B et reste à angle droit avec (d).",
+        "Passe par A et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par B et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par B et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (B) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-2",
+      "conceptId": "geom3-eval-evalTracePar-2",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Ton premier trait passe par C. Que dois-tu vérifier pour le deuxième, demandé en D ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par D et reste dans la même direction que (d).",
+        "Passe par D et reste à angle droit avec (d).",
+        "Passe par C et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par D et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par D et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (D) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-3",
+      "conceptId": "geom3-eval-evalTracePar-3",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Ton premier trait passe par E. Que dois-tu vérifier pour le deuxième, demandé en F ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par F et reste dans la même direction que (d).",
+        "Passe par F et reste à angle droit avec (d).",
+        "Passe par E et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par F et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par F et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (F) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-4",
+      "conceptId": "geom3-eval-evalTracePar-4",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Ton premier trait passe par G. Que dois-tu vérifier pour le deuxième, demandé en H ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par H et reste dans la même direction que (d).",
+        "Passe par H et reste à angle droit avec (d).",
+        "Passe par G et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par H et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par H et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (H) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-5",
+      "conceptId": "geom3-eval-evalTracePar-5",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Ton premier trait passe par J. Que dois-tu vérifier pour le deuxième, demandé en K ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par K et reste dans la même direction que (d).",
+        "Passe par K et reste à angle droit avec (d).",
+        "Passe par J et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par K et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par K et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (K) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 317, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-6",
+      "conceptId": "geom3-eval-evalTracePar-6",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Le trait doit passer par A. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par A et reste dans la même direction que (d).",
+        "Passe par A et reste à angle droit avec (d).",
+        "Passe par B et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par A et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par A et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (A) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 6 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-7",
+      "conceptId": "geom3-eval-evalTracePar-7",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Le trait doit passer par C. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par C et reste dans la même direction que (d).",
+        "Passe par C et reste à angle droit avec (d).",
+        "Passe par D et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par C et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par C et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (C) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 6 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-8",
+      "conceptId": "geom3-eval-evalTracePar-8",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Le trait doit passer par E. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par E et reste dans la même direction que (d).",
+        "Passe par E et reste à angle droit avec (d).",
+        "Passe par F et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par E et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par E et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (E) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 6 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-9",
+      "conceptId": "geom3-eval-evalTracePar-9",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Le trait doit passer par G. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par G et reste dans la même direction que (d).",
+        "Passe par G et reste à angle droit avec (d).",
+        "Passe par H et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par G et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par G et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (G) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 6 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-10",
+      "conceptId": "geom3-eval-evalTracePar-10",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Le trait doit passer par J. Lequel des essais est correct ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par J et reste dans la même direction que (d).",
+        "Passe par J et reste à angle droit avec (d).",
+        "Passe par K et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par J et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par J et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (J) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 6 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-11",
+      "conceptId": "geom3-eval-evalTracePar-11",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Tu as tracé par B. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par A, l’autre par B.",
+      "choices": [
+        "Passe par B et reste dans la même direction que (d).",
+        "Passe par B et reste à angle droit avec (d).",
+        "Passe par A et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par B et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par B et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (B) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-12",
+      "conceptId": "geom3-eval-evalTracePar-12",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Tu as tracé par D. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par C, l’autre par D.",
+      "choices": [
+        "Passe par D et reste dans la même direction que (d).",
+        "Passe par D et reste à angle droit avec (d).",
+        "Passe par C et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par D et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par D et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (D) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-13",
+      "conceptId": "geom3-eval-evalTracePar-13",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Tu as tracé par F. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par E, l’autre par F.",
+      "choices": [
+        "Passe par F et reste dans la même direction que (d).",
+        "Passe par F et reste à angle droit avec (d).",
+        "Passe par E et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par F et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par F et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (F) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-14",
+      "conceptId": "geom3-eval-evalTracePar-14",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Tu as tracé par H. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par G, l’autre par H.",
+      "choices": [
+        "Passe par H et reste dans la même direction que (d).",
+        "Passe par H et reste à angle droit avec (d).",
+        "Passe par G et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par H et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par H et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (H) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
+    },
+    {
+      "id": "geom3-eval-evalTracePar-15",
+      "conceptId": "geom3-eval-evalTracePar-15",
+      "category": "evalTracePar",
+      "categoryLabel": "Tracer une parallèle",
+      "prompt": "Tu as tracé par K. Quel contrôle prouve que le trait est juste ?",
+      "contextSnippet": "Consigne : tracer deux droites parallèles à (d), l’une par J, l’autre par K.",
+      "choices": [
+        "Passe par K et reste dans la même direction que (d).",
+        "Passe par K et reste à angle droit avec (d).",
+        "Passe par J et reste dans la même direction que (d)."
+      ],
+      "acceptedAnswers": [
+        "Passe par K et reste dans la même direction que (d)."
+      ],
+      "exactCorrection": "Passe par K et reste dans la même direction que (d).",
+      "explanation": "Vérifie le point de passage (K) puis la direction. Immobilise la règle puis fais glisser l’équerre sans la tourner. Les deux traits doivent garder la même direction.",
+      "sourceRef": "MDI/SEJER, Parcours Mathématiques CM, 2018, p. 318, exercice 5 : figure ou situation originale, compétence de l’évaluation reprise."
     }
   ]
 },
@@ -26093,7 +29377,7 @@ function missionTrail(){
 }
 function geometryFigure(q){
  const f=q.geometryFigure;
- return `<figure class="science-chart geometry-figure"><figcaption>Droites (d) et (f) · utilise ton équerre</figcaption><svg viewBox="0 0 360 220" style="display:block;width:100%;max-width:480px;height:auto;margin:auto;background:white;color:#182838" role="img" aria-label="${escapeHTML(f.description)}">${f.lines.map((l,i)=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="currentColor" stroke-width="2"/><text x="${l[2]+8}" y="${l[3]+(i?18:-8)}" font-size="17" fill="currentColor">(${i?'f':'d'})</text>`).join('')}</svg><p class="note">Le dessin ne montre qu’une partie de chaque droite. Elles se prolongent des deux côtés.</p></figure>`;
+ return `<figure class="science-chart geometry-figure"><figcaption>Compare les droites · utilise ton équerre</figcaption><svg viewBox="0 0 360 220" style="display:block;width:100%;max-width:480px;height:auto;margin:auto;background:white;color:#182838" role="img" aria-label="${escapeHTML(f.description)}">${f.lines.map((l,i)=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="currentColor" stroke-width="2"/><text x="${l[2]+8}" y="${l[3]+(i===1?17:-8)}" font-size="17" fill="currentColor">(${f.labels?.[i]??(i?'f':'d')})</text>`).join('')}</svg><p class="note">Le dessin ne montre qu’une partie de chaque droite. Elles se prolongent des deux côtés.</p></figure>`;
 }
 function questionVisual(q){
  if(q.massCompare){
@@ -27851,16 +31135,23 @@ function perpendicularFigure(outside, solved) {
 }
 function perpendicularWorkshop() {
   const cases = [
-    ['A est sur la droite', 'Trace une droite oblique (d). Place un point A sur cette droite. Trace la perpendiculaire à (d) qui passe par A.',
-      'Aligne un côté de l’angle droit de l’équerre sur (d). Place le sommet de l’angle droit sur A et trace le long de l’autre côté. Prolonge ton trait à la règle.'],
-    ['B est en dehors de la droite', 'Sur une autre partie de ta feuille, trace une droite oblique (d). Place B à quelques centimètres de la droite. Trace la perpendiculaire à (d) qui passe par B.',
-      'Garde un côté de l’angle droit de l’équerre aligné sur (d). Fais glisser l’équerre le long de (d) jusqu’à ce que l’autre côté passe par B. Trace le long de ce côté et prolonge le trait à la règle.']
+    {id:'p317a', title:'Sur quadrillage : deux perpendiculaires', grid:true, parallel:false, angle:-20, points:[[-48,0,'A'],[52,0,'B']], task:'Recopie la droite modèle (d). Trace deux perpendiculaires à (d), dont une passant par A. Place toi-même un point B sur (d) pour la deuxième.'},
+    {id:'p317b', title:'Sur quadrillage : deux parallèles', grid:true, parallel:true, angle:24, points:[[-43,-32,'C'],[47,34,'D']], task:'Recopie la droite modèle (d). Trace deux droites parallèles à (d), dont une passant par C. Place toi-même un point D de l’autre côté pour la deuxième.'},
+    {id:'p318a', title:'Sur feuille blanche : deux perpendiculaires', grid:false, parallel:false, angle:25, points:[[-38,-37,'A'],[50,32,'B']], task:'Recopie la figure. Trace deux perpendiculaires à (d), l’une passant par A, l’autre par B. Les deux points sont en dehors de (d).'},
+    {id:'p318b', title:'Sur feuille blanche : deux parallèles', grid:false, parallel:true, angle:-14, points:[[-37,-31,'C'],[36,33,'D']], task:'Recopie la figure. Trace deux parallèles à (d), l’une passant par C, l’autre par D.'}
   ];
-  return '<section class="worked-example"><h2>À tracer sur feuille blanche</h2>' +
-    cases.map(([title, task, method], i) => `<h3>${i + 1}. ${title}</h3><p>${task}</p>
-      ${perpendicularFigure(i === 1, false)}
-      <details><summary>Vérifier mon tracé ${i + 1}</summary><p>${method}</p>${perpendicularFigure(i === 1, true)}
-      <p>Vérifie que ton trait passe par ${i === 0 ? 'A' : 'B'}. À l’intersection des deux droites, vérifie l’angle avec ton équerre et marque-le d’un petit carré.</p></details>`).join('') + '</section>';
+  function diagram(c, solved) {
+    const id='geom-grid-'+c.id+(solved?'-solution':'');
+    const grid=c.grid?'<defs><pattern id="'+id+'" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#64748b" stroke-opacity=".35" stroke-width="1"/></pattern></defs><rect x="1" y="1" width="298" height="168" fill="url(#'+id+')"/>':'';
+    const paths=solved?c.points.map(([x,y])=>c.parallel?'<path d="M-108 '+y+'H108" stroke="#167254" stroke-width="2.5"/>':'<path d="M'+x+' -58V58 M'+x+' 10h10V0" fill="none" stroke="#167254" stroke-width="2.5"/>').join(''):'';
+    const labels=c.points.map(([x,y,label])=>{
+      const r=c.angle*Math.PI/180, px=150+x*Math.cos(r)-y*Math.sin(r), py=85+x*Math.sin(r)+y*Math.cos(r);
+      return '<circle cx="'+px+'" cy="'+py+'" r="3" fill="#192b3a"/><text x="'+(px+7)+'" y="'+(py-7)+'" fill="#192b3a" font-size="14">'+label+'</text>';
+    }).join('');
+    return '<svg viewBox="0 0 300 170" width="300" style="max-width:100%;height:auto;display:block;background:white" role="img" aria-label="'+escapeHTML(solved?'Corrigé visuel : '+c.title:c.title+'. Droite modèle (d) et points à reporter.')+'">'+grid+'<g transform="translate(150 85) rotate('+c.angle+')"><path d="M-112 0H112" stroke="#192b3a" stroke-width="2"/><text x="89" y="-8" font-size="13" fill="#192b3a">(d)</text>'+paths+'</g>'+labels+'</svg>';
+  }
+  return '<section class="worked-example"><h2>À tracer sur papier</h2><p>Choisis un support. Fais ses deux tracés à la règle et à l’équerre avant de regarder le corrigé.</p>'+
+    cases.map((c,i)=>(i===0||i===2?'<details'+(i===0?' open':'')+'><summary>'+(i===0?'Version quadrillée':'Version feuille blanche')+'</summary>':'')+'<h3>'+escapeHTML(c.title)+'</h3><p>'+escapeHTML(c.task)+'</p>'+diagram(c,false)+'<details><summary>Vérifier mes deux droites</summary><p>'+(c.parallel?'Les deux droites doivent garder la direction de (d). Fais glisser l’équerre le long de la règle et vérifie les points de passage.':'Les deux droites doivent couper (d) à angle droit. Contrôle les points demandés et code chaque angle droit.')+'</p>'+diagram(c,true)+'</details>'+(i===1||i===3?'</details>':'')).join('')+'</section>';
 }
 function showWelcome(id){
   selectedQuiz=QUIZZES[id];questions=[];results=[];index=0;submitted=false;root.dataset.quizId=id;menuButton.hidden=false;
